@@ -2,11 +2,14 @@ package com.example.projetopoo;
 
 import ClassesJogo.Entidades;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 public class Klaus extends Entidades {
-    public Klaus(double x, double y, double velx, double vely, double largura, double altura) {
+    private Image IMGKlaus;
+    public Klaus(double x, double y, double velx, double vely, double largura, double altura, Image IMGKlaus) {
         super(x, y, velx, vely, largura, altura);
+        this.IMGKlaus = IMGKlaus;
     }
 
     @Override
@@ -82,9 +85,7 @@ public class Klaus extends Entidades {
 
     @Override
     public void desenhar(GraphicsContext g) {
-        g.setFill(Color.BLACK);
-        g.fillRect((int)getX(), (int)getY(), getLargura(), getAltura());
-
+        g.drawImage(IMGKlaus, getX(), getY(), getLargura(), getAltura());
     }
 
 }

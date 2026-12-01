@@ -7,14 +7,16 @@ import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
 public class MainAplication extends Application {
-        private static final int LARGURA = 800;
-        private static final int ALTURA = 600;
+        private static final int LARGURA = 1920;
+        private static final int ALTURA = 1080;
+        Image cenario;
     @Override
     public void start(Stage stage) throws IOException {
         Canvas canvas = new Canvas(LARGURA,ALTURA);
@@ -39,6 +41,9 @@ public class MainAplication extends Application {
 
         stage.setScene(scene);
         stage.show();
+        stage.setMaximized(true);
+        jogo.atualizarDimensoes(canvas.getWidth(),canvas.getHeight());
+
     }
     public static void main(String[] args) {
         launch();
