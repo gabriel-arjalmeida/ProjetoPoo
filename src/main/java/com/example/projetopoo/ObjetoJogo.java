@@ -64,7 +64,7 @@ public abstract class ObjetoJogo {
         this.altura = altura;
     }
 
-    public abstract void mover(String direcao);
+    public abstract void mover(Direcao direcao);
 
     public abstract void desenhar(GraphicsContext g);
 

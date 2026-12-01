@@ -73,13 +73,12 @@ public class Klaus extends Entidades {
     }
 
     @Override
-    public void mover(String direcao) {
+    public void mover(Direcao direcao) {
 
-
-            if (direcao.equals("esquerda")) setX(getX() - getVelx());
-            if (direcao.equals("direita"))  setX(getX() + getVelx());
-            if (direcao.equals("cima"))     setY(getY() - getVely());
-            if (direcao.equals("baixo"))    setY(getY() + getVely());
+        if (direcao == Direcao.ESQUERDA) setX(getX() - getVelx());
+        if (direcao == Direcao.DIREITA)  setX(getX() + getVelx());
+        if (direcao == Direcao.CIMA)     setY(getY() - getVely());
+        if (direcao == Direcao.BAIXO)    setY(getY() + getVely());
         }
 
 

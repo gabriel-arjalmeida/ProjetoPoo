@@ -5,6 +5,8 @@ import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
+import java.util.ArrayList;
+
 
 public class Jogo {
 
@@ -19,6 +21,8 @@ public class Jogo {
     private Cena cenario;
     private Image IMGmapa;
     private Image IMGKlaus;
+
+    private ArrayList<ObjetoJogo> objetos = new ArrayList<>();
 
 
 
@@ -39,8 +43,17 @@ public class Jogo {
         }catch(IllegalArgumentException k){
             System.out.println(k.getMessage());
         }
-        cenario = new Cena(0,0,2,2,IMGmapa.getWidth(),IMGmapa.getHeight(),IMGmapa,largura,altura);
+        cenario = new Cena(0,0,0.7,0.7,IMGmapa.getWidth(),IMGmapa.getHeight(),IMGmapa,largura,altura);
         klaus = new Klaus(100,100,0.7,0.7,100,100,IMGKlaus);
+
+
+        /*
+         Adiciona klaus e cenario em objetos.
+        */
+        objetos.add(cenario);
+        objetos.add(klaus);
+
+        //objetos.add(ilza);
     }
 
     public void atualizar(){
@@ -49,20 +62,20 @@ public class Jogo {
         //atualiza os valores bools antes da movimentação
         cenario.verificarBorda();
         if(direita){
-            klaus.mover("direita");
-            cenario.mover("esquerda");
+            klaus.mover(Direcao.DIREITA);
+            cenario.mover(Direcao.ESQUERDA);
         }
         if(esquerda){
-            klaus.mover("esquerda");
-            cenario.mover("direita");
+            klaus.mover(Direcao.ESQUERDA);
+            cenario.mover(Direcao.DIREITA);
         }
         if(cima){
-            klaus.mover("cima");
-            cenario.mover("baixo");
+            klaus.mover(Direcao.CIMA);
+            cenario.mover(Direcao.BAIXO);
         }
         if(baixo){
-            klaus.mover("baixo");
-            cenario.mover("cima");
+            klaus.mover(Direcao.BAIXO);
+            cenario.mover(Direcao.CIMA);
         }
         //verifica a colisao com as bordas
         //atualiza os valores bool depois da movimentação
@@ -72,14 +85,15 @@ public class Jogo {
 
     public void desenhar(GraphicsContext g){
 
-
-        cenario.desenhar(g);
-        klaus.desenhar(g);
-
-        //ilza.desenhar(g);
-
+        /*
+        Desenha a lista objetos(Klaus e cenario)
+         */
+        for (ObjetoJogo o : objetos){
+            o.desenhar(g);
+        }
 
     }
+
     public void teclaPressionada(KeyEvent e) {
         if (e.getCode() == KeyCode.W) cima = true;
         if (e.getCode() == KeyCode.S) baixo = true;

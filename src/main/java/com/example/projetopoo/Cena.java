@@ -113,22 +113,22 @@ public class Cena extends ObjetoJogo{
             setY(getY() + getVely());
     }*/
     @Override
-    public void mover(String direcao) {
+    public void mover(Direcao direcao) {
 
         // Cenário se movimentando para a esquerda
-        if (!atingiuBordaDireita && direcao.equals("esquerda"))
+        if (!atingiuBordaDireita && direcao == Direcao.ESQUERDA)
             setX(getX() - getVelx());
 
         // Cenário se movimentando para a direita
-        if (!atingiuBordaEsquerda && direcao.equals("direita"))
+        if (!atingiuBordaEsquerda && direcao == Direcao.DIREITA)
             setX(getX() + getVelx());
 
         // Cenário se movimentando para cima
-        if (!atingiuBordaBaixo && direcao.equals("cima"))
+        if (!atingiuBordaBaixo && direcao == Direcao.CIMA)
             setY(getY() - getVely());
 
         // Cenário se movimentando para baixo
-        if (!atingiuBordaCima && direcao.equals("baixo"))
+        if (!atingiuBordaCima && direcao == Direcao.BAIXO)
             setY(getY() + getVely());
     }
     public void verificarBorda() {
