@@ -7,8 +7,9 @@ import javafx.scene.paint.Color;
 
 public class Klaus extends Entidades {
     private Image IMGKlaus;
-    public Klaus(double x, double y, double velx, double vely, double largura, double altura, Image IMGKlaus) {
-        super(x, y, velx, vely, largura, altura);
+
+    public Klaus(double x, double y, double velx, double vely, double largura, double altura, double alturaTela, double larguraTela, int vida, int vidaMaxima, Image IMGKlaus) {
+        super(x, y, velx, vely, largura, altura, alturaTela, larguraTela, vida, vidaMaxima);
         this.IMGKlaus = IMGKlaus;
     }
 
@@ -74,13 +75,13 @@ public class Klaus extends Entidades {
 
     @Override
     public void mover(Direcao direcao) {
+        super.moverPersonagem(direcao);
+    }
 
-        if (direcao == Direcao.ESQUERDA) setX(getX() - getVelx());
-        if (direcao == Direcao.DIREITA)  setX(getX() + getVelx());
-        if (direcao == Direcao.CIMA)     setY(getY() - getVely());
-        if (direcao == Direcao.BAIXO)    setY(getY() + getVely());
-        }
-
+    @Override
+    public void verificarBorda() {
+        super.verificarBorda();
+    }
 
     @Override
     public void desenhar(GraphicsContext g) {

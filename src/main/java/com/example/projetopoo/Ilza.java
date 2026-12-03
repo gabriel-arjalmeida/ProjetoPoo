@@ -5,8 +5,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class Ilza extends Entidades {
-    public Ilza(double x, double y, double velx, double vely, double largura, double altura) {
-        super(x, y, velx, vely, largura, altura);
+    public Ilza(double x, double y, double velx, double vely, double largura, double altura, double alturaTela, double larguraTela, int vida, int vidaMaxima) {
+        super(x, y, velx, vely, largura, altura, alturaTela, larguraTela, vida, vidaMaxima);
     }
 
     @Override

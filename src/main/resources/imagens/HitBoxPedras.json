@@ -1,0 +1,421 @@
+
+
+
+{
+  "imagem": {
+    "w": 3000,
+    "h": 2000
+  },
+  "objetos": [
+    {
+      "nome": "ruina parede",
+      "tipo": "solida",
+      "x": 608,
+      "y": 243,
+      "w": 627,
+      "h": 291,
+      "centro_x": 921.5,
+      "centro_y": 388.5
+    },
+    {
+      "nome": "pedra 1",
+      "tipo": "solida",
+      "x": 979,
+      "y": 1161,
+      "w": 104,
+      "h": 64,
+      "centro_x": 1031,
+      "centro_y": 1193
+    },
+    {
+      "nome": "pedra 2",
+      "tipo": "solida",
+      "x": 771,
+      "y": 1019,
+      "w": 88,
+      "h": 61,
+      "centro_x": 815,
+      "centro_y": 1049.5
+    },
+    {
+      "nome": "pedra 3",
+      "tipo": "solida",
+      "x": 423,
+      "y": 790,
+      "w": 88,
+      "h": 61,
+      "centro_x": 467,
+      "centro_y": 820.5
+    },
+    {
+      "nome": "pedra 4",
+      "tipo": "solida",
+      "x": 281,
+      "y": 607,
+      "w": 88,
+      "h": 61,
+      "centro_x": 325,
+      "centro_y": 637.5
+    },
+    {
+      "nome": "pedra 5",
+      "tipo": "solida",
+      "x": 39,
+      "y": 1052,
+      "w": 88,
+      "h": 61,
+      "centro_x": 83,
+      "centro_y": 1082.5
+    },
+    {
+      "nome": "pedra 6",
+      "tipo": "solida",
+      "x": 665,
+      "y": 1286,
+      "w": 88,
+      "h": 61,
+      "centro_x": 709,
+      "centro_y": 1316.5
+    },
+    {
+      "nome": "pedra 7",
+      "tipo": "solida",
+      "x": 172,
+      "y": 1353,
+      "w": 145,
+      "h": 87,
+      "centro_x": 244.5,
+      "centro_y": 1396.5
+    },
+    {
+      "nome": "pedra 8",
+      "tipo": "solida",
+      "x": 438,
+      "y": 1538,
+      "w": 88,
+      "h": 61,
+      "centro_x": 482,
+      "centro_y": 1568.5
+    },
+    {
+      "nome": "pedra 9",
+      "tipo": "solida",
+      "x": 193,
+      "y": 1688,
+      "w": 88,
+      "h": 61,
+      "centro_x": 237,
+      "centro_y": 1718.5
+    },
+    {
+      "nome": "pedra 10",
+      "tipo": "solida",
+      "x": 60,
+      "y": 1841,
+      "w": 113,
+      "h": 80,
+      "centro_x": 116.5,
+      "centro_y": 1881
+    },
+    {
+      "nome": "pedra 11",
+      "tipo": "solida",
+      "x": 891,
+      "y": 1860,
+      "w": 88,
+      "h": 61,
+      "centro_x": 935,
+      "centro_y": 1890.5
+    },
+    {
+      "nome": "pedra 12",
+      "tipo": "solida",
+      "x": 1067,
+      "y": 1573,
+      "w": 88,
+      "h": 61,
+      "centro_x": 1111,
+      "centro_y": 1603.5
+    },
+    {
+      "nome": "pedra 13",
+      "tipo": "solida",
+      "x": 1328,
+      "y": 710,
+      "w": 69,
+      "h": 55,
+      "centro_x": 1362.5,
+      "centro_y": 737.5
+    },
+    {
+      "nome": "pedra 14",
+      "tipo": "solida",
+      "x": 1490,
+      "y": 1919,
+      "w": 88,
+      "h": 61,
+      "centro_x": 1534,
+      "centro_y": 1949.5
+    },
+    {
+      "nome": "pedra 15",
+      "tipo": "solida",
+      "x": 1957,
+      "y": 1848,
+      "w": 88,
+      "h": 61,
+      "centro_x": 2001,
+      "centro_y": 1878.5
+    },
+    {
+      "nome": "pedra 16",
+      "tipo": "solida",
+      "x": 1759,
+      "y": 1488,
+      "w": 88,
+      "h": 61,
+      "centro_x": 1803,
+      "centro_y": 1518.5
+    },
+    {
+      "nome": "pedra 17",
+      "tipo": "solida",
+      "x": 1589,
+      "y": 1134,
+      "w": 88,
+      "h": 61,
+      "centro_x": 1633,
+      "centro_y": 1164.5
+    },
+    {
+      "nome": "pedra 18",
+      "tipo": "solida",
+      "x": 1733,
+      "y": 979,
+      "w": 88,
+      "h": 61,
+      "centro_x": 1777,
+      "centro_y": 1009.5
+    },
+    {
+      "nome": "pedra 19",
+      "tipo": "solida",
+      "x": 2045,
+      "y": 799,
+      "w": 60,
+      "h": 42,
+      "centro_x": 2075,
+      "centro_y": 820
+    },
+    {
+      "nome": "pedra 20",
+      "tipo": "solida",
+      "x": 1844,
+      "y": 1257,
+      "w": 60,
+      "h": 42,
+      "centro_x": 1874,
+      "centro_y": 1278
+    },
+    {
+      "nome": "pedra 21",
+      "tipo": "solida",
+      "x": 2212,
+      "y": 1702,
+      "w": 60,
+      "h": 42,
+      "centro_x": 2242,
+      "centro_y": 1723
+    },
+    {
+      "nome": "pedra 22",
+      "tipo": "solida",
+      "x": 2287,
+      "y": 1361,
+      "w": 150,
+      "h": 92,
+      "centro_x": 2362,
+      "centro_y": 1407
+    },
+    {
+      "nome": "pedra 23",
+      "tipo": "solida",
+      "x": 2599,
+      "y": 1725,
+      "w": 150,
+      "h": 92,
+      "centro_x": 2674,
+      "centro_y": 1771
+    },
+    {
+      "nome": "pedra 24",
+      "tipo": "solida",
+      "x": 2365,
+      "y": 1541,
+      "w": 60,
+      "h": 42,
+      "centro_x": 2395,
+      "centro_y": 1562
+    },
+    {
+      "nome": "pedra 25",
+      "tipo": "solida",
+      "x": 2391,
+      "y": 889,
+      "w": 125,
+      "h": 73,
+      "centro_x": 2453.5,
+      "centro_y": 925.5
+    },
+    {
+      "nome": "pedra 26",
+      "tipo": "solida",
+      "x": 2767,
+      "y": 576,
+      "w": 60,
+      "h": 42,
+      "centro_x": 2797,
+      "centro_y": 597
+    },
+    {
+      "nome": "pedra 27",
+      "tipo": "solida",
+      "x": 2722,
+      "y": 967,
+      "w": 88,
+      "h": 61,
+      "centro_x": 2766,
+      "centro_y": 997.5
+    },
+    {
+      "nome": "pedra 28",
+      "tipo": "solida",
+      "x": 2875,
+      "y": 1285,
+      "w": 88,
+      "h": 61,
+      "centro_x": 2919,
+      "centro_y": 1315.5
+    },
+    {
+      "nome": "pedra 29",
+      "tipo": "solida",
+      "x": 2192,
+      "y": 1136,
+      "w": 88,
+      "h": 61,
+      "centro_x": 2236,
+      "centro_y": 1166.5
+    },
+    {
+      "nome": "pedra 30",
+      "tipo": "solida",
+      "x": 82,
+      "y": 123,
+      "w": 94,
+      "h": 70,
+      "centro_x": 129,
+      "centro_y": 158
+    },
+    {
+      "nome": "ruina parede Entrada",
+      "tipo": "solida",
+      "x": 1628,
+      "y": 4,
+      "w": 381,
+      "h": 465,
+      "centro_x": 1818.5,
+      "centro_y": 236.5
+    },
+    {
+      "nome": "ruina parede Entrada 2",
+      "tipo": "solida",
+      "x": 2145,
+      "y": -8,
+      "w": 872,
+      "h": 486,
+      "centro_x": 2581,
+      "centro_y": 235
+    },
+    {
+      "nome": "ruina parede sla",
+      "tipo": "solida",
+      "x": 1274,
+      "y": 354,
+      "w": 130,
+      "h": 194,
+      "centro_x": 1339,
+      "centro_y": 451
+    },
+    {
+      "nome": "ruina parede sla 2",
+      "tipo": "solida",
+      "x": 414,
+      "y": 392,
+      "w": 167,
+      "h": 113,
+      "centro_x": 497.5,
+      "centro_y": 448.5
+    },
+    {
+      "nome": "ruina parede paredinha",
+      "tipo": "solida",
+      "x": 1528,
+      "y": 669,
+      "w": 105,
+      "h": 76,
+      "centro_x": 1580.5,
+      "centro_y": 707
+    },
+    {
+      "nome": "ruina parede escombro",
+      "tipo": "solida",
+      "x": 1031,
+      "y": 509,
+      "w": 40,
+      "h": 105,
+      "centro_x": 1051,
+      "centro_y": 561.5
+    },
+    {
+      "nome": "ruina parede escombro 2",
+      "tipo": "solida",
+      "x": 782,
+      "y": 498,
+      "w": 40,
+      "h": 105,
+      "centro_x": 802,
+      "centro_y": 550.5
+    },
+    {
+      "nome": "pedra 31",
+      "tipo": "solida",
+      "x": 1110,
+      "y": 537,
+      "w": 58,
+      "h": 47,
+      "centro_x": 1139,
+      "centro_y": 560.5
+    },
+    {
+      "nome": "ruina parede macumba",
+      "tipo": "solida",
+      "x": 1976,
+      "y": 429,
+      "w": 54,
+      "h": 105,
+      "centro_x": 2003,
+      "centro_y": 481.5
+    },
+    {
+      "nome": "ruina parede macumba (cópia)",
+      "tipo": "solida",
+      "x": 2135,
+      "y": 420,
+      "w": 54,
+      "h": 105,
+      "centro_x": 2162,
+      "centro_y": 472.5
+    }
+  ]
+}

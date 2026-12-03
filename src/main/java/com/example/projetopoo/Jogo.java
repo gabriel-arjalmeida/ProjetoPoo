@@ -9,7 +9,7 @@ import ClassesJogo.Pocao;
 import ClassesJogo.PocaoVida;
 import java.util.ArrayList;
 
-import java.util.ArrayList;
+
 
 
 public class Jogo {
@@ -48,8 +48,8 @@ public class Jogo {
             System.out.println(k.getMessage());
         }
 
-        cenario = new Cena(0,0,0.7,0.7,IMGmapa.getWidth(),IMGmapa.getHeight(),IMGmapa,largura,altura);
-        klaus = new Klaus(890,560,0.7,0.7,100,100,IMGKlaus);
+        cenario = new Cena(0,0,0.7,0.7,IMGmapa.getWidth(),IMGmapa.getHeight(),largura,altura,IMGmapa);
+        klaus = new Klaus(890,560,0.7,0.7,100,100,altura,largura,30,100,IMGKlaus);
 
 
         /*
@@ -78,15 +78,15 @@ public class Jogo {
             klaus.mover(Direcao.DIREITA);
             cenario.mover(Direcao.ESQUERDA);
         }
-        if(esquerda){
+        else if(esquerda){
             klaus.mover(Direcao.ESQUERDA);
             cenario.mover(Direcao.DIREITA);
         }
-        if(cima){
+        else if(cima){
             klaus.mover(Direcao.CIMA);
             cenario.mover(Direcao.BAIXO);
         }
-        if(baixo){
+        else if(baixo){
             klaus.mover(Direcao.BAIXO);
             cenario.mover(Direcao.CIMA);
         }

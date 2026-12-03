@@ -16,6 +16,10 @@ public abstract class ObjetoJogo {
         this.altura = altura;
     }
 
+    public ObjetoJogo() {
+
+    }
+
     public double getX() {
         return x;
     }
