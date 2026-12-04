@@ -8,8 +8,7 @@ import javafx.scene.input.KeyEvent;
 import ClassesJogo.Pocao;
 import ClassesJogo.PocaoVida;
 import java.util.ArrayList;
-
-
+import java.util.List;
 
 
 public class Jogo {
@@ -28,6 +27,7 @@ public class Jogo {
 
     private ArrayList<ObjetoJogo> objetos = new ArrayList<>();
     private ArrayList<Pocao> inventario = new ArrayList<>();
+    private final List<HitBox> hitboxes = new ArrayList<>();
 
 
 
@@ -48,7 +48,7 @@ public class Jogo {
             System.out.println(k.getMessage());
         }
 
-        cenario = new Cena(0,0,0.7,0.7,IMGmapa.getWidth(),IMGmapa.getHeight(),largura,altura,IMGmapa);
+        cenario = new Cena(0,0,0.7,0.7,IMGmapa.getWidth(),IMGmapa.getHeight(),altura,largura,IMGmapa);
         klaus = new Klaus(890,560,0.7,0.7,100,100,altura,largura,30,100,IMGKlaus);
 
 
@@ -66,6 +66,8 @@ public class Jogo {
 
         inventario.add(new PocaoVida());
 
+        hitboxes.add(new HitBox(639, 91, 0.7, 0.7, 540, 397, altura, largura));
+
     }
 
     public void atualizar(){
@@ -73,6 +75,13 @@ public class Jogo {
         //logica que é chamada a cada frame
         //verifica a colisao com as bordas
         //atualiza os valores bools antes da movimentação
+
+
+
+        // guarda as posições antes de mover
+        double kx = klaus.getX(),    ky = klaus.getY();
+        double cx = cenario.getX(),  cy = cenario.getY();
+
         cenario.verificarBorda();
         if(direita){
             klaus.mover(Direcao.DIREITA);
@@ -90,9 +99,18 @@ public class Jogo {
             klaus.mover(Direcao.BAIXO);
             cenario.mover(Direcao.CIMA);
         }
+
+        // se encostou em alguma hitbox, volta tudo para onde estava
+        if (colide()) {
+            klaus.setX(kx);    klaus.setY(ky);
+            cenario.setX(cx);  cenario.setY(cy);
+        }
+
         //verifica a colisao com as bordas
         //atualiza os valores bool depois da movimentação
         cenario.verificarBorda();
+
+
     }
 
     public void desenhar(GraphicsContext g){
@@ -145,6 +163,17 @@ public class Jogo {
 
         cenario.setLarguraTela(largura);
         cenario.setAlturaTela(altura);
+    }
+    private boolean colide() {
+        double mundoX = klaus.getX() - cenario.getX();
+        double mundoY = klaus.getY() - cenario.getY();
+
+        for (HitBox h : hitboxes) {
+            if (h.colide(mundoX, mundoY, klaus.getLargura(), klaus.getAltura())) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

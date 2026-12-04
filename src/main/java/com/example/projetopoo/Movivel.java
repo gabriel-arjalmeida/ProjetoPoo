@@ -115,11 +115,7 @@ public class Movivel extends ObjetoJogo{
         }
 
 
-        if (direcao == Direcao.CIMA &&
-                getY() - getVely() >= 0) {
 
-            setY(getY() - getVely());
-        }
     }
 
     @Override
