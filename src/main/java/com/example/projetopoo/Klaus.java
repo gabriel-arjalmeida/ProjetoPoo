@@ -8,8 +8,8 @@ public class Klaus extends Entidades {
     private Image IMGKlaus;
 
     //Altura aprites
-    private static final int frameW = 80;
-    private static final int frameH = 128;
+    private static final int frameW = 64;
+    private static final int frameH = 64;
 
     private static final int QUADROS = 8;
     private static final double duracaoCiclo = 1.0;
@@ -118,10 +118,10 @@ public class Klaus extends Entidades {
 
     @Override
     public void desenhar(GraphicsContext g) {
-       int linha = 0;
-       if (direcao == Direcao.CIMA) linha = 1;
-       else if (direcao == Direcao.ESQUERDA) linha = 2;
-       else if (direcao == Direcao.DIREITA) linha = 3;
+        int linha = 2;
+        if (direcao == Direcao.CIMA) linha = 0;
+        else if (direcao == Direcao.ESQUERDA) linha = 1;
+        else if (direcao == Direcao.DIREITA) linha = 3;
        //Nao precisa de baixo pq e o padrao
 
         double sx = andar.getQuadro() * frameW; // onde recortar na folha
