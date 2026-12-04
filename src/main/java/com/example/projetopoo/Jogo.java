@@ -43,13 +43,13 @@ public class Jogo {
             System.out.println(e.getMessage());
         }
             try {
-            IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/Klaus.png"));
+            IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/klaus_andar.png"));
         }catch(IllegalArgumentException k){
             System.out.println(k.getMessage());
         }
 
-        cenario = new Cena(0,0,0.7,0.7,IMGmapa.getWidth(),IMGmapa.getHeight(),altura,largura,IMGmapa);
-        klaus = new Klaus(890,560,0.7,0.7,100,100,altura,largura,30,100,IMGKlaus);
+        cenario = new Cena(0,0,0.5,0.5,IMGmapa.getWidth(),IMGmapa.getHeight(),altura,largura,IMGmapa);
+        klaus = new Klaus(890,560,0.5,0.5,80,128,altura,largura,30,100,IMGKlaus);
 
 
         /*
@@ -67,51 +67,51 @@ public class Jogo {
         inventario.add(new PocaoVida());
 
         //HitBox Casa
-        hitboxes.add(new HitBox(636, 156, 0.7, 0.7, 541, 235, altura, largura));
-        hitboxes.add(new HitBox(636, 389, 0.7, 0.7, 214, 99, altura, largura));
-        hitboxes.add(new HitBox(959, 389, 0.7, 0.7, 218, 99, altura, largura));
+        hitboxes.add(new HitBox(636, 156, 0.5, 0.5, 541, 235, altura, largura));
+        hitboxes.add(new HitBox(636, 389, 0.5, 0.5, 214, 99, altura, largura));
+        hitboxes.add(new HitBox(959, 389, 0.5, 0.5, 218, 99, altura, largura));
 
         // Retângulos
-        hitboxes.add(new HitBox(80, 640, 0.7, 0.7, 209, 125, altura, largura));
-        hitboxes.add(new HitBox(0, 375, 0.7, 0.7, 82, 306, altura, largura));
-        hitboxes.add(new HitBox(337, 709, 0.7, 0.7, 307, 128, altura, largura));
-        hitboxes.add(new HitBox(311, 377, 0.7, 0.7, 269, 108, altura, largura));
-        hitboxes.add(new HitBox(332, 1311, 0.7, 0.7, 428, 159, altura, largura));
-        hitboxes.add(new HitBox(0, 1261, 0.7, 0.7, 299, 165, altura, largura));
-        hitboxes.add(new HitBox(775, 1590, 0.7, 0.7, 573, 136, altura, largura));
-        hitboxes.add(new HitBox(1425, 1463, 0.7, 0.7, 315, 103, altura, largura));
-        hitboxes.add(new HitBox(1970, 1448, 0.7, 0.7, 265, 108, altura, largura));
-        hitboxes.add(new HitBox(2302, 1574, 0.7, 0.7, 709, 134, altura, largura));
-        hitboxes.add(new HitBox(1244, 444, 0.7, 0.7, 27, 50, altura, largura));
+        hitboxes.add(new HitBox(80, 640, 0.5, 0.5, 209, 125, altura, largura));
+        hitboxes.add(new HitBox(0, 375, 0.5, 0.5, 82, 306, altura, largura));
+        hitboxes.add(new HitBox(337, 709, 0.5, 0.5, 307, 128, altura, largura));
+        hitboxes.add(new HitBox(311, 377, 0.5, 0.5, 269, 108, altura, largura));
+        hitboxes.add(new HitBox(332, 1311, 0.5, 0.5, 428, 159, altura, largura));
+        hitboxes.add(new HitBox(0, 1261, 0.5, 0.5, 299, 165, altura, largura));
+        hitboxes.add(new HitBox(775, 1590, 0.5, 0.5, 573, 136, altura, largura));
+        hitboxes.add(new HitBox(1425, 1463, 0.5, 0.5, 315, 103, altura, largura));
+        hitboxes.add(new HitBox(1970, 1448, 0.5, 0.5, 265, 108, altura, largura));
+        hitboxes.add(new HitBox(2302, 1574, 0.5, 0.5, 709, 134, altura, largura));
+        hitboxes.add(new HitBox(1244, 444, 0.5, 0.5, 27, 50, altura, largura));
 
 // Elipses (retângulo que cobre a elipse inteira)
-        hitboxes.add(new HitBox(375, 519, 0.7, 0.7, 182, 180, altura, largura));
-        hitboxes.add(new HitBox(419, 72, 0.7, 0.7, 98, 82, altura, largura));
-        hitboxes.add(new HitBox(419, 984, 0.7, 0.7, 156, 178, altura, largura));
-        hitboxes.add(new HitBox(370, 1060, 0.7, 0.7, 76, 86, altura, largura));
-        hitboxes.add(new HitBox(865, 1260, 0.7, 0.7, 120, 122, altura, largura));
-        hitboxes.add(new HitBox(1470, 1234, 0.7, 0.7, 88, 114, altura, largura));
-        hitboxes.add(new HitBox(2078, 1146, 0.7, 0.7, 126, 124, altura, largura));
-        hitboxes.add(new HitBox(2044, 1567, 0.7, 0.7, 180, 158, altura, largura));
-        hitboxes.add(new HitBox(1546, 245, 0.7, 0.7, 104, 108, altura, largura));
-        hitboxes.add(new HitBox(1733, 411, 0.7, 0.7, 118, 100, altura, largura));
-        hitboxes.add(new HitBox(1950, 765, 0.7, 0.7, 94, 90, altura, largura));
-        hitboxes.add(new HitBox(2110, 836, 0.7, 0.7, 68, 56, altura, largura));
-        hitboxes.add(new HitBox(1989, 609, 0.7, 0.7, 102, 80, altura, largura));
-        hitboxes.add(new HitBox(1887, 627, 0.7, 0.7, 66, 64, altura, largura));
-        hitboxes.add(new HitBox(2619, 536, 0.7, 0.7, 94, 112, altura, largura));
-        hitboxes.add(new HitBox(2768, 588, 0.7, 0.7, 70, 60, altura, largura));
-        hitboxes.add(new HitBox(2858, 425, 0.7, 0.7, 92, 112, altura, largura));
-        hitboxes.add(new HitBox(1950, 563, 0.7, 0.7, 66, 64, altura, largura));
-        hitboxes.add(new HitBox(1431, 759, 0.7, 0.7, 80, 64, altura, largura));
-        hitboxes.add(new HitBox(1476, 1567, 0.7, 0.7, 162, 168, altura, largura));
+        hitboxes.add(new HitBox(375, 519, 0.5, 0.5, 182, 180, altura, largura));
+        hitboxes.add(new HitBox(419, 72, 0.5, 0.5, 98, 82, altura, largura));
+        hitboxes.add(new HitBox(419, 984, 0.5, 0.5, 156, 178, altura, largura));
+        hitboxes.add(new HitBox(370, 1060, 0.5, 0.5, 76, 86, altura, largura));
+        hitboxes.add(new HitBox(865, 1260, 0.5, 0.5, 120, 122, altura, largura));
+        hitboxes.add(new HitBox(1470, 1234, 0.5, 0.5, 88, 114, altura, largura));
+        hitboxes.add(new HitBox(2078, 1146, 0.5, 0.5, 126, 124, altura, largura));
+        hitboxes.add(new HitBox(2044, 1567, 0.5, 0.5, 180, 158, altura, largura));
+        hitboxes.add(new HitBox(1546, 245, 0.5, 0.5, 104, 108, altura, largura));
+        hitboxes.add(new HitBox(1733, 411, 0.5, 0.5, 118, 100, altura, largura));
+        hitboxes.add(new HitBox(1950, 765, 0.5, 0.5, 94, 90, altura, largura));
+        hitboxes.add(new HitBox(2110, 836, 0.5, 0.5, 68, 56, altura, largura));
+        hitboxes.add(new HitBox(1989, 609, 0.5, 0.5, 102, 80, altura, largura));
+        hitboxes.add(new HitBox(1887, 627, 0.5, 0.5, 66, 64, altura, largura));
+        hitboxes.add(new HitBox(2619, 536, 0.5, 0.5, 94, 112, altura, largura));
+        hitboxes.add(new HitBox(2768, 588, 0.5, 0.5, 70, 60, altura, largura));
+        hitboxes.add(new HitBox(2858, 425, 0.5, 0.5, 92, 112, altura, largura));
+        hitboxes.add(new HitBox(1950, 563, 0.5, 0.5, 66, 64, altura, largura));
+        hitboxes.add(new HitBox(1431, 759, 0.5, 0.5, 80, 64, altura, largura));
+        hitboxes.add(new HitBox(1476, 1567, 0.5, 0.5, 162, 168, altura, largura));
 
 // Polylines (retângulo que cobre a forma inteira)
         //ESTA FALTANDO AS QUE FICA PERTO DA CASA!!!!
-        hitboxes.add(new HitBox(1350, 1497, 0.7, 0.7, 77, 94, altura, largura));
-        hitboxes.add(new HitBox(777, 1497, 0.7, 0.7, 24, 242, altura, largura));
-        hitboxes.add(new HitBox(299, 1264, 0.7, 0.7, 32, 179, altura, largura));
-        hitboxes.add(new HitBox(2239, 1489, 0.7, 0.7, 67, 182, altura, largura));
+        hitboxes.add(new HitBox(1350, 1497, 0.5, 0.5, 77, 94, altura, largura));
+        hitboxes.add(new HitBox(777, 1497, 0.5, 0.5, 24, 242, altura, largura));
+        hitboxes.add(new HitBox(299, 1264, 0.5, 0.5, 32, 179, altura, largura));
+        hitboxes.add(new HitBox(2239, 1489, 0.5, 0.5, 67, 182, altura, largura));
 
     }
 
@@ -131,19 +131,29 @@ public class Jogo {
         if(direita){
             klaus.mover(Direcao.DIREITA);
             cenario.mover(Direcao.ESQUERDA);
+            klaus.setDirecao(Direcao.DIREITA);
         }
         else if(esquerda){
             klaus.mover(Direcao.ESQUERDA);
             cenario.mover(Direcao.DIREITA);
+            klaus.setDirecao(Direcao.ESQUERDA);
         }
         else if(cima){
             klaus.mover(Direcao.CIMA);
             cenario.mover(Direcao.BAIXO);
+            klaus.setDirecao(Direcao.CIMA);
         }
         else if(baixo){
             klaus.mover(Direcao.BAIXO);
             cenario.mover(Direcao.CIMA);
+            klaus.setDirecao(Direcao.BAIXO);
         }
+
+        // só anima se o personagem ou o cenário realmente se moveram
+        boolean andou = klaus.getX() != kx || klaus.getY() != ky
+                || cenario.getX() != cx || cenario.getY() != cy;
+        klaus.atualizarAnimacao(andou);
+
 
         // se encostou em alguma hitbox, volta tudo para onde estava
         if (colide()) {
@@ -211,8 +221,8 @@ public class Jogo {
     }
     private boolean colide() {
         // Hitbox só dos pés do Klaus para n bugar o sprite com as hitbox
-        double pesX = klaus.getX() + klaus.getLargura() * 0.08;
-        double pesY = klaus.getY() + klaus.getAltura()  * 0.70;
+        double pesX = klaus.getX() + klaus.getLargura() * 0.20;
+        double pesY = klaus.getY() + klaus.getAltura()  * 0.60;
         double pesLargura = klaus.getLargura() * 0.65;
         double pesAltura  = klaus.getAltura()  * 0.30;
 
