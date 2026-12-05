@@ -7,7 +7,7 @@
 <?import javafx.scene.shape.Polyline?>
 <?import javafx.scene.shape.Rectangle?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="2000.0" prefWidth="3000.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="2000.0" prefWidth="3000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <ImageView fitHeight="2000.0" fitWidth="3000.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -54,5 +54,27 @@
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="306.0" layoutY="375.0" opacity="0.52" stroke="BLACK" strokeType="INSIDE" width="82.0" />
       <Polyline fill="CHARTREUSE" layoutX="300.0" layoutY="660.0" points="15.0, -8.0, 37.0, 47.0, 37.0, 164.0, -17.0, -20.0" strokeType="INSIDE" />
       <Polyline fill="CHARTREUSE" layoutX="310.0" layoutY="670.0" points="-21.0, 16.0, 2.0, 70.0, 37.0, 164.0, -21.0, 95.0" strokeType="INSIDE" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="165.0" layoutX="2218.0" layoutY="191.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="265.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="284.0" layoutX="2483.0" layoutY="74.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="102.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="165.0" layoutX="2438.0" layoutY="362.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="156.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="375.0" layoutX="2590.0" layoutY="191.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="82.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="125.0" layoutX="2493.0" layoutY="518.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="82.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="375.0" layoutX="2107.0" layoutY="119.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="110.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="179.0" layoutX="2218.0" layoutY="359.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="70.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="148.0" layoutX="2727.0" layoutY="347.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="70.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="148.0" layoutX="2672.0" layoutY="347.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="70.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="128.0" layoutX="2672.0" layoutY="237.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="54.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="324.0" layoutX="2016.0" layoutY="242.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="88.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="239.0" layoutX="1893.0" layoutY="359.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="120.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="148.0" layoutX="2134.0" layoutY="498.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="88.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ff1f1f" height="134.0" layoutX="2288.0" layoutY="356.0" opacity="0.43" stroke="BLACK" strokeType="INSIDE" width="147.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="125.0" layoutX="2531.0" layoutY="1121.0" opacity="0.5" stroke="BLACK" strokeType="INSIDE" width="351.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="74.0" layoutX="2707.0" layoutY="942.0" opacity="0.5" rotate="-92.3" stroke="BLACK" strokeType="INSIDE" width="351.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="125.0" layoutX="2846.0" layoutY="670.0" opacity="0.5" rotate="-66.8" stroke="BLACK" strokeType="INSIDE" width="162.0" />
+      <Ellipse fill="DODGERBLUE" layoutX="2865.0" layoutY="1410.0" opacity="0.42" radiusX="105.0" radiusY="99.0" stroke="BLACK" strokeType="INSIDE" />
+      <Ellipse fill="DODGERBLUE" layoutX="211.0" layoutY="1544.0" opacity="0.42" radiusX="78.0" radiusY="83.0" stroke="BLACK" strokeType="INSIDE" />
+      <Ellipse fill="DODGERBLUE" layoutX="821.0" layoutY="1809.0" opacity="0.42" radiusX="78.0" radiusY="83.0" stroke="BLACK" strokeType="INSIDE" />
+      <Ellipse fill="DODGERBLUE" layoutX="384.0" layoutY="1872.0" opacity="0.42" radiusX="60.0" radiusY="63.0" stroke="BLACK" strokeType="INSIDE" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="108.0" layoutX="1740.0" layoutY="1455.0" opacity="0.52" stroke="BLACK" strokeType="INSIDE" width="265.0" />
    </children>
 </Pane>
