@@ -1,0 +1,7 @@
+{
+  "mapa": "/imagens/mundo2.png",
+  "largura": 3000,
+  "altura": 2000,
+  "hitboxes": [],
+  "portais": []
+}

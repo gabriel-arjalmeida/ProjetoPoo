@@ -74,6 +74,10 @@ public class Cena extends Movivel{
         super.setAltura(altura);
     }
 
+    public void setMapa(Image mapa) {
+        this.mapa = mapa;
+    }
+
     @Override
     public void mover(Direcao direcao) {
         super.mover(direcao);

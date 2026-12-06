@@ -11,7 +11,7 @@
    <children>
       <ImageView fitHeight="2000.0" fitWidth="3000.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../imagens/cenarioFloresta.png" />
+            <Image url="@../../../imagens/mundo1.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="235.0" layoutX="636.0" layoutY="156.0" opacity="0.52" stroke="BLACK" strokeType="INSIDE" width="541.0" />
