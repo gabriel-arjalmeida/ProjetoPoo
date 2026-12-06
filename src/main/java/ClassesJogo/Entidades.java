@@ -17,6 +17,8 @@ public abstract class Entidades extends Movivel {
         this.vidaMaxima = vidaMaxima;
     }
 
+
+
     public void curar(int quantidade){
         vida = Math.min(vida + quantidade, vidaMaxima);
 

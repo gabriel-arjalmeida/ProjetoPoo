@@ -22,10 +22,19 @@ public class Jogo {
     private Klaus klaus;
     private Ilza ilza;
     private Cena cenario;
+    private Adam adam;
+    private Dialogo dialogoAdam;
     private Image IMGmapa;
     private Image IMGKlaus;
+    private Image klausDialogo;
+    private Image ilzaDialogo;
+    private Image adamDialogo;
+
+    private boolean conversando = false;
+    private boolean ePressionado = false;
 
     private ArrayList<ObjetoJogo> objetos = new ArrayList<>();
+    private ArrayList<Movivel> movemComCenario = new ArrayList<>();
     private ArrayList<Pocao> inventario = new ArrayList<>();
     private final List<HitBox> hitboxes = new ArrayList<>();
 
@@ -35,6 +44,14 @@ public class Jogo {
         //inicializar variaveis e objetos
         this.altura = altura;
         this.largura = largura;
+        try{
+            klausDialogo = new Image(getClass().getResourceAsStream("/imagens/KlausDialogo.png"));
+            adamDialogo = new Image(getClass().getResourceAsStream("/imagens/AdamDialogo.png"));
+            ilzaDialogo = new Image(getClass().getResourceAsStream("/imagens/ilzaDialogo.png"));
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
 
         //ilza = new Ilza(50,50,1.2,1.2,20,20);
         try {
@@ -50,6 +67,11 @@ public class Jogo {
 
         cenario = new Cena(0,0,1.4,1.4,IMGmapa.getWidth(),IMGmapa.getHeight(),altura,largura,IMGmapa);
         klaus = new Klaus(890,560,0.7,0.7,128,128,altura,largura,30,100,IMGKlaus);
+        adam = new Adam(1500,871,1.4,1.4,50,50,altura,largura);
+
+        dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
+                .comCaixas(adamDialogo, klausDialogo, ilzaDialogo);
+
 
 
         /*
@@ -57,6 +79,12 @@ public class Jogo {
         */
         objetos.add(cenario);
         objetos.add(klaus);
+        objetos.add(adam);
+
+        //Adiciona objetos que movem juntamente com a cena a lista
+        movemComCenario.add(cenario);
+        movemComCenario.add(adam);
+
         //objetos.add(ilza);
 
 
@@ -158,25 +186,35 @@ public class Jogo {
         double kx = klaus.getX(),    ky = klaus.getY();
         double cx = cenario.getX(),  cy = cenario.getY();
 
-        cenario.verificarBorda();
+        for(Movivel m : movemComCenario) {
+            m.verificarBorda();
+        }
         if(direita){
             klaus.mover(Direcao.DIREITA);
-            cenario.mover(Direcao.ESQUERDA);
+            for(Movivel m : movemComCenario) {
+                m.mover(Direcao.ESQUERDA);
+            }
             klaus.setDirecao(Direcao.DIREITA);
         }
         else if(esquerda){
             klaus.mover(Direcao.ESQUERDA);
-            cenario.mover(Direcao.DIREITA);
+            for(Movivel m : movemComCenario) {
+                m.mover(Direcao.DIREITA);
+            }
             klaus.setDirecao(Direcao.ESQUERDA);
         }
         else if(cima){
             klaus.mover(Direcao.CIMA);
-            cenario.mover(Direcao.BAIXO);
+            for(Movivel m : movemComCenario) {
+                m.mover(Direcao.BAIXO);
+            }
             klaus.setDirecao(Direcao.CIMA);
         }
         else if(baixo){
             klaus.mover(Direcao.BAIXO);
-            cenario.mover(Direcao.CIMA);
+            for(Movivel m : movemComCenario) {
+                m.mover(Direcao.CIMA);
+            }
             klaus.setDirecao(Direcao.BAIXO);
         }
 
@@ -194,8 +232,9 @@ public class Jogo {
 
         //verifica a colisao com as bordas
         //atualiza os valores bool depois da movimentação
-        cenario.verificarBorda();
-
+        for(Movivel m : movemComCenario) {
+            m.verificarBorda();
+        }
 
     }
 
@@ -207,8 +246,14 @@ public class Jogo {
         for (ObjetoJogo o : objetos){
             o.desenhar(g);
         }
+        if (conversando) {
+            dialogoAdam.desenhar(g, largura, altura);
+        } else if (pertoDoAdam()) {
+            adam.desenharAviso(g);
+        }
 
     }
+
 
     private void usarPocao(int posicao){
 
@@ -225,15 +270,32 @@ public class Jogo {
     }
 
     public void teclaPressionada(KeyEvent e) {
+
+        // durante a conversa, só o E funciona: passa para a próxima fala
+        if (conversando) {
+            if (e.getCode() == KeyCode.E && !ePressionado) {
+                ePressionado = true;
+                dialogoAdam.avancar();
+                if (dialogoAdam.terminou()) {
+                    conversando = false;   // acabou as falas, volta pro jogo
+                }
+            }
+            return;
+        }
+
         if (e.getCode() == KeyCode.W) cima = true;
         if (e.getCode() == KeyCode.S) baixo = true;
         if (e.getCode() == KeyCode.A) esquerda = true;
         if (e.getCode() == KeyCode.D) direita = true;
 
-
-        //Teste da Poção de vida I printa no terminal e 1 cura a vida
         if (e.getCode() == KeyCode.DIGIT1) usarPocao(0);
         if (e.getCode() == KeyCode.I) mostrarStatus();
+
+        if (e.getCode() == KeyCode.E && pertoDoAdam()) {
+            ePressionado = true;
+            iniciarConversa();
+            return;
+        }
     }
 
     public void teclaLiberada(KeyEvent e) {
@@ -241,6 +303,8 @@ public class Jogo {
         if (e.getCode() == KeyCode.S) baixo = false;
         if (e.getCode() == KeyCode.A) esquerda = false;
         if (e.getCode() == KeyCode.D) direita = false;
+
+        if (e.getCode() == KeyCode.E) ePressionado = false;
     }
 
     public void atualizarDimensoes(double largura, double altura) {
@@ -266,6 +330,18 @@ public class Jogo {
             }
         }
         return false;
+    }
+    private boolean pertoDoAdam() {
+        double kx = klaus.getX() + klaus.getLargura() / 2;
+        double ky = klaus.getY() + klaus.getAltura() / 2;
+        double ax = adam.getX() + adam.getLargura() / 2;
+        double ay = adam.getY() + adam.getAltura() / 2;
+        return Math.hypot(kx - ax, ky - ay) <= 150;
+    }
+    private void iniciarConversa() {
+        cima = baixo = esquerda = direita = false;
+        dialogoAdam.reiniciar();
+        conversando = true;
     }
 
 }

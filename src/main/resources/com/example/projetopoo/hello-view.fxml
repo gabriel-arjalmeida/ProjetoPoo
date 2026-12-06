@@ -76,5 +76,6 @@
       <Ellipse fill="DODGERBLUE" layoutX="821.0" layoutY="1809.0" opacity="0.42" radiusX="78.0" radiusY="83.0" stroke="BLACK" strokeType="INSIDE" />
       <Ellipse fill="DODGERBLUE" layoutX="384.0" layoutY="1872.0" opacity="0.42" radiusX="60.0" radiusY="63.0" stroke="BLACK" strokeType="INSIDE" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="108.0" layoutX="1740.0" layoutY="1455.0" opacity="0.52" stroke="BLACK" strokeType="INSIDE" width="265.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="200.0" layoutX="1500.0" layoutY="871.0" stroke="BLACK" strokeType="INSIDE" width="200.0" />
    </children>
 </Pane>

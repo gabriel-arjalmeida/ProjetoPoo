@@ -16,6 +16,8 @@ public class Movivel extends ObjetoJogo{
         this.larguraTela = larguraTela;
     }
 
+
+
     public double getAlturaTela() {
         return alturaTela;
     }

@@ -1,0 +1,40 @@
+{
+  "falas": [
+    { "nome": "ADAM",
+      "texto": "Ora, ora. Quem diria encontrar vocês por aqui."
+    },
+    { "nome": "ILZA",
+      "texto": "Adam? O que está fazendo nessa floresta?"
+    },
+    { "nome": "ADAM",
+      "texto": "Poderia fazer a mesma pergunta. Mas, considerando a situação, imagino que estejam procurando alguma coisa."
+    },
+    { "nome": "KLAUS",
+      "texto": "Estamos tentando encontrar uma poção para salvar meu pai."
+    },
+    { "nome": "ADAM",
+      "texto": "Entendo. Então provavelmente estão seguindo em direção ao Monte do Corvo Negro."
+    },
+    { "nome": "ILZA",
+      "texto": "Sabe como chegamos lá?"
+    },
+    { "nome": "ADAM",
+      "texto": "Continuem pela trilha até encontrarem uma passagem de pedra. Há uma criatura protegendo a região. Se conseguirem passar por ela, encontrarão o caminho para a próxima área."
+    },
+    { "nome": "KLAUS",
+      "texto": "Que criatura?"
+    },
+    { "nome": "ADAM",
+      "texto": "Um Golem de Fogo. E, pelo que ouvi, ele não costuma receber visitantes com muita gentileza."
+    },
+    { "nome": "ILZA",
+      "texto": "Ótimo. Mais um monstro no nosso caminho."
+    },
+    { "nome": "ADAM",
+      "texto": "Não sejam imprudentes. Klaus, evite depender demais do fogo. Há criaturas que podem absorver esse tipo de energia."
+    },
+    { "nome": "KLAUS",
+      "texto": "Vou me lembrar disso."
+    }
+  ]
+}

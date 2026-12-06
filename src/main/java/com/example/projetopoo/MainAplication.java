@@ -37,9 +37,11 @@ public class MainAplication extends Application {
         new AnimationTimer() {
             @Override
             public void handle(long now) {
-                g.clearRect(0, 0, LARGURA, ALTURA);
+                double w = canvas.getWidth();
+                double h = canvas.getHeight();
+                g.clearRect(0, 0, w, h);
                 if (cenaAtiva) {
-                    cenaUm.desenhar(g, LARGURA, ALTURA, now);
+                    cenaUm.desenhar(g, w, h, now);
                 } else {
                     jogo.atualizar();
                     jogo.desenhar(g);
@@ -48,6 +50,8 @@ public class MainAplication extends Application {
         }.start();
 
         Scene scene = new Scene(new Group(canvas));
+        canvas.widthProperty().bind(scene.widthProperty());
+        canvas.heightProperty().bind(scene.heightProperty());
 
         scene.setOnKeyPressed(e -> {
             if (cenaAtiva) {
@@ -80,7 +84,12 @@ public class MainAplication extends Application {
         stage.setScene(scene);
         stage.show();
         stage.setMaximized(true);
-        jogo.atualizarDimensoes(canvas.getWidth(), canvas.getHeight());
+        scene.widthProperty().addListener((o, a, b) ->
+                jogo.atualizarDimensoes(canvas.getWidth(), canvas.getHeight()));
+        scene.heightProperty().addListener((o, a, b) ->
+                jogo.atualizarDimensoes(canvas.getWidth(), canvas.getHeight()));
+
+
     }
 
     public static void main(String[] args) {
