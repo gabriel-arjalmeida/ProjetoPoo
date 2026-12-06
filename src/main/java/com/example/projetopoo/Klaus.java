@@ -19,9 +19,6 @@ public class Klaus extends Entidades {
     private final AnimacaoSprite andar = new AnimacaoSprite(QUADROS, duracaoCiclo);
     private Direcao direcao = Direcao.BAIXO; //Padrao
 
-
-
-
     public Klaus(
             double x, double y, double velx, double vely, double largura, double altura,
             double alturaTela, double larguraTela, int vida, int vidaMaxima, Image IMGKlaus

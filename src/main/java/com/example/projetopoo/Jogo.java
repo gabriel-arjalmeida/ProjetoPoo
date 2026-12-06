@@ -10,14 +10,11 @@ import ClassesJogo.PocaoVida;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class Jogo {
 
     private int largura;
     private int altura;
     private boolean cima, baixo, esquerda, direita;
-
-
 
     private Klaus klaus;
     private Ilza ilza;
@@ -83,7 +80,6 @@ public class Jogo {
 
         //Adiciona objetos que movem juntamente com a cena a lista
         movemComCenario.add(cenario);
-        movemComCenario.add(adam);
 
         //objetos.add(ilza);
 
@@ -167,76 +163,83 @@ public class Jogo {
 
         //portalzin la embaixo
         hitboxes.add(new HitBox(1740, 1455, 1.4, 1.4, 265, 108, altura, largura));
-
-
-
-
-
     }
 
-    public void atualizar(){
 
-        //logica que é chamada a cada frame
-        //verifica a colisao com as bordas
-        //atualiza os valores bools antes da movimentação
+    public void atualizar() {
 
+        // Guarda as posições antes de mover
+        double kx = klaus.getX(), ky = klaus.getY();
+        double cx = cenario.getX(), cy = cenario.getY();
 
+        // Guarda a posição inicial de Adam
+        double ax = adam.getX(), ay = adam.getY();
 
-        // guarda as posições antes de mover
-        double kx = klaus.getX(),    ky = klaus.getY();
-        double cx = cenario.getX(),  cy = cenario.getY();
-
-        for(Movivel m : movemComCenario) {
+        for (Movivel m : movemComCenario) {
             m.verificarBorda();
         }
-        if(direita){
+
+        if (direita) {
             klaus.mover(Direcao.DIREITA);
-            for(Movivel m : movemComCenario) {
+
+            for (Movivel m : movemComCenario) {
                 m.mover(Direcao.ESQUERDA);
             }
+
             klaus.setDirecao(Direcao.DIREITA);
         }
-        else if(esquerda){
+        else if (esquerda) {
             klaus.mover(Direcao.ESQUERDA);
-            for(Movivel m : movemComCenario) {
+
+            for (Movivel m : movemComCenario) {
                 m.mover(Direcao.DIREITA);
             }
+
             klaus.setDirecao(Direcao.ESQUERDA);
         }
-        else if(cima){
+        else if (cima) {
             klaus.mover(Direcao.CIMA);
-            for(Movivel m : movemComCenario) {
+
+            for (Movivel m : movemComCenario) {
                 m.mover(Direcao.BAIXO);
             }
+
             klaus.setDirecao(Direcao.CIMA);
         }
-        else if(baixo){
+        else if (baixo) {
             klaus.mover(Direcao.BAIXO);
-            for(Movivel m : movemComCenario) {
+
+            for (Movivel m : movemComCenario) {
                 m.mover(Direcao.CIMA);
             }
+
             klaus.setDirecao(Direcao.BAIXO);
         }
 
-        // só anima se o personagem ou o cenário realmente se moveram
+        // Só anima se Klaus ou a cena realmente se moveram
         boolean andou = klaus.getX() != kx || klaus.getY() != ky
                 || cenario.getX() != cx || cenario.getY() != cy;
+
         klaus.atualizarAnimacao(andou);
 
-
-        // se encostou em alguma hitbox, volta tudo para onde estava
+        // Se houve colisão, desfaz o movimento
         if (colide()) {
-            klaus.setX(kx);    klaus.setY(ky);
-            cenario.setX(cx);  cenario.setY(cy);
+            klaus.setX(kx);
+            klaus.setY(ky);
+
+            cenario.setX(cx);
+            cenario.setY(cy);
         }
 
-        //verifica a colisao com as bordas
-        //atualiza os valores bool depois da movimentação
-        for(Movivel m : movemComCenario) {
+        // Adam acompanha o deslocamento final da cena
+        adam.acompanharCena(ax, ay, cx, cy, cenario);
+
+        // Atualiza a verificação das bordas
+        for (Movivel m : movemComCenario) {
             m.verificarBorda();
         }
-
     }
+
 
     public void desenhar(GraphicsContext g){
 
