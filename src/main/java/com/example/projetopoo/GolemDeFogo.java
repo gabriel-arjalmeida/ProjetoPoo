@@ -1,8 +1,12 @@
 package com.example.projetopoo;
 
+import javafx.geometry.VPos;
 import javafx.scene.canvas.GraphicsContext;
 
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
 
 public class GolemDeFogo extends Golem{
 
@@ -48,6 +52,22 @@ public class GolemDeFogo extends Golem{
 
         g.setFill(Color.CYAN);
         g.fillRect(getX(), getY(), getLargura(), getAltura());
+    }
+    public void desenharAviso(GraphicsContext g) {
+        g.save();   // guarda fonte, alinhamento e baseline
+
+        // Texto
+        g.setFill(Color.WHITE);
+        g.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+        //poisiciona o texto ao centro da tela
+        g.setTextAlign(TextAlignment.CENTER);
+        g.setTextBaseline(VPos.CENTER);
+
+        g.fillText("Ataques do tipo Fogo não funcionam contra o Golem de Fogo!",
+                800, 90);
+
+        g.restore();  // devolve o estado como estava
+
     }
 
 }

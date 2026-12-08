@@ -31,6 +31,8 @@ public class Jogo {
     private boolean ePressionado = false;
     private boolean conversouAdam = false;
 
+    private boolean qPressionado = false;
+
     private ArrayList<ObjetoJogo> objetos = new ArrayList<>();
     private ArrayList<Movivel> movemComCenario = new ArrayList<>();
     private ArrayList<Entidades> personagens = new ArrayList<>();
@@ -64,7 +66,8 @@ public class Jogo {
         //ilza = new Ilza(50,50,1.2,1.2,20,20);
 
         try {
-            IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk.png"));
+            IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk_fogo_128.png"));
+
         }catch(Exception k){
             System.out.println(k.getMessage());
         }
@@ -84,6 +87,13 @@ public class Jogo {
 
         dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
                 .comCaixas(adamDialogo, klausDialogo, ilzaDialogo);
+        try {
+            klaus.setIMGKlausEspada(new Image(getClass()
+                    .getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
+        } catch (Exception k) {
+            System.out.println(k.getMessage());
+        }
+
 
 
 
@@ -130,8 +140,7 @@ public class Jogo {
             }
 
             klaus.setDirecao(Direcao.DIREITA);
-        }
-        else if (esquerda) {
+        } else if (esquerda) {
             klaus.mover(Direcao.ESQUERDA);
 
             for (Movivel m : movemComCenario) {
@@ -139,8 +148,7 @@ public class Jogo {
             }
 
             klaus.setDirecao(Direcao.ESQUERDA);
-        }
-        else if (cima) {
+        } else if (cima) {
             klaus.mover(Direcao.CIMA);
 
             for (Movivel m : movemComCenario) {
@@ -148,8 +156,7 @@ public class Jogo {
             }
 
             klaus.setDirecao(Direcao.CIMA);
-        }
-        else if (baixo) {
+        } else if (baixo) {
             klaus.mover(Direcao.BAIXO);
 
             for (Movivel m : movemComCenario) {
@@ -186,7 +193,7 @@ public class Jogo {
         for (Movivel m : movemComCenario) {
             m.verificarBorda();
         }
-        if(conversouAdam) {
+        if (conversouAdam) {
             Portal ativado = null;
             for (Portal p : mundo.getPortais()) {
                 if (tocandoPortal(p)) {
@@ -204,15 +211,18 @@ public class Jogo {
         for (Ataque a : ataques) {
             a.atualizar();
         }
-        for(int i = ataques.size()-1; i >0;i-- ){
-            if(ataques.get(i) != null){
-                if(ataques.get(i).colide(golem.getX(), golem.getY(), golem.getLargura(),golem.getAltura())){
-                        golem.receberAtaque(ataques.get(i).getTipo());
-                        if(golem.getVida() == 0){
-                            golem.derrotar();
-                        }
-                };
+        if (numeroMundo == 2) {
+            for (int i = ataques.size() - 1; i >= 0; i--) {
+                Ataque a = ataques.get(i);
+                if (golem.getVida() > 0
+                        && a.colide(golem.getX(), golem.getY(), golem.getLargura(), golem.getAltura())) {
+
+                    golem.receberAtaque(a.getTipo());
+                    if (golem.getVida() == 0) golem.derrotar();
+                    ataques.remove(i);        // o tiro some ao acertar
+                }
             }
+
         }
         //remove os ataques se eles sairem da tela
         ataques.removeIf(Ataque::saiuDaTela);
@@ -234,6 +244,13 @@ public class Jogo {
         }
         for (Ataque a : ataques) {
             a.desenhar(g);
+
+            if(a.getTipo() == TipoAtaque.FOGO &&
+                    golem instanceof GolemDeFogo
+                    && numeroMundo == 2){
+                ((GolemDeFogo) golem).desenharAviso(g);
+
+            }
 
         }
 
@@ -291,6 +308,10 @@ public class Jogo {
             atirar();
 
         }
+        if (e.getCode() == KeyCode.Q && !qPressionado) {
+            qPressionado = true;
+            klaus.trocarAtaque();
+        }
     }
 
     public void teclaLiberada(KeyEvent e) {
@@ -302,6 +323,7 @@ public class Jogo {
         if (e.getCode() == KeyCode.E) ePressionado = false;
 
         if (e.getCode() == KeyCode.SPACE) espacoPressionado = false;
+        if (e.getCode() == KeyCode.Q) qPressionado = false;
     }
 
     public void atualizarDimensoes(double largura, double altura) {

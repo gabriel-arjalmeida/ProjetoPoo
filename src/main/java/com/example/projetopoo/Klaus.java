@@ -7,16 +7,18 @@ import javafx.scene.paint.Color;
 
 public class Klaus extends Entidades {
     private Image IMGKlaus;
+    private Image IMGKlausEspada;
     private boolean comEspada = false;
     private long ultimoTiro = 0;
     private static final long INTERVALO_TIRO = 1000;   // milissegundos
 
     //Altura aprites
-    private static final int frameW = 64;
-    private static final int frameH = 64;
+    //foi mudado a altura dos sprites, de 64x64 para 128x128, pois os sprites da espada sao de 128x128
+    private static final int frameW = 128;//era 64
+    private static final int frameH = 128;//era 64
 
     private static final double VELOCIDADE_FOGO = 6;
-    private static final int QUADROS = 8;
+    private static final int QUADROS = 9;//era 8
     private static final double duracaoCiclo = 1.0;
 
 
@@ -32,6 +34,8 @@ public class Klaus extends Entidades {
         super(x, y, velx, vely, largura, altura, alturaTela, larguraTela, vida, vidaMaxima);
         this.IMGKlaus = IMGKlaus;
     }
+
+
 
 
     @Override
@@ -118,8 +122,9 @@ public class Klaus extends Entidades {
         super.verificarBorda();
     }
 
-    @Override
+   /* @Override
     public void desenhar(GraphicsContext g) {
+        Image imagemAtual;
         int linha = 2;
         if (direcao == Direcao.CIMA) linha = 0;
         else if (direcao == Direcao.ESQUERDA) linha = 1;
@@ -129,10 +134,40 @@ public class Klaus extends Entidades {
         double sx = andar.getQuadro() * frameW; // onde recortar na folha
 
         double sy = linha * frameH;
+        if (comEspada == true) {
+            imagemAtual = IMGKlausEspada;
+        } else {
+            imagemAtual = IMGKlaus;
+        }
 
-        g.drawImage(IMGKlaus, sx, sy, frameW, frameH,
+        g.drawImage(imagemAtual, sx, sy, frameW, frameH,
                 getX(), getY(), getLargura(), getAltura());
+    }*/
+    @Override
+    public void desenhar(GraphicsContext g) {
+        Image imagemAtual;
+        int linha = 2;
+        double tam = frameW * 2;
+        double dx = getX() - (tam - getLargura()) / 2;
+        double dy = getY() - (tam - getAltura()) / 2;
+        if (direcao == Direcao.CIMA) linha = 0;
+        else if (direcao == Direcao.ESQUERDA) linha = 1;
+        else if (direcao == Direcao.DIREITA) linha = 3;
+        //Nao precisa de baixo pq e o padrao
+
+        double sx = andar.getQuadro() * frameW; // onde recortar na folha
+
+        double sy = linha * frameH;
+        if (comEspada == true) {
+            imagemAtual = IMGKlausEspada;
+        } else {
+            imagemAtual = IMGKlaus;
+        }
+
+        g.drawImage(imagemAtual, sx, sy, frameW, frameH, dx, dy, tam, tam);
     }
+
+
 
 
 
@@ -172,5 +207,23 @@ public class Klaus extends Entidades {
 
         return new Ataque(x, y, velx, vely, tam, tam,
                 getAlturaTela(), getLarguraTela(), TipoAtaque.FOGO);
+    }
+
+      // klaus começa com fogo, e troca para espada
+
+    public void trocarAtaque() {
+        comEspada = !comEspada;
+    }
+
+    public boolean isComEspada() {
+        return comEspada;
+    }
+
+    public void setComEspada(boolean comEspada) {
+        this.comEspada = comEspada;
+    }
+
+    public void setIMGKlausEspada(Image IMGKlausEspada) {
+        this.IMGKlausEspada = IMGKlausEspada;
     }
 }
