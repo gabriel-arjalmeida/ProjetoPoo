@@ -36,6 +36,8 @@ public class Jogo {
     private ArrayList<Mundo> mundos = new ArrayList<>();
     private Mundo mundo;
     private int numeroMundo = 1;
+    private boolean portalLiberado = true;
+    private static final double ADAM_MAPA_X = 1500, ADAM_MAPA_Y = 871;
 
 
 
@@ -46,7 +48,7 @@ public class Jogo {
         try{
             klausDialogo = new Image(getClass().getResourceAsStream("/imagens/KlausDialogo.png"));
             adamDialogo = new Image(getClass().getResourceAsStream("/imagens/AdamDialogo.png"));
-            ilzaDialogo = new Image(getClass().getResourceAsStream("/imagens/ilzaDialogo.png"));
+            ilzaDialogo = new Image(getClass().getResourceAsStream("/imagens/IlzaDialogo.png"));
 
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -54,9 +56,9 @@ public class Jogo {
 
         //ilza = new Ilza(50,50,1.2,1.2,20,20);
 
-            try {
+        try {
             IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk.png"));
-        }catch(IllegalArgumentException k){
+        }catch(Exception k){
             System.out.println(k.getMessage());
         }
         //carregando mundos
@@ -68,7 +70,7 @@ public class Jogo {
         cenario = new Cena(0, 0, 1.4, 1.4, mundo.getLargura(), mundo.getAltura(),
                 altura, largura, mundo.getMapa());
         klaus = new Klaus(890,560,0.7,0.7,128,128,altura,largura,30,100,IMGKlaus);
-        adam = new Adam(1500,871,1.4,1.4,50,50,altura,largura);
+        adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,50,50,altura,largura);
 
         golem = new GolemDeFogo(800, 750, altura, largura);
 
@@ -100,8 +102,6 @@ public class Jogo {
 
 
     public void atualizar() {
-
-        if (numeroMundo == 2) {golem.acompanharCena(cenario);}
 
         // Guarda as posições antes de mover
         double kx = klaus.getX(), ky = klaus.getY();
@@ -170,6 +170,9 @@ public class Jogo {
         if (numeroMundo == 1) {
             adam.acompanharCena(ax, ay, cx, cy, cenario);
         }
+        if (numeroMundo == 2) {
+            golem.acompanharCena(cenario);
+        }
 
         // Atualiza a verificação das bordas
         for (Movivel m : movemComCenario) {
@@ -183,7 +186,10 @@ public class Jogo {
                     break;
                 }
             }
-            if (ativado != null) {
+            if (ativado == null) {
+                portalLiberado = true;
+            } else if (portalLiberado) {
+                portalLiberado = false;
                 entrarNoMundo(ativado.getDestino(), ativado.getSpawnX(), ativado.getSpawnY());
             }
         }
@@ -208,6 +214,8 @@ public class Jogo {
 
 
     private void usarPocao(int posicao){
+
+        if (posicao < 0 || posicao >= inventario.size()) return;
 
         Pocao p = inventario.get(posicao);
 
@@ -266,6 +274,9 @@ public class Jogo {
 
         cenario.setLarguraTela(largura);
         cenario.setAlturaTela(altura);
+
+        klaus.setLarguraTela(largura);
+        klaus.setAlturaTela(altura);
     }
     private boolean colide() {
         // Hitbox só dos pés do Klaus para n bugar o sprite com as hitbox
@@ -326,6 +337,8 @@ public class Jogo {
 
         if (numero != 1) {
             objetos.remove(adam);        // o Adam só existe no mundo 1
+        } else if (!objetos.contains(adam)) {
+            objetos.add(adam);
         }
         //Golem
         if (numero == 2){
@@ -333,6 +346,12 @@ public class Jogo {
         } else {objetos.remove(golem);}
 
         posicionarKlaus(spawnX, spawnY);
+        klaus.setDirecao(Direcao.BAIXO);
+
+        if (numero == 1) {
+            adam.setX(ADAM_MAPA_X + cenario.getX());
+            adam.setY(ADAM_MAPA_Y + cenario.getY());
+        }
 
         if (numero == 2) {golem.acompanharCena(cenario);}
 
@@ -351,4 +370,3 @@ public class Jogo {
     }
 
 }
-

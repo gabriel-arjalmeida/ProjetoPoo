@@ -2,6 +2,39 @@
   "mapa": "/imagens/mundo2.png",
   "largura": 3000,
   "altura": 2000,
-  "hitboxes": [],
-  "portais": []
+  "hitboxes": [
+
+
+    { "x": 0, "y": 0, "largura": 624, "altura": 532 },
+    { "x": 624, "y": 0, "largura": 240, "altura": 413 },
+    { "x": 848, "y": 0, "largura": 534, "altura": 329 },
+    { "x": 1327, "y": 0, "largura": 416, "altura": 323 },
+    { "x": 1743, "y": 0, "largura": 368, "altura": 187 },
+    { "x": 1871, "y": 123, "largura": 240, "altura": 193 },
+    { "x": 2079, "y": 0, "largura": 400, "altura": 323 },
+    { "x": 2463, "y": 103, "largura": 166, "altura": 194 },
+    { "x": 249, "y": 468, "largura": 205, "altura": 119 },
+    { "x": 0, "y": 477, "largura": 179, "altura": 562 },
+    { "x": 179, "y": 629, "largura": 83, "altura": 100 },
+    { "x": 269, "y": 806, "largura": 64, "altura": 71 },
+    { "x": 0, "y": 1039, "largura": 224, "altura": 267 },
+    { "x": 26, "y": 1413, "largura": 255, "altura": 135 },
+    { "x": 0, "y": 1606, "largura": 217, "altura": 175 },
+    { "x": 198, "y": 1490, "largura": 394, "altura": 323 },
+    { "x": 560, "y": 1516, "largura": 201, "altura": 181 },
+    { "x": 2239, "y": 1790, "largura": 176, "altura": 184 },
+    { "x": 2808, "y": 194, "largura": 173, "altura": 145 },
+    { "x": 2687, "y": 323, "largura": 255, "altura": 225 },
+    { "x": 2840, "y": 339, "largura": 160, "altura": 355 },
+    { "x": 2671, "y": 555, "largura": 169, "altura": 90 },
+    { "x": 2799, "y": 694, "largura": 201, "altura": 193 },
+    { "x": 2792, "y": 845, "largura": 208, "altura": 290 },
+    { "x": 2728, "y": 1055, "largura": 214, "altura": 210 },
+    { "x": 2840, "y": 1210, "largura": 160, "altura": 371 },
+    { "x": 2687, "y": 1419, "largura": 239, "altura": 187 },
+    { "x": 2447, "y": 1565, "largura": 553, "altura": 274 }
+  ],
+  "portais": [
+    { "x": 176, "y": 732, "largura": 80, "altura": 126, "destino": 1, "spawnX": 2297, "spawnY": 440 }
+  ]
 }
