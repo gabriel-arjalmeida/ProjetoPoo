@@ -1,5 +1,6 @@
 package com.example.projetopoo;
 
+import ClassesJogo.Entidades;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
@@ -32,12 +33,18 @@ public class Jogo {
 
     private ArrayList<ObjetoJogo> objetos = new ArrayList<>();
     private ArrayList<Movivel> movemComCenario = new ArrayList<>();
+    private ArrayList<Entidades> personagens = new ArrayList<>();
+
     private ArrayList<Pocao> inventario = new ArrayList<>();
     private ArrayList<Mundo> mundos = new ArrayList<>();
     private Mundo mundo;
     private int numeroMundo = 1;
     private boolean portalLiberado = true;
     private static final double ADAM_MAPA_X = 1500, ADAM_MAPA_Y = 871;
+
+
+    private boolean espacoPressionado = false;
+    private ArrayList<Ataque> ataques = new ArrayList<>();
 
 
 
@@ -71,6 +78,7 @@ public class Jogo {
                 altura, largura, mundo.getMapa());
         klaus = new Klaus(890,560,0.7,0.7,128,128,altura,largura,30,100,IMGKlaus);
         adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,50,50,altura,largura);
+        personagens.add(klaus);
 
         golem = new GolemDeFogo(800, 750, altura, largura);
 
@@ -193,6 +201,21 @@ public class Jogo {
                 entrarNoMundo(ativado.getDestino(), ativado.getSpawnX(), ativado.getSpawnY());
             }
         }
+        for (Ataque a : ataques) {
+            a.atualizar();
+        }
+        for(int i = ataques.size()-1; i >0;i-- ){
+            if(ataques.get(i) != null){
+                if(ataques.get(i).colide(golem.getX(), golem.getY(), golem.getLargura(),golem.getAltura())){
+                        golem.receberAtaque(ataques.get(i).getTipo());
+                        if(golem.getVida() == 0){
+                            golem.derrotar();
+                        }
+                };
+            }
+        }
+        //remove os ataques se eles sairem da tela
+        ataques.removeIf(Ataque::saiuDaTela);
     }
 
 
@@ -208,6 +231,10 @@ public class Jogo {
             dialogoAdam.desenhar(g, largura, altura);
         } else if (pertoDoAdam()) {
             adam.desenharAviso(g);
+        }
+        for (Ataque a : ataques) {
+            a.desenhar(g);
+
         }
 
     }
@@ -257,6 +284,13 @@ public class Jogo {
             conversouAdam = true;
             return;
         }
+        if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
+            espacoPressionado = true;
+            //chama o metodo atirar
+            //é preciso um metodo para verificar s eo tiro nao é null, pq se for, ele trava o jogo
+            atirar();
+
+        }
     }
 
     public void teclaLiberada(KeyEvent e) {
@@ -266,6 +300,8 @@ public class Jogo {
         if (e.getCode() == KeyCode.D) direita = false;
 
         if (e.getCode() == KeyCode.E) ePressionado = false;
+
+        if (e.getCode() == KeyCode.SPACE) espacoPressionado = false;
     }
 
     public void atualizarDimensoes(double largura, double altura) {
@@ -355,6 +391,10 @@ public class Jogo {
 
         if (numero == 2) {golem.acompanharCena(cenario);}
 
+        //nao deixa os tiros viajarem entre mundos:
+
+        ataques.clear();
+
     }
 
     // coloca o Klaus numa posição do mapa, com a cena ajustada para ele aparecer na tela
@@ -368,5 +408,15 @@ public class Jogo {
         klaus.setX(mx + camX);
         klaus.setY(my + camY);
     }
+    private void atirar() {
+        //talvez mudar pois n é so o klaus que ataca
+        Ataque tiro = klaus.atear();
+        if (tiro != null) {          // null = recarregando ou com a espada
+            ataques.add(tiro);
+        }
+    }
+
+
+
 
 }

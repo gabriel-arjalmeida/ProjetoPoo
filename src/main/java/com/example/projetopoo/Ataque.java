@@ -1,0 +1,45 @@
+package com.example.projetopoo;
+
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
+
+public class Ataque extends HitBox {
+    private final TipoAtaque ataque;
+    private Image imagem;
+
+    public Ataque(double x, double y, double velx, double vely, double largura, double altura,
+                  double alturaTela, double larguraTela, TipoAtaque tipoAtaque) {
+        super(x, y, velx, vely, largura, altura, alturaTela, larguraTela);
+        this.ataque = tipoAtaque;
+    }
+
+    // Vai servir para saber o dano / efeito (ex.: o Golem absorve FOGO)
+    public TipoAtaque getTipo() {
+        return ataque;
+    }
+
+    // Anda um passo na direção da velocidade. Chamar uma vez por quadro.
+    public void atualizar() {
+        setX(getX() + getVelx());
+        setY(getY() + getVely());
+    }
+
+    @Override
+    public void mover(Direcao direcao) {
+        // A direção do tiro já está na velocidade (velx/vely), então o parâmetro não é usado
+        atualizar();
+    }
+
+    // true quando o tiro saiu completamente da tela -> pode ser removido da lista
+    public boolean saiuDaTela() {
+        return getX() + getLargura() < 0 || getX() > getLarguraTela()
+                || getY() + getAltura() < 0 || getY() > getAlturaTela();
+    }
+
+    @Override
+    public void desenhar(GraphicsContext g) {
+        g.setFill(Color.RED);
+        g.fillOval(getX(), getY(), getLargura(), getAltura());
+    }
+}

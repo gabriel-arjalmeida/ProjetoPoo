@@ -3,14 +3,19 @@ package com.example.projetopoo;
 import ClassesJogo.Entidades;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 
 public class Klaus extends Entidades {
     private Image IMGKlaus;
+    private boolean comEspada = false;
+    private long ultimoTiro = 0;
+    private static final long INTERVALO_TIRO = 1000;   // milissegundos
 
     //Altura aprites
     private static final int frameW = 64;
     private static final int frameH = 64;
 
+    private static final double VELOCIDADE_FOGO = 6;
     private static final int QUADROS = 8;
     private static final double duracaoCiclo = 1.0;
 
@@ -89,17 +94,17 @@ public class Klaus extends Entidades {
         super.setAltura(altura);
     }
 
-    public Direcao getDirecao(){
+    public Direcao getDirecao() {
         return direcao;
     }
 
-    public void setDirecao(Direcao direcao){
+    public void setDirecao(Direcao direcao) {
         this.direcao = direcao;
     }
 
     //Chame uma vez por frame, dizendo se o Klaus realmente se moveu.
 
-    public void atualizarAnimacao(boolean andando){
+    public void atualizarAnimacao(boolean andando) {
         andar.atualizar(andando);
     }
 
@@ -119,7 +124,7 @@ public class Klaus extends Entidades {
         if (direcao == Direcao.CIMA) linha = 0;
         else if (direcao == Direcao.ESQUERDA) linha = 1;
         else if (direcao == Direcao.DIREITA) linha = 3;
-       //Nao precisa de baixo pq e o padrao
+        //Nao precisa de baixo pq e o padrao
 
         double sx = andar.getQuadro() * frameW; // onde recortar na folha
 
@@ -127,5 +132,45 @@ public class Klaus extends Entidades {
 
         g.drawImage(IMGKlaus, sx, sy, frameW, frameH,
                 getX(), getY(), getLargura(), getAltura());
+    }
+
+
+
+
+    public Ataque atear() {
+        if (comEspada) return null;                       // espada não atira
+
+        long agora = System.currentTimeMillis();
+        if (agora - ultimoTiro < INTERVALO_TIRO) return null;   // ainda recarregando
+        ultimoTiro = agora;                               // agora sim: o tiro vai sair
+
+        double tam = getLargura() / 6;
+        double velx = 0, vely = 0;
+
+        // começa no centro do Klaus; o switch empurra para a borda certa
+        double x = getX() + getLargura() / 2 - tam / 2;
+        double y = getY() + getAltura() / 2 - tam / 2;
+
+        switch (direcao) {
+            case CIMA:
+                vely = -VELOCIDADE_FOGO;
+                y = getY() - tam;
+                break;
+            case BAIXO:
+                vely = VELOCIDADE_FOGO;
+                y = getY() + getAltura();
+                break;
+            case ESQUERDA:
+                velx = -VELOCIDADE_FOGO;
+                x = getX() - tam;
+                break;
+            case DIREITA:
+                velx = VELOCIDADE_FOGO;
+                x = getX() + getLargura();
+                break;
+        }
+
+        return new Ataque(x, y, velx, vely, tam, tam,
+                getAlturaTela(), getLarguraTela(), TipoAtaque.FOGO);
     }
 }
