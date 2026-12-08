@@ -15,6 +15,7 @@ public class Jogo {
     private int altura;
     private boolean cima, baixo, esquerda, direita;
 
+    private Golem golem;
     private Klaus klaus;
     private Ilza ilza;
     private Cena cenario;
@@ -69,6 +70,8 @@ public class Jogo {
         klaus = new Klaus(890,560,0.7,0.7,128,128,altura,largura,30,100,IMGKlaus);
         adam = new Adam(1500,871,1.4,1.4,50,50,altura,largura);
 
+        golem = new GolemDeFogo(800, 750, altura, largura);
+
         dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
                 .comCaixas(adamDialogo, klausDialogo, ilzaDialogo);
 
@@ -97,6 +100,8 @@ public class Jogo {
 
 
     public void atualizar() {
+
+        if (numeroMundo == 2) {golem.acompanharCena(cenario);}
 
         // Guarda as posições antes de mover
         double kx = klaus.getX(), ky = klaus.getY();
@@ -322,7 +327,15 @@ public class Jogo {
         if (numero != 1) {
             objetos.remove(adam);        // o Adam só existe no mundo 1
         }
+        //Golem
+        if (numero == 2){
+            if (!objetos.contains(golem)) objetos.add(1, golem);
+        } else {objetos.remove(golem);}
+
         posicionarKlaus(spawnX, spawnY);
+
+        if (numero == 2) {golem.acompanharCena(cenario);}
+
     }
 
     // coloca o Klaus numa posição do mapa, com a cena ajustada para ele aparecer na tela
