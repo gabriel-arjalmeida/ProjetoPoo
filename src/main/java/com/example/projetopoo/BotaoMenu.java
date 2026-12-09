@@ -29,7 +29,7 @@ public class BotaoMenu {
     }
 
     // verifica se o x e o y do mouse estao dentro do botao
-    public boolean contem(double xClique, double yClique) {
+    public boolean estaDentro(double xClique, double yClique) {
         return xClique >= x && xClique <= x + largura
                 && yClique >= y && yClique <= y + altura;
     }

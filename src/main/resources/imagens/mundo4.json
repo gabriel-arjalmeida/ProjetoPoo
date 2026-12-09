@@ -1,0 +1,10 @@
+{
+  "mapa": "/imagens/mundo4Foto.png",
+  "largura": 3000,
+  "altura": 2000,
+  "portais": [
+    { "x": 1412, "y": 1935, "largura": 200, "altura": 200, "destino": 3, "spawnX": 50, "spawnY": 50 }
+
+  ]
+
+}

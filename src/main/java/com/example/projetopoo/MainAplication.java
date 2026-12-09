@@ -2,25 +2,27 @@ package com.example.projetopoo;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+
 import java.io.IOException;
 
 public class MainAplication extends Application {
     private static final int LARGURA = 1920;
     private static final int ALTURA = 1080;
-    Image cenario;
+
+    // Em qual "tela" o programa está agora
+    private enum Estado { MENU, CENA, JOGO }
+    private Estado estado = Estado.MENU;
+
     //bebes, eu adicionei isso aqui para não atrapalhar a lógica de vcs
     // só coloquei a cena inicial
     private CenaUm cenaUm;
-    private boolean cenaAtiva = true;
+    private Menu menu;
     private boolean enterPressionado = false;
     private boolean enterDaCena = false;
 
@@ -31,6 +33,8 @@ public class MainAplication extends Application {
 
         cenaUm = new CenaUm();
 
+        menu = new Menu(() -> estado = Estado.CENA);
+
         Jogo jogo = new Jogo();
         jogo.inicializar(LARGURA, ALTURA);
 
@@ -40,7 +44,9 @@ public class MainAplication extends Application {
                 double w = canvas.getWidth();
                 double h = canvas.getHeight();
                 g.clearRect(0, 0, w, h);
-                if (cenaAtiva) {
+                if (estado == Estado.MENU) {
+                    menu.desenhar(g, w, h);
+                } else if (estado == Estado.CENA) {
                     cenaUm.desenhar(g, w, h, now);
                 } else {
                     jogo.atualizar();
@@ -53,14 +59,26 @@ public class MainAplication extends Application {
         canvas.widthProperty().bind(scene.widthProperty());
         canvas.heightProperty().bind(scene.heightProperty());
 
+        scene.setOnMouseMoved(e -> {
+            if (estado == Estado.MENU) {
+                menu.mouseMovido(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+            }
+        });
+
+        scene.setOnMouseClicked(e -> {
+            if (estado == Estado.MENU) {
+                menu.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+            }
+        });
+
         scene.setOnKeyPressed(e -> {
-            if (cenaAtiva) {
+        if (estado == Estado.CENA) {
                 if (e.getCode() == KeyCode.ENTER && !enterPressionado) {
                     enterPressionado = true;
                     enterDaCena = true;
                     cenaUm.avancar();
                     if (cenaUm.terminou()) {
-                        cenaAtiva = false;
+                        estado = Estado.JOGO;
                     }
                 }
             } else {
@@ -76,7 +94,7 @@ public class MainAplication extends Application {
                     return;
                 }
             }
-            if (!cenaAtiva) {
+            if (estado == Estado.JOGO) {
                 jogo.teclaLiberada(e);
             }
         });
@@ -88,8 +106,6 @@ public class MainAplication extends Application {
                 jogo.atualizarDimensoes(canvas.getWidth(), canvas.getHeight()));
         scene.heightProperty().addListener((o, a, b) ->
                 jogo.atualizarDimensoes(canvas.getWidth(), canvas.getHeight()));
-
-
     }
 
     public static void main(String[] args) {

@@ -8,7 +8,9 @@ import javafx.scene.paint.Color;
 public class Klaus extends Entidades {
     private Image IMGKlaus;
     private Image IMGKlausEspada;
+    private Image IMGKlausAtacando;
     private boolean comEspada = false;
+    private boolean atacandoEspada = false;
     private long ultimoTiro = 0;
     private static final long INTERVALO_TIRO = 1000;   // milissegundos
 
@@ -160,6 +162,9 @@ public class Klaus extends Entidades {
         double sy = linha * frameH;
         if (comEspada == true) {
             imagemAtual = IMGKlausEspada;
+            if(atacandoEspada == true){
+                imagemAtual = IMGKlausAtacando;
+            }
         } else {
             imagemAtual = IMGKlaus;
         }
@@ -205,9 +210,11 @@ public class Klaus extends Entidades {
                 break;
         }
 
+
         return new Ataque(x, y, velx, vely, tam, tam,
                 getAlturaTela(), getLarguraTela(), TipoAtaque.FOGO);
     }
+
 
       // klaus começa com fogo, e troca para espada
 
@@ -225,5 +232,13 @@ public class Klaus extends Entidades {
 
     public void setIMGKlausEspada(Image IMGKlausEspada) {
         this.IMGKlausEspada = IMGKlausEspada;
+    }
+
+    public boolean isAtacandoEspada() {
+        return atacandoEspada;
+    }
+
+    public void setAtacandoEspada(boolean atacandoEspada) {
+        this.atacandoEspada = atacandoEspada;
     }
 }

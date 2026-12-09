@@ -75,6 +75,8 @@ public class Jogo {
 
         mundos.add(Mundo.carregar("/imagens/mundo1.json"));
         mundos.add(Mundo.carregar("/imagens/mundo2.json"));
+        mundos.add(Mundo.carregar("/imagens/mundo3.json"));
+        mundos.add(Mundo.carregar("/imagens/mundo4.json"));
         mundo = mundos.get(0);
 
         cenario = new Cena(0, 0, 1.4, 1.4, mundo.getLargura(), mundo.getAltura(),
@@ -208,6 +210,7 @@ public class Jogo {
                 entrarNoMundo(ativado.getDestino(), ativado.getSpawnX(), ativado.getSpawnY());
             }
         }
+
         for (Ataque a : ataques) {
             a.atualizar();
         }
@@ -302,16 +305,23 @@ public class Jogo {
             return;
         }
         if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
+            if(klaus.isComEspada()){
+                klaus.setAtacandoEspada(true);
+                espacoPressionado = true;
+            }
+            else{
             espacoPressionado = true;
             //chama o metodo atirar
             //é preciso um metodo para verificar s eo tiro nao é null, pq se for, ele trava o jogo
             atirar();
+            }
 
         }
         if (e.getCode() == KeyCode.Q && !qPressionado) {
             qPressionado = true;
             klaus.trocarAtaque();
         }
+
     }
 
     public void teclaLiberada(KeyEvent e) {

@@ -12,7 +12,7 @@
     { "x": 1743, "y": 0, "largura": 368, "altura": 187 },
     { "x": 1871, "y": 123, "largura": 240, "altura": 193 },
     { "x": 2079, "y": 0, "largura": 400, "altura": 323 },
-    { "x": 2463, "y": 103, "largura": 166, "altura": 194 },
+
     { "x": 249, "y": 468, "largura": 205, "altura": 119 },
     { "x": 0, "y": 477, "largura": 179, "altura": 562 },
     { "x": 179, "y": 629, "largura": 83, "altura": 100 },
@@ -35,6 +35,7 @@
     { "x": 2447, "y": 1565, "largura": 553, "altura": 274 }
   ],
   "portais": [
-    { "x": 176, "y": 732, "largura": 80, "altura": 126, "destino": 1, "spawnX": 2297, "spawnY": 440 }
+    { "x": 176, "y": 732, "largura": 80, "altura": 126, "destino": 1, "spawnX": 2297, "spawnY": 440 },
+    { "x": 2463, "y": 103, "largura": 166, "altura": 194,"destino": 3,"spawnX": 50, "spawnY": 50 }
   ]
 }
