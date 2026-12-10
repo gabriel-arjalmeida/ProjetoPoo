@@ -35,7 +35,7 @@
     { "x": 2447, "y": 1565, "largura": 553, "altura": 274 }
   ],
   "portais": [
-    { "x": 176, "y": 732, "largura": 80, "altura": 126, "destino": 1, "spawnX": 2297, "spawnY": 440 },
-    { "x": 2463, "y": 103, "largura": 166, "altura": 194,"destino": 3,"spawnX": 50, "spawnY": 50 }
+    { "x": 176, "y": 732, "largura": 80, "altura": 126, "destino": 1, "spawnX": 2297, "spawnY": 440, "direcaodoSpawn": "BAIXO" },
+    { "x": 2463, "y": 103, "largura": 166, "altura": 194,"destino": 3, "spawnX": 1436, "spawnY": 1740, "direcaodoSpawn": "CIMA" }
   ]
 }

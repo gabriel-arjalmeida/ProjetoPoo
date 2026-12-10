@@ -1,10 +1,44 @@
 {
-  "mapa": "/imagens/mundo4Foto.png",
+  "mapa": "/imagens/mundo3Foto.png",
   "largura": 3000,
   "altura": 2000,
   "portais": [
-    { "x": 1412, "y": 1935, "largura": 200, "altura": 200, "destino": 3, "spawnX": 50, "spawnY": 50 }
-
+    { "x": 1410, "y": 420, "largura": 155, "altura": 80, "destino": 3, "spawnX": 1436, "spawnY": 1740, "direcaodoSpawn": "CIMA" }
+  ],
+  "hitboxes": [
+    { "x": 0, "y": 1965, "largura": 3000, "altura": 35 },
+    { "x": 0, "y": 0, "largura": 40, "altura": 2000 },
+    { "x": 2960, "y": 0, "largura": 40, "altura": 2000 },
+    { "x": 825, "y": 0, "largura": 215, "altura": 440 },
+    { "x": 1040, "y": 0, "largura": 365, "altura": 515 },
+    { "x": 1570, "y": 0, "largura": 595, "altura": 495 },
+    { "x": 1944, "y": 400, "largura": 290, "altura": 130 },
+    { "x": 1895, "y": 480, "largura": 90, "altura": 115 },
+    { "x": 1840, "y": 440, "largura": 70, "altura": 115 },
+    { "x": 690, "y": 295, "largura": 190, "altura": 140 },
+    { "x": 0, "y": 0, "largura": 825, "altura": 430 },
+    { "x": 0, "y": 430, "largura": 680, "altura": 430 },
+    { "x": 0, "y": 860, "largura": 610, "altura": 140 },
+    { "x": 0, "y": 1000, "largura": 850, "altura": 100 },
+    { "x": 0, "y": 1100, "largura": 720, "altura": 160 },
+    { "x": 720, "y": 1175, "largura": 90, "altura": 75 },
+    { "x": 0, "y": 1260, "largura": 420, "altura": 440 },
+    { "x": 0, "y": 1700, "largura": 430, "altura": 265 },
+    { "x": 700, "y": 1450, "largura": 200, "altura": 515 },
+    { "x": 2165, "y": 0, "largura": 835, "altura": 430 },
+    { "x": 2300, "y": 430, "largura": 700, "altura": 370 },
+    { "x": 2150, "y": 800, "largura": 850, "altura": 300 },
+    { "x": 2230, "y": 1100, "largura": 770, "altura": 190 },
+    { "x": 2125, "y": 1290, "largura": 150, "altura": 420 },
+    { "x": 2670, "y": 1290, "largura": 330, "altura": 410 },
+    { "x": 2470, "y": 1690, "largura": 530, "altura": 275 },
+    { "x": 1237, "y": 600, "largura": 65, "altura": 55 },
+    { "x": 1756, "y": 645, "largura": 65, "altura": 60 },
+    { "x": 1981, "y": 735, "largura": 70, "altura": 65 },
+    { "x": 1765, "y": 1165, "largura": 55, "altura": 55 },
+    { "x": 1760, "y": 1695, "largura": 60, "altura": 70 },
+    { "x": 1900, "y": 1870, "largura": 60, "altura": 55 },
+    { "x": 1105, "y": 1090, "largura": 68, "altura": 62 },
+    { "x": 880, "y": 1240, "largura": 60, "altura": 55 }
   ]
-
 }

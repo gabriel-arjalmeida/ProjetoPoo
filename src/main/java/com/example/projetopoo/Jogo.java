@@ -207,7 +207,7 @@ public class Jogo {
                 portalLiberado = true;
             } else if (portalLiberado) {
                 portalLiberado = false;
-                entrarNoMundo(ativado.getDestino(), ativado.getSpawnX(), ativado.getSpawnY());
+                entrarNoMundo(ativado.getDestino(), ativado.getSpawnX(), ativado.getSpawnY(), ativado.getDirecaodoSpawn());
             }
         }
 
@@ -391,7 +391,7 @@ public class Jogo {
         return p.colide(pesX, pesY, klaus.getLargura() * 0.40, klaus.getAltura() * 0.20);
     }
 
-    private void entrarNoMundo(int numero, double spawnX, double spawnY) {
+    private void entrarNoMundo(int numero, double spawnX, double spawnY, Direcao direcaodoSpawn) {
         if (numero < 1 || numero > mundos.size()) {
             System.out.println("O mundo " + numero + " ainda não existe");
             return;
@@ -404,29 +404,30 @@ public class Jogo {
         cenario.setAltura(mundo.getAltura());
 
         if (numero != 1) {
-            objetos.remove(adam);        // o Adam só existe no mundo 1
+            objetos.remove(adam);
         } else if (!objetos.contains(adam)) {
             objetos.add(adam);
         }
-        //Golem
+
         if (numero == 2){
             if (!objetos.contains(golem)) objetos.add(1, golem);
-        } else {objetos.remove(golem);}
+        } else {
+            objetos.remove(golem);
+        }
 
         posicionarKlaus(spawnX, spawnY);
-        klaus.setDirecao(Direcao.BAIXO);
+        klaus.setDirecao(direcaodoSpawn != null ? direcaodoSpawn : Direcao.BAIXO);
 
         if (numero == 1) {
             adam.setX(ADAM_MAPA_X + cenario.getX());
             adam.setY(ADAM_MAPA_Y + cenario.getY());
         }
 
-        if (numero == 2) {golem.acompanharCena(cenario);}
-
-        //nao deixa os tiros viajarem entre mundos:
+        if (numero == 2) {
+            golem.acompanharCena(cenario);
+        }
 
         ataques.clear();
-
     }
 
     // coloca o Klaus numa posição do mapa, com a cena ajustada para ele aparecer na tela

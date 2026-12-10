@@ -1,9 +1,47 @@
 {
-  "mapa": "/imagens/mundo3Foto.png",
+  "mapa": "/imagens/mundo4Foto.png",
   "largura": 3000,
   "altura": 2000,
   "portais": [
-    { "x": 1422, "y": 263, "largura": 157, "altura": 200, "destino": 4, "spawnX": 50, "spawnY": 50 }
-
+    { "x": 1260, "y": 1940, "largura": 480, "altura": 60, "destino": 4, "spawnX": 1430, "spawnY": 486, "direcaodoSpawn": "BAIXO" }
+  ],
+  "hitboxes": [
+    { "x": 0, "y": 0, "largura": 95, "altura": 2000 },
+    { "x": 2905, "y": 0, "largura": 95, "altura": 2000 },
+    { "x": 95, "y": 1820, "largura": 925, "altura": 180 },
+    { "x": 1020, "y": 1790, "largura": 217, "altura": 210 },
+    { "x": 1769, "y": 1790, "largura": 212, "altura": 210 },
+    { "x": 1981, "y": 1820, "largura": 924, "altura": 180 },
+    { "x": 95, "y": 0, "largura": 890, "altura": 735 },
+    { "x": 975, "y": 0, "largura": 1160, "altura": 890 },
+    { "x": 1155, "y": 830, "largura": 110, "altura": 135 },
+    { "x": 1345, "y": 830, "largura": 115, "altura": 135 },
+    { "x": 1550, "y": 830, "largura": 110, "altura": 135 },
+    { "x": 1740, "y": 830, "largura": 115, "altura": 135 },
+    { "x": 2130, "y": 0, "largura": 775, "altura": 795 },
+    { "x": 2660, "y": 795, "largura": 245, "altura": 80 },
+    { "x": 2600, "y": 870, "largura": 305, "altura": 150 },
+    { "x": 2610, "y": 1000, "largura": 295, "altura": 260 },
+    { "x": 2610, "y": 1270, "largura": 295, "altura": 500 },
+    { "x": 95, "y": 715, "largura": 255, "altura": 535 },
+    { "x": 350, "y": 960, "largura": 115, "altura": 190 },
+    { "x": 95, "y": 1240, "largura": 120, "altura": 250 },
+    { "x": 95, "y": 1490, "largura": 775, "altura": 310 },
+    { "x": 320, "y": 1320, "largura": 550, "altura": 170 },
+    { "x": 650, "y": 1010, "largura": 355, "altura": 250 },
+    { "x": 515, "y": 1075, "largura": 115, "altura": 155 },
+    { "x": 1020, "y": 1100, "largura": 110, "altura": 150 },
+    { "x": 770, "y": 1225, "largura": 110, "altura": 125 },
+    { "x": 970, "y": 1460, "largura": 300, "altura": 270 },
+    { "x": 895, "y": 1585, "largura": 110, "altura": 120 },
+    { "x": 1255, "y": 1585, "largura": 105, "altura": 120 },
+    { "x": 2035, "y": 990, "largura": 335, "altura": 210 },
+    { "x": 1935, "y": 1130, "largura": 105, "altura": 115 },
+    { "x": 2430, "y": 1065, "largura": 105, "altura": 130 },
+    { "x": 2185, "y": 1200, "largura": 100, "altura": 105 },
+    { "x": 2275, "y": 1310, "largura": 330, "altura": 250 },
+    { "x": 1860, "y": 1510, "largura": 175, "altura": 245 },
+    { "x": 2050, "y": 1470, "largura": 395, "altura": 360 },
+    { "x": 2515, "y": 1615, "largura": 185, "altura": 170 }
   ]
 }

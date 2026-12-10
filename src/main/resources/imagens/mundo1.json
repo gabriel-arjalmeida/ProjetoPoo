@@ -63,6 +63,6 @@
     { "x": 1740, "y": 1455, "largura": 265, "altura": 108 }
   ],
   "portais": [
-    { "x": 2288, "y": 356, "largura": 147, "altura": 134, "destino": 2, "spawnX": 152, "spawnY": 830 }
+    { "x": 2288, "y": 356, "largura": 147, "altura": 134, "destino": 2, "spawnX": 152, "spawnY": 830, "direcaodoSpawn":  "DIREITA"}
   ]
 }

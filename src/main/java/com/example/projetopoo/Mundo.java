@@ -19,6 +19,7 @@ public class Mundo {
     private static class PortalDados {
         double x, y, largura, altura, spawnX, spawnY;
         int destino;
+        Direcao direcaodoSpawn;
     }
 
     private static class Dados {
@@ -74,7 +75,7 @@ public class Mundo {
                 for (PortalDados p : d.portais) {
                     m.portais.add(new Portal(
                             p.x, p.y, p.largura, p.altura,
-                            p.destino, p.spawnX, p.spawnY
+                            p.destino, p.spawnX, p.spawnY, p.direcaodoSpawn
                     ));
                 }
             }
