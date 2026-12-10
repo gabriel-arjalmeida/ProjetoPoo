@@ -21,6 +21,7 @@ public class Jogo {
     private Ilza ilza;
     private Cena cenario;
     private Adam adam;
+    private Gamaquilu gamaquilu;
     private Dialogo dialogoAdam;
     private Image IMGKlaus;
     private Image klausDialogo;
@@ -84,6 +85,8 @@ public class Jogo {
         klaus = new Klaus(890,560,0.7,0.7,128,128,altura,largura,30,100,IMGKlaus);
         adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,50,50,altura,largura);
         personagens.add(klaus);
+
+        gamaquilu = new Gamaquilu(1415,431,1.4,1.4,200,200,altura,largura);
 
         golem = new GolemDeFogo(800, 750, altura, largura);
 
@@ -190,6 +193,9 @@ public class Jogo {
         if (numeroMundo == 2) {
             golem.acompanharCena(cenario);
         }
+        if (numeroMundo == 4){
+            gamaquilu.acompanharCena(cenario);
+        }
 
         // Atualiza a verificação das bordas
         for (Movivel m : movemComCenario) {
@@ -242,7 +248,7 @@ public class Jogo {
         }
         if (conversando) {
             dialogoAdam.desenhar(g, largura, altura);
-        } else if (pertoDoAdam()) {
+        } else if (estaPerto(adam,klaus,150)) {
             adam.desenharAviso(g);
         }
         for (Ataque a : ataques) {
@@ -255,6 +261,9 @@ public class Jogo {
 
             }
 
+        }
+        if(numeroMundo == 4 && estaPerto(gamaquilu,klaus,450)){
+            gamaquilu.desenharAviso(g);
         }
 
     }
@@ -298,7 +307,7 @@ public class Jogo {
         if (e.getCode() == KeyCode.DIGIT1) usarPocao(0);
         if (e.getCode() == KeyCode.I) mostrarStatus();
 
-        if (e.getCode() == KeyCode.E && pertoDoAdam()) {
+        if (e.getCode() == KeyCode.E && estaPerto(adam, klaus, 150)) {
             ePressionado = true;
             iniciarConversa();
             conversouAdam = true;
@@ -370,13 +379,12 @@ public class Jogo {
         }
         return false;
     }
-    private boolean pertoDoAdam() {
-        if (numeroMundo != 1) return false;
-        double kx = klaus.getX() + klaus.getLargura() / 2;
-        double ky = klaus.getY() + klaus.getAltura() / 2;
-        double ax = adam.getX() + adam.getLargura() / 2;
-        double ay = adam.getY() + adam.getAltura() / 2;
-        return Math.hypot(kx - ax, ky - ay) <= 150;
+    private boolean estaPerto(Movivel a, Movivel b, double distancia) {
+        double ax = a.getX() + a.getLargura() / 2;
+        double ay = a.getY() + a.getAltura() / 2;
+        double bx = b.getX() + b.getLargura() / 2;
+        double by = b.getY() + b.getAltura() / 2;
+        return Math.hypot(ax - bx, ay - by) <= distancia;
     }
     private void iniciarConversa() {
         cima = baixo = esquerda = direita = false;
