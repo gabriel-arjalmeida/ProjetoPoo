@@ -11,15 +11,16 @@ import javafx.scene.text.TextAlignment;
 public class GolemDeFogo extends Golem{
 
     private static final double TAMANHO = 320;
+    private static final double VELOCIDADE = 0.7;
     //private static final Color COR = Color.black;
 
     public GolemDeFogo(double mundoX, double mundoY, double alturaTela, double larguraTela) {
-        super(mundoX, mundoY, 0, 0, TAMANHO, TAMANHO, alturaTela, larguraTela, 100, 100);
+        super(mundoX, mundoY, VELOCIDADE, VELOCIDADE, TAMANHO, TAMANHO, alturaTela, larguraTela, 100, 100);
     }
 
 
     private static final double[][] RACHADURAS = {
-            {0.40, 0.28, 0.20, 0.22},   // peito e n me pergunte os numeros
+            {0.40, 0.28, 0.20, 0.22},   // peito e n me pergunte pq desses numeros
     };
 
 

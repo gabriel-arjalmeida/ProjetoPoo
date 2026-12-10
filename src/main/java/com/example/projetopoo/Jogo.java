@@ -188,6 +188,11 @@ public class Jogo {
             adam.acompanharCena(ax, ay, cx, cy, cenario);
         }
         if (numeroMundo == 2) {
+
+            double alvoX = klaus.getX() + klaus.getLargura() / 2 - cenario.getX();
+            double alvoY = klaus.getX() + klaus.getAltura() / 2 - cenario.getY();
+
+            golem.perseguir(alvoX, alvoY);
             golem.acompanharCena(cenario);
         }
         if (numeroMundo == 4){
