@@ -1,6 +1,8 @@
+
 package com.example.projetopoo;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
@@ -8,11 +10,19 @@ import javafx.scene.text.Text;
 
 public class Adam extends Movivel {
 
+    private Image IMGAdam;
+    private static final int FRAME_W = 64;
+    private static final int FRAME_H = 64;
+    private static final int QUADROS = 2;
+
+    private final AnimacaoSprite respirar = new AnimacaoSprite(QUADROS, 1.0);
+
     public Adam(double x, double y, double velx, double vely,
                 double largura, double altura,
-                double alturaTela, double larguraTela) {
+                double alturaTela, double larguraTela, Image IMGAdam) {
 
         super(x, y, velx, vely, largura, altura, alturaTela, larguraTela);
+        this.IMGAdam = IMGAdam;
     }
 
     @Override
@@ -61,10 +71,24 @@ public class Adam extends Movivel {
         super.verificarBorda();
     }
 
+    public void atualizarAnimacao() {
+        respirar.atualizar(true);
+    }
+
     @Override
     public void desenhar(GraphicsContext g) {
-        g.setFill(Color.GREEN);
-        g.fillRect(getX(), getY(), getLargura(), getAltura());
+        if (IMGAdam == null) {
+            return;
+        }
+
+        int linha = 2;
+        int quadro = respirar.getQuadro();
+
+        double sx = quadro * FRAME_W;
+        double sy = linha * FRAME_H;
+
+        g.drawImage(IMGAdam, sx, sy, FRAME_W, FRAME_H,
+                getX(), getY(), getLargura(), getAltura());
     }
 
     public void acompanharCena(double ax, double ay, double cx, double cy, Cena cena) {

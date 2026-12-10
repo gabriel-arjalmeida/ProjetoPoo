@@ -24,6 +24,7 @@ public class Jogo {
     private Gamaquilu gamaquilu;
     private Dialogo dialogoAdam;
     private Image IMGKlaus;
+    private Image IMGAdam;
     private Image klausDialogo;
     private Image ilzaDialogo;
     private Image adamDialogo;
@@ -60,6 +61,8 @@ public class Jogo {
             adamDialogo = new Image(getClass().getResourceAsStream("/imagens/AdamDialogo.png"));
             ilzaDialogo = new Image(getClass().getResourceAsStream("/imagens/IlzaDialogo.png"));
 
+            IMGAdam = new Image(getClass().getResourceAsStream("/imagens/Adam_animations/standard/idle.png"));
+
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -84,9 +87,10 @@ public class Jogo {
 
         cenario = new Cena(0, 0, 1.4, 1.4, mundo.getLargura(), mundo.getAltura(),
                 altura, largura, mundo.getMapa());
-        klaus = new Klaus(890,560,0.7,0.7,128,128,altura,largura,30,100,IMGKlaus);
+        klaus = new Klaus(890,560,0.9,0.9,128,128,altura,largura,30,100,IMGKlaus);
         posicionarKlaus(890, 560);
-        adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,50,50,altura,largura);
+
+        adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,128,128,altura,largura,IMGAdam);
         personagens.add(klaus);
 
         gamaquilu = new Gamaquilu(1415,431,1.4,1.4,200,200,altura,largura);
@@ -96,8 +100,11 @@ public class Jogo {
         dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
                 .comCaixas(adamDialogo, klausDialogo, ilzaDialogo);
         try {
-            klaus.setIMGKlausEspada(new Image(getClass()
-                    .getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
+            klaus.setIMGKlausEspada(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
+
+            klaus.setIMGKlausAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
+
+            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/spellcast.png")));
         } catch (Exception k) {
             System.out.println(k.getMessage());
         }
@@ -165,6 +172,7 @@ public class Jogo {
                 || cenario.getX() != cx || cenario.getY() != cy;
 
         klaus.atualizarAnimacao(andou);
+        adam.atualizarAnimacao();
 
     // Se houve colisão, desfaz o movimento
         if (colide()) {
@@ -296,19 +304,22 @@ public class Jogo {
             conversouAdam = true;
             return;
         }
-        if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
-            if(klaus.isComEspada()){
-                klaus.setAtacandoEspada(true);
-                espacoPressionado = true;
-            }
-            else{
-            espacoPressionado = true;
-            //chama o metodo atirar
-            //é preciso um metodo para verificar s eo tiro nao é null, pq se for, ele trava o jogo
-            atirar();
-            }
 
+        if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
+            espacoPressionado = true;
+
+            switch (klaus.getModoAtaque()) {
+                case ESPADA:
+                    klaus.iniciarAtaqueEspada();
+                    break;
+                case FOGO:
+                    atirar();
+                    break;
+                case NORMAL:
+                    break;
+            }
         }
+
         if (e.getCode() == KeyCode.Q && !qPressionado) {
             qPressionado = true;
             klaus.trocarAtaque();

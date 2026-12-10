@@ -9,8 +9,12 @@ public class Klaus extends Entidades {
     private Image IMGKlaus;
     private Image IMGKlausEspada;
     private Image IMGKlausAtacando;
+    private Image IMGKlausFogo;
+
     private boolean comEspada = false;
     private boolean atacandoEspada = false;
+    private boolean atacandoFogo = false;
+
     private long ultimoTiro = 0;
     private static final long INTERVALO_TIRO = 1000;   // milissegundos
 
@@ -23,6 +27,14 @@ public class Klaus extends Entidades {
     private static final int QUADROS = 9;//era 8
     private static final double duracaoCiclo = 1.0;
 
+    private static final int QUADROS_ESPADA = 6;
+    private static final int QUADROS_FOGO = 13;
+    private static final int FRAME_FOGO_W = 64;
+    private static final int FRAME_FOGO_H = 64;
+    private static final long DURACAO_QUADRO_ATAQUE = 90_000_000L;
+
+    private int quadroAtaque = 0;
+    private long ultimaTrocaAtaque = 0;
 
     // 0 = baixo, 1 = cima, 2 = esquerda, 3 = direita
     private final AnimacaoSprite andar = new AnimacaoSprite(QUADROS, duracaoCiclo);
@@ -37,8 +49,11 @@ public class Klaus extends Entidades {
         this.IMGKlaus = IMGKlaus;
     }
 
+    public enum ModoAtaque {
+        NORMAL, ESPADA, FOGO
+    }
 
-
+    private ModoAtaque modoAtaque = ModoAtaque.NORMAL;
 
     @Override
     public double getX() {
@@ -111,7 +126,27 @@ public class Klaus extends Entidades {
     //Chame uma vez por frame, dizendo se o Klaus realmente se moveu.
 
     public void atualizarAnimacao(boolean andando) {
-        andar.atualizar(andando);
+        if (atacandoEspada || atacandoFogo) {
+            andar.atualizar(false);
+
+            long agora = System.nanoTime();
+
+            while (agora - ultimaTrocaAtaque >= DURACAO_QUADRO_ATAQUE) {
+                ultimaTrocaAtaque += DURACAO_QUADRO_ATAQUE;
+                quadroAtaque++;
+
+                int totalQuadros = atacandoEspada ? QUADROS_ESPADA : QUADROS_FOGO;
+
+                if (quadroAtaque >= totalQuadros) {
+                    quadroAtaque = 0;
+                    atacandoEspada = false;
+                    atacandoFogo = false;
+                    break;
+                }
+            }
+        } else {
+            andar.atualizar(andando);
+        }
     }
 
     @Override
@@ -158,40 +193,58 @@ public class Klaus extends Entidades {
         g.drawImage(imagemAtual, sx, sy, frameW, frameH,
                 getX(), getY(), getLargura(), getAltura());
     }*/
+
     @Override
     public void desenhar(GraphicsContext g) {
         Image imagemAtual;
+
         int linha = 2;
+        int larguraQuadro = frameW;
+        int alturaQuadro = frameH;
+        int quadroAtual = andar.getQuadro();
+
         double tam = frameW * 2;
         double dx = getX() - (tam - getLargura()) / 2;
         double dy = getY() - (tam - getAltura()) / 2;
-        if (direcao == Direcao.CIMA) linha = 0;
-        else if (direcao == Direcao.ESQUERDA) linha = 1;
+
+        if (direcao == Direcao.ESQUERDA) linha = 1;
+        else if (direcao == Direcao.CIMA) linha = 0;
         else if (direcao == Direcao.DIREITA) linha = 3;
         //Nao precisa de baixo pq e o padrao
 
-        double sx = andar.getQuadro() * frameW; // onde recortar na folha
-
-        double sy = linha * frameH;
-        if (comEspada == true) {
+        if (modoAtaque == ModoAtaque.ESPADA) {
             imagemAtual = IMGKlausEspada;
-            if(atacandoEspada == true){
+
+            if (atacandoEspada) {
                 imagemAtual = IMGKlausAtacando;
+                quadroAtual = quadroAtaque;
+            }
+        } else if (modoAtaque == ModoAtaque.FOGO) {
+            imagemAtual = IMGKlaus;
+
+            if (atacandoFogo) {
+                imagemAtual = IMGKlausFogo;
+                larguraQuadro = FRAME_FOGO_W;
+                alturaQuadro = FRAME_FOGO_H;
+                quadroAtual = quadroAtaque;
             }
         } else {
             imagemAtual = IMGKlaus;
         }
 
-        g.drawImage(imagemAtual, sx, sy, frameW, frameH, dx, dy, tam, tam);
+        if (imagemAtual == null) {
+            return;
+        }
+
+        double sx = quadroAtual * larguraQuadro;
+        double sy = linha * alturaQuadro;
+
+        g.drawImage(imagemAtual, sx, sy, larguraQuadro, alturaQuadro,
+                dx, dy, tam, tam);
     }
 
-
-
-
-
-
     public Ataque atear() {
-        if (comEspada) return null;                       // espada não atira
+        if (modoAtaque != ModoAtaque.FOGO) return null; // ele só lança fogo se estiver no modo certo
 
         long agora = System.currentTimeMillis();
         if (agora - ultimoTiro < INTERVALO_TIRO) return null;   // ainda recarregando
@@ -223,28 +276,78 @@ public class Klaus extends Entidades {
                 break;
         }
 
+        iniciarAtaqueFogo();
 
-        return new Ataque(x, y, velx, vely, tam, tam,
-                getAlturaTela(), getLarguraTela(), TipoAtaque.FOGO);
+        return new Ataque(x, y, velx, vely, tam, tam, getAlturaTela(), getLarguraTela(), TipoAtaque.FOGO);
     }
 
 
-      // klaus começa com fogo, e troca para espada
+    // klaus começa com fogo, e troca para espada
 
     public void trocarAtaque() {
-        comEspada = !comEspada;
+        switch (modoAtaque) {
+            case NORMAL:
+                modoAtaque = ModoAtaque.ESPADA;
+                break;
+            case ESPADA:
+                modoAtaque = ModoAtaque.FOGO;
+                break;
+            case FOGO:
+                modoAtaque = ModoAtaque.NORMAL;
+                break;
+        }
+
+        comEspada = modoAtaque == ModoAtaque.ESPADA;
+        atacandoEspada = false;
+        atacandoFogo = false;
+        quadroAtaque = 0;
+    }
+
+    public void iniciarAtaqueEspada() {
+        if (modoAtaque != ModoAtaque.ESPADA || atacandoEspada) {
+            return;
+        }
+
+        atacandoEspada = true;
+        atacandoFogo = false;
+        quadroAtaque = 0;
+        ultimaTrocaAtaque = System.nanoTime();
+    }
+
+    public void iniciarAtaqueFogo() {
+        if (modoAtaque != ModoAtaque.FOGO || atacandoFogo) {
+            return;
+        }
+
+        atacandoFogo = true;
+        atacandoEspada = false;
+        quadroAtaque = 0;
+        ultimaTrocaAtaque = System.nanoTime();
+    }
+
+    public ModoAtaque getModoAtaque() {
+        return modoAtaque;
     }
 
     public boolean isComEspada() {
-        return comEspada;
+        return modoAtaque == ModoAtaque.ESPADA;
     }
 
     public void setComEspada(boolean comEspada) {
         this.comEspada = comEspada;
+        modoAtaque = comEspada ? ModoAtaque.ESPADA : ModoAtaque.NORMAL;
     }
 
     public void setIMGKlausEspada(Image IMGKlausEspada) {
         this.IMGKlausEspada = IMGKlausEspada;
+    }
+
+    public void setIMGKlausAtacando(Image IMGKlausAtacando) {
+        this.IMGKlausAtacando = IMGKlausAtacando;
+    }
+
+    public void setIMGKlausFogo(Image IMGKlausFogo) {
+        this.IMGKlausFogo = IMGKlausFogo;
     }
 
     public boolean isAtacandoEspada() {
@@ -252,6 +355,15 @@ public class Klaus extends Entidades {
     }
 
     public void setAtacandoEspada(boolean atacandoEspada) {
-        this.atacandoEspada = atacandoEspada;
+        if (atacandoEspada) {
+            iniciarAtaqueEspada();
+        } else {
+            this.atacandoEspada = false;
+            quadroAtaque = 0;
+        }
+    }
+
+    public boolean isAtacandoFogo() {
+        return atacandoFogo;
     }
 }
