@@ -35,12 +35,12 @@ public class Jogo {
     private boolean qPressionado = false;
 
     private ArrayList<ObjetoJogo> objetos = new ArrayList<>();
-    private ArrayList<Movivel> movemComCenario = new ArrayList<>();
     private ArrayList<Entidades> personagens = new ArrayList<>();
 
     private ArrayList<Pocao> inventario = new ArrayList<>();
     private ArrayList<Mundo> mundos = new ArrayList<>();
     private Mundo mundo;
+    private Camera camera;
     private int numeroMundo = 1;
     private boolean portalLiberado = true;
     private static final double ADAM_MAPA_X = 1500, ADAM_MAPA_Y = 871;
@@ -79,10 +79,13 @@ public class Jogo {
         mundos.add(Mundo.carregar("/imagens/mundo3.json"));
         mundos.add(Mundo.carregar("/imagens/mundo4.json"));
         mundo = mundos.get(0);
+        camera = new Camera(mundo.getLargura(), mundo.getAltura());
+        camera.setTamanhoTela(largura,altura);
 
         cenario = new Cena(0, 0, 1.4, 1.4, mundo.getLargura(), mundo.getAltura(),
                 altura, largura, mundo.getMapa());
         klaus = new Klaus(890,560,0.7,0.7,128,128,altura,largura,30,100,IMGKlaus);
+        posicionarKlaus(890, 560);
         adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,50,50,altura,largura);
         personagens.add(klaus);
 
@@ -99,18 +102,12 @@ public class Jogo {
             System.out.println(k.getMessage());
         }
 
-
-
-
         /*
          Adiciona klaus e cenario em objetos.
         */
         objetos.add(cenario);
         objetos.add(klaus);
         objetos.add(adam);
-
-        //Adiciona objetos que movem juntamente com a cena a lista
-        movemComCenario.add(cenario);
 
         //objetos.add(ilza);
 
@@ -130,54 +127,46 @@ public class Jogo {
         double kx = klaus.getX(), ky = klaus.getY();
         double cx = cenario.getX(), cy = cenario.getY();
 
-        // Guarda a posição inicial de Adam
+    // Guarda a posição inicial de Adam
         double ax = adam.getX(), ay = adam.getY();
-
-        for (Movivel m : movemComCenario) {
-            m.verificarBorda();
-        }
 
         if (direita) {
             klaus.mover(Direcao.DIREITA);
-
-            for (Movivel m : movemComCenario) {
-                m.mover(Direcao.ESQUERDA);
-            }
-
             klaus.setDirecao(Direcao.DIREITA);
+
         } else if (esquerda) {
             klaus.mover(Direcao.ESQUERDA);
-
-            for (Movivel m : movemComCenario) {
-                m.mover(Direcao.DIREITA);
-            }
-
             klaus.setDirecao(Direcao.ESQUERDA);
+
         } else if (cima) {
             klaus.mover(Direcao.CIMA);
-
-            for (Movivel m : movemComCenario) {
-                m.mover(Direcao.BAIXO);
-            }
-
             klaus.setDirecao(Direcao.CIMA);
+
         } else if (baixo) {
             klaus.mover(Direcao.BAIXO);
-
-            for (Movivel m : movemComCenario) {
-                m.mover(Direcao.CIMA);
-            }
-
             klaus.setDirecao(Direcao.BAIXO);
         }
 
-        // Só anima se Klaus ou a cena realmente se moveram
+    // Atualiza a câmera para manter Klaus centralizado
+        double mundoX = klaus.getX() - cenario.getX();
+        double mundoY = klaus.getY() - cenario.getY();
+
+        camera.seguir(mundoX, mundoY, klaus.getLargura(), klaus.getAltura());
+
+    // Aplica o deslocamento da câmera
+        cenario.setX(camera.getX());
+        cenario.setY(camera.getY());
+
+        klaus.setX(mundoX + camera.getX());
+        klaus.setY(mundoY + camera.getY());
+
+    // Só anima se Klaus ou a cena realmente se moveram
         boolean andou = klaus.getX() != kx || klaus.getY() != ky
                 || cenario.getX() != cx || cenario.getY() != cy;
 
         klaus.atualizarAnimacao(andou);
 
-        // Se houve colisão, desfaz o movimento
+    // Se houve colisão, desfaz o movimento
         if (colide()) {
             klaus.setX(kx);
             klaus.setY(ky);
@@ -186,7 +175,7 @@ public class Jogo {
             cenario.setY(cy);
         }
 
-        // Adam acompanha o deslocamento final da cena
+    // Adam acompanha o deslocamento final da cena
         if (numeroMundo == 1) {
             adam.acompanharCena(ax, ay, cx, cy, cenario);
         }
@@ -197,10 +186,6 @@ public class Jogo {
             gamaquilu.acompanharCena(cenario);
         }
 
-        // Atualiza a verificação das bordas
-        for (Movivel m : movemComCenario) {
-            m.verificarBorda();
-        }
         if (conversouAdam) {
             Portal ativado = null;
             for (Portal p : mundo.getPortais()) {
@@ -236,8 +221,6 @@ public class Jogo {
         //remove os ataques se eles sairem da tela
         ataques.removeIf(Ataque::saiuDaTela);
     }
-
-
     public void desenhar(GraphicsContext g){
 
         /*
@@ -351,9 +334,10 @@ public class Jogo {
 
         cenario.setLarguraTela(largura);
         cenario.setAlturaTela(altura);
-
         klaus.setLarguraTela(largura);
         klaus.setAlturaTela(altura);
+
+        camera.setTamanhoTela(largura, altura);
     }
     private boolean colide() {
         // Hitbox só dos pés do Klaus para n bugar o sprite com as hitbox
@@ -364,6 +348,10 @@ public class Jogo {
 
         double mundoX = pesX - cenario.getX();
         double mundoY = pesY - cenario.getY();
+
+        if (mundoX < 0 || mundoY < 0 || mundoX + pesLargura > mundo.getLargura() || mundoY + pesAltura > mundo.getAltura()) {
+            return true;
+        }
 
         for (HitBox h : mundo.getHitboxes()) {
             if (h.colide(mundoX, mundoY, pesLargura, pesAltura)) {
@@ -407,6 +395,9 @@ public class Jogo {
         numeroMundo = numero;
         mundo = mundos.get(numero - 1);
 
+        camera = new Camera(mundo.getLargura(), mundo.getAltura());
+        camera.setTamanhoTela(largura, altura);
+
         cenario.setMapa(mundo.getMapa());
         cenario.setLargura(mundo.getLargura());
         cenario.setAltura(mundo.getAltura());
@@ -440,14 +431,12 @@ public class Jogo {
 
     // coloca o Klaus numa posição do mapa, com a cena ajustada para ele aparecer na tela
     private void posicionarKlaus(double mx, double my) {
-        double camX = Math.max(Math.min(0, largura - cenario.getLargura()),
-                Math.min(0, largura / 2.0 - klaus.getLargura() / 2 - mx));
-        double camY = Math.max(Math.min(0, altura - cenario.getAltura()),
-                Math.min(0, altura / 2.0 - klaus.getAltura() / 2 - my));
-        cenario.setX(camX);
-        cenario.setY(camY);
-        klaus.setX(mx + camX);
-        klaus.setY(my + camY);
+        camera.seguir(mx, my, klaus.getLargura(), klaus.getAltura());
+
+        cenario.setX(camera.getX());
+        cenario.setY(camera.getY());
+        klaus.setX(mx + camera.getX());
+        klaus.setY(my + camera.getY());
     }
     private void atirar() {
         //talvez mudar pois n é so o klaus que ataca

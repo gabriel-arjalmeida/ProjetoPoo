@@ -116,7 +116,20 @@ public class Klaus extends Entidades {
 
     @Override
     public void mover(Direcao direcao) {
-        super.moverPersonagem(direcao);
+        switch(direcao) {
+            case DIREITA:
+                setX(getX()+getVelx());
+                break;
+            case ESQUERDA:
+                setX(getX() - getVelx());
+                break;
+            case CIMA:
+                setY(getY() - getVely());
+                break;
+            case BAIXO:
+                setY(getY() + getVely());
+                break;
+        }
     }
 
     @Override

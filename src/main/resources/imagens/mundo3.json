@@ -1,5 +1,5 @@
 {
-  "mapa": "/imagens/mundo3.png",
+  "mapa": "/imagens/entrada.png",
   "largura": 3000,
   "altura": 2000,
   "portais": [
@@ -11,7 +11,7 @@
       "destino": 4,
       "spawnX": 1434,
       "spawnY": 1580,
-      "direcaodoSpawn": "BAIXO"
+      "direcaodoSpawn": "DIREITA"
 
     }
     ],

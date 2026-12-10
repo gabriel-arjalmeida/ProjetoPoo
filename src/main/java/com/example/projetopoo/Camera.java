@@ -23,9 +23,6 @@ public class Camera {
                     Math.min(0, alturaTela - alturaMundo), 0);
     }
 
-    public double paraTelaX(double mundoX) { return mundoX + x; }
-    public double paraTelaY(double mundoY) { return mundoY + y; }
-
     public double getX() { return x; }
     public double getY() { return y; }
 
