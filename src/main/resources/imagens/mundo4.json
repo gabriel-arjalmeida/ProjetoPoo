@@ -3,7 +3,16 @@
   "largura": 3000,
   "altura": 2000,
   "portais": [
-    { "x": 1289, "y": 1892, "largura": 423, "altura": 200, "destino": 3, "spawnX": 1436, "spawnY": 1740, "direcaodoSpawn": "CIMA" }
+    {
+      "x": 1289,
+      "y": 1892,
+      "largura": 423,
+      "altura": 200,
+      "destino": 3,
+      "spawnX": 1436,
+      "spawnY": 460,
+      "direcaodoSpawn": "BAIXO"
+    }
   ],
 
     "hitboxes": [

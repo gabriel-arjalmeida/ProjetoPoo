@@ -1,0 +1,19 @@
+{
+  "falas": [
+    {
+      "imagem": "imagens/caminho1.png",
+      "nome": "NARRADOR",
+      "texto": "Após descobrirem o caminho até o Monte do Corvo Negro, Klaus e Ilza seguiram viagem em busca do Golem de HiperFrozen. Porém, uma forte tempestade de neve começou a dificultar o percurso."
+    },
+    {
+      "imagem": "imagens/caminho2.png",
+      "nome": "NARRADOR",
+      "texto": "Com a visibilidade cada vez menor, os dois encontraram abrigo em uma casa próxima à estrada. Lá, foram recebidos por uma antiga conhecida, que lhes ofereceu proteção contra o frio."
+    },
+    {
+      "imagem": "imagens/Janet.png",
+      "nome": "NARRADOR",
+      "texto": "Naquela casa, eles reencontraram antigos companheiros e descobriram informações importantes sobre a criatura que precisavam enfrentar. Antes de partir, receberam orientações que poderiam ajudá-los na jornada."
+    }
+  ]
+}

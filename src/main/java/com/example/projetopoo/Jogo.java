@@ -23,6 +23,7 @@ public class Jogo {
     private Adam adam;
     private Gamaquilu gamaquilu;
     private William william;
+    private Mundo mundoBoss;
     //objetos de dialogo
     private Dialogo dialogoAdam;
     private Dialogo dialogoGamaquilu;
@@ -37,12 +38,11 @@ public class Jogo {
     private Image gamaquiluDialogo;
     private Image williamDialogo;
 
-
     private boolean conversando = false;
     private boolean ePressionado = false;
     private boolean conversouAdam = false;
     private boolean conversouGamaquilu = false;
-
+    private boolean iniciarCutscene = false;
     private boolean qPressionado = false;
 
     private ArrayList<ObjetoJogo> objetos = new ArrayList<>();
@@ -76,7 +76,7 @@ public class Jogo {
             gamaquiluDialogo = new Image(getClass().getResourceAsStream("/imagens/GamaquiluDialogo.png"));
             williamDialogo = new Image(getClass().getResourceAsStream("/imagens/WilliamDialogo.png"));
             IMGAdam = new Image(getClass().getResourceAsStream("/imagens/Adam_animations/standard/idle.png"));
-            IMGWlliam = new Image(getClass().getResourceAsStream("/imagens/Adam_animations/standard/idle.png"));
+            IMGWlliam = new Image(getClass().getResourceAsStream("/imagens/William_animations/standard/idle.png"));
 
 
         } catch (Exception e) {
@@ -97,6 +97,8 @@ public class Jogo {
         mundos.add(Mundo.carregar("/imagens/mundo2.json"));
         mundos.add(Mundo.carregar("/imagens/mundo3.json"));
         mundos.add(Mundo.carregar("/imagens/mundo4.json"));
+        mundoBoss = Mundo.carregar("/imagens/Boss.json");
+
         mundo = mundos.get(0);
         camera = new Camera(mundo.getLargura(), mundo.getAltura());
         camera.setTamanhoTela(largura,altura);
@@ -206,6 +208,7 @@ public class Jogo {
 
         klaus.atualizarAnimacao(andou);
         adam.atualizarAnimacao();
+        william.atualizarAnimacao();
 
     // Se houve colisão, desfaz o movimento
         if (colide()) {
@@ -290,6 +293,11 @@ public class Jogo {
             }
 
         }
+
+        if(numeroMundo==3 && conversouGamaquilu){
+            william.desenhar(g);
+        }
+
         if (conversando) {
             dialogoAtual.desenhar(g, largura, altura);
         } else if (numeroMundo == 1 && estaPerto(adam, klaus, 150)) {
@@ -298,9 +306,6 @@ public class Jogo {
             gamaquilu.desenharAviso(g);
         }else if (numeroMundo == 3 && estaPerto(william, klaus, 150)) {
             william.desenharAviso(g);
-        }
-        if(numeroMundo==3 && conversouGamaquilu){
-            william.desenhar(g);
         }
 
     }
@@ -330,6 +335,11 @@ public class Jogo {
                 ePressionado = true;
                 dialogoAtual.avancar();
                 if (dialogoAtual.terminou()) {
+                    if (dialogoAtual == dialogoWilliam) {
+                        System.out.println("CONVERSA COM WILLIAM ACABOU!");
+                        iniciarCutscene = true;
+                    }
+
                     conversando = false;
                     dialogoAtual = null;
                 }
@@ -410,6 +420,56 @@ public class Jogo {
 
         camera.setTamanhoTela(largura, altura);
     }
+
+    public void iniciarBoss() {
+        numeroMundo = 5;
+        mundo = mundoBoss;
+
+        cima = false;
+        baixo = false;
+        esquerda = false;
+        direita = false;
+
+        conversando = false;
+        dialogoAtual = null;
+
+        objetos.clear();
+        objetos.add(cenario);
+        objetos.add(klaus);
+
+        ataques.clear();
+
+        cenario.setMapa(mundoBoss.getMapa());
+        cenario.setLargura(mundoBoss.getLargura());
+        cenario.setAltura(mundoBoss.getAltura());
+
+        camera = new Camera(mundoBoss.getLargura(), mundoBoss.getAltura());
+        camera.setTamanhoTela(largura, altura);
+
+        double spawnX = (mundoBoss.getLargura() - klaus.getLargura()) / 2;
+        double spawnY = mundoBoss.getAltura() - klaus.getAltura() - 70;
+
+        posicionarKlaus(spawnX, spawnY);
+
+        klaus.setDirecao(Direcao.BAIXO);
+    }
+
+    public void atualizarBoss() {
+        atualizar();
+    }
+
+    public void desenharBoss(GraphicsContext g) {
+        desenhar(g);
+    }
+
+    public boolean usarInicioCutscene(){
+        if (iniciarCutscene) {
+            iniciarCutscene = false;
+            return true;
+        }
+        return false;
+    }
+
     private boolean colide() {
         // Hitbox só dos pés do Klaus para n bugar o sprite com as hitbox
         double pesX = klaus.getX() + klaus.getLargura() * 0.30;

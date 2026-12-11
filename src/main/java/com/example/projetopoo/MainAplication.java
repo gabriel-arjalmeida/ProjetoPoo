@@ -16,13 +16,17 @@ public class MainAplication extends Application {
     private static final int ALTURA = 1080;
 
     // Em qual "tela" o programa está agora
-    private enum Estado { MENU, CENA, JOGO }
+    private enum Estado {
+        MENU, CENA, JOGO, CUTSCENE, BOSS //amorecos, agora adicionei esses dois finais para serem as últimas telas
+    }
     private Estado estado = Estado.MENU;
 
     //bebes, eu adicionei isso aqui para não atrapalhar a lógica de vcs
     // só coloquei a cena inicial
     private CenaUm cenaUm;
     private Menu menu;
+    private Cutscene cutscene;
+    private boolean enterdaCutscene = false;
     private boolean enterPressionado = false;
     private boolean enterDaCena = false;
 
@@ -44,13 +48,30 @@ public class MainAplication extends Application {
                 double w = canvas.getWidth();
                 double h = canvas.getHeight();
                 g.clearRect(0, 0, w, h);
+
                 if (estado == Estado.MENU) {
                     menu.desenhar(g, w, h);
                 } else if (estado == Estado.CENA) {
                     cenaUm.desenhar(g, w, h, now);
+                } else if (estado == Estado.CUTSCENE) {
+                    cutscene.desenhar(g, w, h, now);
+
+                    if (cutscene.terminou()) {
+                        jogo.iniciarBoss();
+                        estado = Estado.BOSS;
+                    }
+                } else if (estado == Estado.BOSS) {
+                    jogo.atualizarBoss();
+                    jogo.desenharBoss(g);
                 } else {
                     jogo.atualizar();
                     jogo.desenhar(g);
+
+                    if (jogo.usarInicioCutscene()) {
+                        System.out.println("INICIANDO CUTSCENE!");
+                        cutscene = new Cutscene();
+                        estado = Estado.CUTSCENE;
+                    }
                 }
             }
         }.start();
@@ -72,14 +93,21 @@ public class MainAplication extends Application {
         });
 
         scene.setOnKeyPressed(e -> {
-        if (estado == Estado.CENA) {
+            if (estado == Estado.CENA) {
                 if (e.getCode() == KeyCode.ENTER && !enterPressionado) {
                     enterPressionado = true;
                     enterDaCena = true;
                     cenaUm.avancar();
+
                     if (cenaUm.terminou()) {
                         estado = Estado.JOGO;
                     }
+                }
+            } else if (estado == Estado.CUTSCENE) {
+                if (e.getCode() == KeyCode.ENTER && !enterPressionado) {
+                    enterPressionado = true;
+                    enterdaCutscene = true;
+                    cutscene.avancar();
                 }
             } else {
                 jogo.teclaPressionada(e);
@@ -89,12 +117,19 @@ public class MainAplication extends Application {
         scene.setOnKeyReleased(e -> {
             if (e.getCode() == KeyCode.ENTER) {
                 enterPressionado = false;
+
                 if (enterDaCena) {
                     enterDaCena = false;
                     return;
                 }
+
+                if (enterdaCutscene) {
+                    enterdaCutscene = false;
+                    return;
+                }
             }
-            if (estado == Estado.JOGO) {
+
+            if (estado == Estado.JOGO || estado == Estado.BOSS) {
                 jogo.teclaLiberada(e);
             }
         });
@@ -102,8 +137,10 @@ public class MainAplication extends Application {
         stage.setScene(scene);
         stage.show();
         stage.setMaximized(true);
+
         scene.widthProperty().addListener((o, a, b) ->
                 jogo.atualizarDimensoes(canvas.getWidth(), canvas.getHeight()));
+
         scene.heightProperty().addListener((o, a, b) ->
                 jogo.atualizarDimensoes(canvas.getWidth(), canvas.getHeight()));
     }
