@@ -105,6 +105,9 @@ public class GolemDeFogo extends Golem {
         if (ataque == TipoAtaque.FOGO) {
             System.out.println("O golem engoliu o fogo! ");
         }
+        if (ataque == TipoAtaque.GELO){
+            //faz aí aquilles
+        }
 
         setVida(Math.max(getVida() - ataque.getDano(), 0)); // pra vida nao ficar negativa
         System.out.println("Golem vida: " + getVida() + "/" + getVidaMaxima());

@@ -25,6 +25,10 @@ public class Dialogo {
     private static final double TEXTO_Y = 0.50;
     private static final double TEXTO_L = 0.62;
 
+    // o Gamaquilu é mais largo, então o texto dele começa mais à direita
+    private static final double GAMA_TEXTO_X = 0.54;
+    private static final double GAMA_TEXTO_L = 0.40;
+
     private static class Fala {
         String nome;
         String texto;
@@ -97,6 +101,9 @@ public class Dialogo {
         Image caixaDialogo = caixas.get(fala.nome);
         if (caixaDialogo == null) return;
 
+        boolean gama = "Gamaquilu".equalsIgnoreCase(fala.nome);
+        double textoX = gama ? GAMA_TEXTO_X : TEXTO_X;
+        double textoL = gama ? GAMA_TEXTO_L : TEXTO_L;
 
         double caixaDialogoLargura = largura * LARGURA_CAIXA;
         double proporcao = caixaDialogo.getHeight() / caixaDialogo.getWidth();
@@ -109,7 +116,7 @@ public class Dialogo {
 
         Font fonteTexto = Font.font("Monospaced", 19);
 
-        List<String> linhas = quebrarTexto(fala.texto, fonteTexto, caixaDialogoLargura * TEXTO_L);
+        List<String> linhas = quebrarTexto(fala.texto, fonteTexto, caixaDialogoLargura * textoL);
 
         g.setFont(fonteTexto);
         g.setFill(Color.web("#3b2410"));
@@ -117,7 +124,7 @@ public class Dialogo {
         double posicaoY = y + caixaDialogoAltura * TEXTO_Y;
 
         for (String linha : linhas) {
-            g.fillText(linha, x + caixaDialogoLargura * TEXTO_X, posicaoY);
+            g.fillText(linha, x + caixaDialogoLargura * textoX, posicaoY);
             //espaçamento entre linhas
             posicaoY += 27;
         }

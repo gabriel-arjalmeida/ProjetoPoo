@@ -1,7 +1,386 @@
 {
   "mapa": "/imagens/Boss.png",
-  "largura": 1920,
-  "altura": 1080,
-  "portais": [],
-  "hitboxes": []
+  "largura": 3000,
+  "altura": 2000,
+  "hitboxes": [
+    {
+      "x": 0,
+      "y": 0,
+      "largura": 81,
+      "altura": 221
+    },
+    {
+      "x": 1180,
+      "y": 0,
+      "largura": 1161,
+      "altura": 40
+    },
+    {
+      "x": 980,
+      "y": 40,
+      "largura": 1361,
+      "altura": 21
+    },
+    {
+      "x": 980,
+      "y": 61,
+      "largura": 201,
+      "altura": 19
+    },
+    {
+      "x": 1940,
+      "y": 61,
+      "largura": 401,
+      "altura": 79
+    },
+    {
+      "x": 860,
+      "y": 80,
+      "largura": 321,
+      "altura": 20
+    },
+    {
+      "x": 740,
+      "y": 100,
+      "largura": 441,
+      "altura": 20
+    },
+    {
+      "x": 660,
+      "y": 120,
+      "largura": 521,
+      "altura": 100
+    },
+    {
+      "x": 1940,
+      "y": 140,
+      "largura": 461,
+      "altura": 20
+    },
+    {
+      "x": 1940,
+      "y": 160,
+      "largura": 481,
+      "altura": 20
+    },
+    {
+      "x": 1940,
+      "y": 180,
+      "largura": 501,
+      "altura": 20
+    },
+    {
+      "x": 1940,
+      "y": 200,
+      "largura": 521,
+      "altura": 1
+    },
+    {
+      "x": 2000,
+      "y": 201,
+      "largura": 461,
+      "altura": 19
+    },
+    {
+      "x": 640,
+      "y": 220,
+      "largura": 541,
+      "altura": 1
+    },
+    {
+      "x": 2000,
+      "y": 220,
+      "largura": 481,
+      "altura": 1
+    },
+    {
+      "x": 640,
+      "y": 221,
+      "largura": 461,
+      "altura": 19
+    },
+    {
+      "x": 2020,
+      "y": 221,
+      "largura": 461,
+      "altura": 19
+    },
+    {
+      "x": 380,
+      "y": 240,
+      "largura": 721,
+      "altura": 1
+    },
+    {
+      "x": 2020,
+      "y": 240,
+      "largura": 501,
+      "altura": 1
+    },
+    {
+      "x": 380,
+      "y": 241,
+      "largura": 321,
+      "altura": 19
+    },
+    {
+      "x": 2060,
+      "y": 241,
+      "largura": 461,
+      "altura": 19
+    },
+    {
+      "x": 340,
+      "y": 260,
+      "largura": 361,
+      "altura": 1
+    },
+    {
+      "x": 2060,
+      "y": 260,
+      "largura": 481,
+      "altura": 1
+    },
+    {
+      "x": 340,
+      "y": 261,
+      "largura": 341,
+      "altura": 19
+    },
+    {
+      "x": 2100,
+      "y": 261,
+      "largura": 441,
+      "altura": 19
+    },
+    {
+      "x": 300,
+      "y": 280,
+      "largura": 381,
+      "altura": 20
+    },
+    {
+      "x": 2100,
+      "y": 280,
+      "largura": 481,
+      "altura": 1
+    },
+    {
+      "x": 2140,
+      "y": 281,
+      "largura": 441,
+      "altura": 19
+    },
+    {
+      "x": 280,
+      "y": 300,
+      "largura": 401,
+      "altura": 20
+    },
+    {
+      "x": 2140,
+      "y": 300,
+      "largura": 461,
+      "altura": 1
+    },
+    {
+      "x": 2200,
+      "y": 301,
+      "largura": 401,
+      "altura": 19
+    },
+    {
+      "x": 260,
+      "y": 320,
+      "largura": 421,
+      "altura": 101
+    },
+    {
+      "x": 2200,
+      "y": 320,
+      "largura": 441,
+      "altura": 1
+    },
+    {
+      "x": 2280,
+      "y": 321,
+      "largura": 361,
+      "altura": 19
+    },
+    {
+      "x": 2280,
+      "y": 340,
+      "largura": 381,
+      "altura": 1
+    },
+    {
+      "x": 2340,
+      "y": 341,
+      "largura": 321,
+      "altura": 19
+    },
+    {
+      "x": 2340,
+      "y": 360,
+      "largura": 361,
+      "altura": 1
+    },
+    {
+      "x": 2380,
+      "y": 361,
+      "largura": 321,
+      "altura": 19
+    },
+    {
+      "x": 2380,
+      "y": 380,
+      "largura": 620,
+      "altura": 1
+    },
+    {
+      "x": 2420,
+      "y": 381,
+      "largura": 580,
+      "altura": 20
+    },
+    {
+      "x": 2440,
+      "y": 401,
+      "largura": 560,
+      "altura": 20
+    },
+    {
+      "x": 260,
+      "y": 421,
+      "largura": 401,
+      "altura": 20
+    },
+    {
+      "x": 2480,
+      "y": 421,
+      "largura": 520,
+      "altura": 20
+    },
+    {
+      "x": 260,
+      "y": 441,
+      "largura": 301,
+      "altura": 20
+    },
+    {
+      "x": 2520,
+      "y": 441,
+      "largura": 480,
+      "altura": 20
+    },
+    {
+      "x": 260,
+      "y": 461,
+      "largura": 221,
+      "altura": 20
+    },
+    {
+      "x": 2540,
+      "y": 461,
+      "largura": 460,
+      "altura": 20
+    },
+    {
+      "x": 260,
+      "y": 481,
+      "largura": 121,
+      "altura": 20
+    },
+    {
+      "x": 2580,
+      "y": 481,
+      "largura": 420,
+      "altura": 20
+    },
+    {
+      "x": 2600,
+      "y": 501,
+      "largura": 400,
+      "altura": 20
+    },
+    {
+      "x": 2640,
+      "y": 521,
+      "largura": 360,
+      "altura": 20
+    },
+    {
+      "x": 2720,
+      "y": 541,
+      "largura": 280,
+      "altura": 20
+    },
+    {
+      "x": 0,
+      "y": 580,
+      "largura": 341,
+      "altura": 261
+    },
+    {
+      "x": 2780,
+      "y": 740,
+      "largura": 220,
+      "altura": 20
+    },
+    {
+      "x": 2760,
+      "y": 760,
+      "largura": 240,
+      "altura": 221
+    },
+    {
+      "x": 2780,
+      "y": 981,
+      "largura": 220,
+      "altura": 20
+    },
+    {
+      "x": 0,
+      "y": 1520,
+      "largura": 201,
+      "altura": 140
+    },
+    {
+      "x": 2740,
+      "y": 1580,
+      "largura": 260,
+      "altura": 140
+    },
+    {
+      "x": 0,
+      "y": 1660,
+      "largura": 641,
+      "altura": 161
+    },
+    {
+      "x": 2360,
+      "y": 1720,
+      "largura": 640,
+      "altura": 61
+    },
+    {
+      "x": 2360,
+      "y": 1781,
+      "largura": 401,
+      "altura": 20
+    },
+    {
+      "x": 2360,
+      "y": 1801,
+      "largura": 381,
+      "altura": 160
+    },
+    {
+      "x": 160,
+      "y": 1821,
+      "largura": 481,
+      "altura": 60
+    }
+  ],
+  "portais": []
 }

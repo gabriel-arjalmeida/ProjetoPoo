@@ -19,6 +19,9 @@ public class Jogo {
     private Golem golem;
     private Klaus klaus;
     private Ilza ilza;
+    private boolean cimaIlza, baixoIlza, esquerdaIlza, direitaIlza;
+    private boolean shiftPressionado = false;
+    private boolean MPressionado = false;
     private Cena cenario;
     private Adam adam;
     private Gamaquilu gamaquilu;
@@ -106,8 +109,18 @@ public class Jogo {
         cenario = new Cena(0, 0, 1.4, 1.4, mundo.getLargura(), mundo.getAltura(),
                 altura, largura, mundo.getMapa());
         klaus = new Klaus(890,560,6,3,128,128,altura,largura,30,100,IMGKlaus);
-        posicionarKlaus(890, 560);
+        //ilza sera instanciada com as animações do klaus
+        ilza = new Ilza(
+                1050, 560,
+                6, 3,
+                128, 128,
+                altura, largura,
+                30, 100,
+                IMGKlaus
+        );
+        posicionarPersonagens(890, 560);
         personagens.add(klaus);
+
 
         adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,128,128,altura,largura,IMGAdam);
 
@@ -137,6 +150,12 @@ public class Jogo {
             klaus.setIMGKlausAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
 
             klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/spellcast.png")));
+
+            ilza.setIMGIlzaArco(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
+
+            ilza.setIMGIlzaAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
+
+            ilza.setIMGIlzaGelo((new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/spellcast.png"))));
         } catch (Exception k) {
             System.out.println(k.getMessage());
         }
@@ -147,6 +166,7 @@ public class Jogo {
         objetos.add(cenario);
         objetos.add(klaus);
         objetos.add(adam);
+        objetos.add(ilza);
 
         //objetos.add(ilza);
 
@@ -166,11 +186,14 @@ public class Jogo {
         double kx = klaus.getX(), ky = klaus.getY();
         double cx = cenario.getX(), cy = cenario.getY();
 
+
     // Guarda a posição inicial de Adam
         double ax = adam.getX(), ay = adam.getY();
 
         //guarda a posição inicial do william antonio dias
         double wx = william.getX(), wy = william.getY();
+        // Guarda a posição inicial da Ilza
+        double ix = ilza.getX(), iy = ilza.getY();
 
         if (direita) {
             klaus.mover(Direcao.DIREITA);
@@ -189,6 +212,38 @@ public class Jogo {
             klaus.setDirecao(Direcao.BAIXO);
         }
 
+        //verifica as colisoes do klaus
+        if (colide(klaus)) {
+            klaus.setX(kx);
+            klaus.setY(ky);
+        }
+
+// Movimentação da Ilza pelas setas
+        if (direitaIlza) {
+            ilza.mover(Direcao.DIREITA);
+            ilza.setDirecao(Direcao.DIREITA);
+
+        } else if (esquerdaIlza) {
+            ilza.mover(Direcao.ESQUERDA);
+            ilza.setDirecao(Direcao.ESQUERDA);
+
+        } else if (cimaIlza) {
+            ilza.mover(Direcao.CIMA);
+            ilza.setDirecao(Direcao.CIMA);
+
+        } else if (baixoIlza) {
+            ilza.mover(Direcao.BAIXO);
+            ilza.setDirecao(Direcao.BAIXO);
+        }
+        // Verifica colisão da Ilza
+        if (colide(ilza)) {
+            ilza.setX(ix);
+            ilza.setY(iy);
+        }
+        // Guarda se os personagens realmente se moveram
+        boolean andouKlaus = klaus.getX() != kx || klaus.getY() != ky;
+        boolean andouIlza = ilza.getX() != ix || ilza.getY() != iy;
+
     // Atualiza a câmera para manter Klaus centralizado
         double mundoX = klaus.getX() - cenario.getX();
         double mundoY = klaus.getY() - cenario.getY();
@@ -202,22 +257,19 @@ public class Jogo {
         klaus.setX(mundoX + camera.getX());
         klaus.setY(mundoY + camera.getY());
 
+        // Ilza acompanha o deslocamento da câmera
+        ilza.setX(ilza.getX() + camera.getX() - cx);
+        ilza.setY(ilza.getY() + camera.getY() - cy);
     // Só anima se Klaus ou a cena realmente se moveram
         boolean andou = klaus.getX() != kx || klaus.getY() != ky
                 || cenario.getX() != cx || cenario.getY() != cy;
 
-        klaus.atualizarAnimacao(andou);
+        klaus.atualizarAnimacao(andouKlaus);
+        ilza.atualizarAnimacao(andouIlza);
         adam.atualizarAnimacao();
         william.atualizarAnimacao();
 
-    // Se houve colisão, desfaz o movimento
-        if (colide()) {
-            klaus.setX(kx);
-            klaus.setY(ky);
 
-            cenario.setX(cx);
-            cenario.setY(cy);
-        }
 
     // Adam acompanha o deslocamento final da cena
         if (numeroMundo == 1) {
@@ -242,7 +294,7 @@ public class Jogo {
         if (portaisAbertos())  {
             Portal ativado = null;
             for (Portal p : mundo.getPortais()) {
-                if (tocandoPortal(p)) {
+                if (tocandoPortal(p,klaus)|| tocandoPortal(p, ilza)) {
                     ativado = p;
                     break;
                 }
@@ -301,11 +353,16 @@ public class Jogo {
 
         if (conversando) {
             dialogoAtual.desenhar(g, largura, altura);
-        } else if (numeroMundo == 1 && estaPerto(adam, klaus, 150)) {
+        } else if (numeroMundo == 1 &&
+                (estaPerto(adam, klaus, 150) || estaPerto(adam, ilza, 150))) {
             adam.desenharAviso(g);
-        } else if (numeroMundo == 4 && estaPerto(gamaquilu, klaus, 450)) {
+
+        } else if (numeroMundo == 4 &&
+                (estaPerto(gamaquilu, klaus, 450) || estaPerto(gamaquilu, ilza, 450))) {
             gamaquilu.desenharAviso(g);
-        }else if (numeroMundo == 3 && estaPerto(william, klaus, 150)) {
+
+        } else if (numeroMundo == 3 &&
+                (estaPerto(william, klaus, 150) || estaPerto(william, ilza, 150))) {
             william.desenharAviso(g);
         }
 
@@ -329,6 +386,7 @@ public class Jogo {
     }
 
     public void teclaPressionada(KeyEvent e) {
+        System.out.println("Tecla recebida: " + e.getCode());
 
         // durante a conversa, só o E funciona: passa para a próxima fala
         if (conversando) {
@@ -348,28 +406,38 @@ public class Jogo {
             return;
         }
 
-
+        //movimentação klaus
         if (e.getCode() == KeyCode.W) cima = true;
         if (e.getCode() == KeyCode.S) baixo = true;
         if (e.getCode() == KeyCode.A) esquerda = true;
         if (e.getCode() == KeyCode.D) direita = true;
+        //movimentação ilza
+        // Movimentação da Ilza
+        if (e.getCode() == KeyCode.UP) cimaIlza = true;
+        if (e.getCode() == KeyCode.DOWN) baixoIlza = true;
+        if (e.getCode() == KeyCode.LEFT) esquerdaIlza = true;
+        if (e.getCode() == KeyCode.RIGHT) direitaIlza = true;
 
         if (e.getCode() == KeyCode.DIGIT1) usarPocao(0);
         if (e.getCode() == KeyCode.I) mostrarStatus();
 
-        if (e.getCode() == KeyCode.E && numeroMundo == 1 && estaPerto(adam, klaus, 150)) {
+        if (e.getCode() == KeyCode.E && numeroMundo == 1 && (estaPerto(adam, klaus, 150) || estaPerto(adam, ilza, 150))) {
             ePressionado = true;
             iniciarConversa(dialogoAdam);
             conversouAdam = true;
             return;
         }
-        if (e.getCode() == KeyCode.E && numeroMundo == 4 && estaPerto(gamaquilu, klaus, 450)) {
+
+        if (e.getCode() == KeyCode.E && numeroMundo == 4 &&
+                (estaPerto(gamaquilu, klaus, 450) || estaPerto(gamaquilu, ilza, 450))) {
             ePressionado = true;
             iniciarConversa(dialogoGamaquilu);
             conversouGamaquilu = true;
             return;
         }
-        if (e.getCode() == KeyCode.E  && estaPerto(william, klaus, 150)) {
+
+        if (e.getCode() == KeyCode.E && numeroMundo == 3 &&
+                (estaPerto(william, klaus, 150) || estaPerto(william, ilza, 150))) {
             ePressionado = true;
             iniciarConversa(dialogoWilliam);
             return;
@@ -383,7 +451,7 @@ public class Jogo {
                         klaus.iniciarAtaqueEspada();
                         break;
                     case FOGO:
-                        atirar();
+                        atirar(klaus);
                         break;
                     case NORMAL:
                         break;
@@ -394,6 +462,34 @@ public class Jogo {
                 qPressionado = true;
                 klaus.trocarAtaque();
             }
+
+        // Ataque da Ilza
+        if (e.getCode() == KeyCode.SHIFT && !shiftPressionado) {
+            shiftPressionado = true;
+
+
+            switch (ilza.getModoAtaque()) {
+                case ARCO:
+                    ilza.iniciarAtaqueArco();
+                    break;
+
+                case GELO:
+
+                    atirar(ilza);
+                    break;
+
+                case NORMAL:
+                    break;
+            }
+            System.out.println("Modo da Ilza: " + ilza.getModoAtaque());
+        }
+
+// Trocar poder da Ilza
+        if (e.getCode() == KeyCode.
+        M && !MPressionado) {
+            MPressionado = true;
+            ilza.trocarAtaque();
+        }
 
         }
 
@@ -408,6 +504,15 @@ public class Jogo {
 
         if (e.getCode() == KeyCode.SPACE) espacoPressionado = false;
         if (e.getCode() == KeyCode.Q) qPressionado = false;
+
+        //movimentação ilza
+        if (e.getCode() == KeyCode.UP) cimaIlza = false;
+        if (e.getCode() == KeyCode.DOWN) baixoIlza = false;
+        if (e.getCode() == KeyCode.LEFT) esquerdaIlza = false;
+        if (e.getCode() == KeyCode.RIGHT) direitaIlza = false;
+        //ataque ilza
+        if (e.getCode() == KeyCode.SHIFT) shiftPressionado = false;
+        if (e.getCode() == KeyCode.M) MPressionado = false;
     }
 
     public void atualizarDimensoes(double largura, double altura) {
@@ -418,6 +523,8 @@ public class Jogo {
         cenario.setAlturaTela(altura);
         klaus.setLarguraTela(largura);
         klaus.setAlturaTela(altura);
+        ilza.setLarguraTela(largura);
+        ilza.setAlturaTela(altura);
 
         camera.setTamanhoTela(largura, altura);
     }
@@ -435,8 +542,10 @@ public class Jogo {
         dialogoAtual = null;
 
         objetos.clear();
+
         objetos.add(cenario);
         objetos.add(klaus);
+        objetos.add(ilza);
 
         ataques.clear();
 
@@ -450,7 +559,7 @@ public class Jogo {
         double spawnX = (mundoBoss.getLargura() - klaus.getLargura()) / 2;
         double spawnY = mundoBoss.getAltura() - klaus.getAltura() - 70;
 
-        posicionarKlaus(spawnX, spawnY);
+        posicionarPersonagens(spawnX, spawnY);
 
         klaus.setDirecao(Direcao.BAIXO);
     }
@@ -471,25 +580,33 @@ public class Jogo {
         return false;
     }
 
-    private boolean colide() {
-        // Hitbox só dos pés do Klaus para n bugar o sprite com as hitbox
-        double pesX = klaus.getX() + klaus.getLargura() * 0.30;
-        double pesY = klaus.getY() + klaus.getAltura()  * 0.78;
-        double pesLargura = klaus.getLargura() * 0.40;
-        double pesAltura  = klaus.getAltura()  * 0.20;
+
+    private boolean colide(Personagem personagem) {
+
+        // Hitbox apenas dos pés do personagem
+        double pesX = personagem.getX() + personagem.getLargura() * 0.30;
+        double pesY = personagem.getY() + personagem.getAltura() * 0.78;
+        double pesLargura = personagem.getLargura() * 0.40;
+        double pesAltura = personagem.getAltura() * 0.20;
 
         double mundoX = pesX - cenario.getX();
         double mundoY = pesY - cenario.getY();
 
-        if (mundoX < 0 || mundoY < 0 || mundoX + pesLargura > mundo.getLargura() || mundoY + pesAltura > mundo.getAltura()) {
+        // Verifica se saiu dos limites do mapa
+        if (mundoX < 0 || mundoY < 0 ||
+                mundoX + pesLargura > mundo.getLargura() ||
+                mundoY + pesAltura > mundo.getAltura()) {
             return true;
         }
 
+        // Verifica colisão com obstáculos
         for (HitBox h : mundo.getHitboxes()) {
             if (h.colide(mundoX, mundoY, pesLargura, pesAltura)) {
                 return true;
             }
         }
+
+        // Verifica colisão com portais
         if (!portaisAbertos()) {
             for (Portal p : mundo.getPortais()) {
                 if (p.colide(mundoX, mundoY, pesLargura, pesAltura)) {
@@ -497,8 +614,10 @@ public class Jogo {
                 }
             }
         }
+
         return false;
     }
+    //verifica se esta perto do npc
     private boolean estaPerto(Movivel a, Movivel b, double distancia) {
         double ax = a.getX() + a.getLargura() / 2;
         double ay = a.getY() + a.getAltura() / 2;
@@ -506,6 +625,7 @@ public class Jogo {
         double by = b.getY() + b.getAltura() / 2;
         return Math.hypot(ax - bx, ay - by) <= distancia;
     }
+
     private void iniciarConversa(Dialogo d) {
         cima = baixo = esquerda = direita = false;
         d.reiniciar();            // volta para a primeira fala
@@ -513,11 +633,20 @@ public class Jogo {
         conversando = true;
     }
 
-    private boolean tocandoPortal(Portal p) {
-        // mesma caixa dos pés do colide()
-        double pesX = klaus.getX() + klaus.getLargura() * 0.30 - cenario.getX();
-        double pesY = klaus.getY() + klaus.getAltura()  * 0.78 - cenario.getY();
-        return p.colide(pesX, pesY, klaus.getLargura() * 0.40, klaus.getAltura() * 0.20);
+    private boolean tocandoPortal(Portal p, Personagem personagem) {
+        // agr recebe as cosias de quaqluer personagem
+        double pesX = personagem.getX()
+                + personagem.getLargura() * 0.30 - cenario.getX();
+
+        double pesY = personagem.getY()
+                + personagem.getAltura() * 0.78 - cenario.getY();
+
+        return p.colide(
+                pesX,
+                pesY,
+                personagem.getLargura() * 0.40,
+                personagem.getAltura() * 0.20
+        );
     }
 
     private void entrarNoMundo(int numero, double spawnX, double spawnY, Direcao direcaodoSpawn) {
@@ -547,9 +676,10 @@ public class Jogo {
             objetos.remove(golem);
         }
 
-        posicionarKlaus(spawnX, spawnY);
-        klaus.setDirecao(direcaodoSpawn != null ? direcaodoSpawn : Direcao.BAIXO);
+        posicionarPersonagens(spawnX, spawnY);
 
+        klaus.setDirecao(direcaodoSpawn != null ? direcaodoSpawn : Direcao.BAIXO);
+        ilza.setDirecao(direcaodoSpawn != null ? direcaodoSpawn : Direcao.BAIXO);
         if (numero == 1) {
             adam.setX(ADAM_MAPA_X + cenario.getX());
             adam.setY(ADAM_MAPA_Y + cenario.getY());
@@ -569,19 +699,24 @@ public class Jogo {
         ataques.clear();
     }
 
-    // coloca o Klaus numa posição do mapa, com a cena ajustada para ele aparecer na tela
-    private void posicionarKlaus(double mx, double my) {
+    // coloca o Klause ilza numa posição do mapa, com a cena ajustada para ele aparecer na tela
+    private void posicionarPersonagens(double mx, double my) {
         camera.seguir(mx, my, klaus.getLargura(), klaus.getAltura());
 
         cenario.setX(camera.getX());
         cenario.setY(camera.getY());
         klaus.setX(mx + camera.getX());
         klaus.setY(my + camera.getY());
+
+        ilza.setX(klaus.getX() + 100);
+        ilza.setY(klaus.getY());
+
+        ilza.setDirecao(klaus.getDirecao());
     }
-    private void atirar() {
-        //talvez mudar pois n é so o klaus que ataca
-        Ataque tiro = klaus.atear();
-        if (tiro != null) {          // null = recarregando ou com a espada
+    private void atirar(Personagem personagem) {
+        Ataque tiro = personagem.disparar();
+
+        if (tiro != null) {
             ataques.add(tiro);
         }
     }

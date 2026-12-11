@@ -5,7 +5,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
-public class Klaus extends Entidades {
+public class Klaus extends Personagem {
     private Image IMGKlaus;
     private Image IMGKlausEspada;
     private Image IMGKlausAtacando;
@@ -28,24 +28,30 @@ public class Klaus extends Entidades {
     private static final double duracaoCiclo = 1.0;
 
     private static final int QUADROS_ESPADA = 6;
-    private static final int QUADROS_FOGO = 13;
-    private static final int FRAME_FOGO_W = 64;
-    private static final int FRAME_FOGO_H = 64;
+    private static final int QUADROS_FOGO = 9;
+    private static final int FRAME_FOGO_W = 128;
+    private static final int FRAME_FOGO_H = 128;
     private static final long DURACAO_QUADRO_ATAQUE = 90_000_000L;
 
     private int quadroAtaque = 0;
     private long ultimaTrocaAtaque = 0;
 
     // 0 = baixo, 1 = cima, 2 = esquerda, 3 = direita
-    private final AnimacaoSprite andar = new AnimacaoSprite(QUADROS, duracaoCiclo);
-    private Direcao direcao = Direcao.BAIXO; //Padrao
+    //private final AnimacaoSprite andar = new AnimacaoSprite(QUADROS, duracaoCiclo);
+    //private Direcao direcao = Direcao.BAIXO; //Padrao
 
     public Klaus(
             double x, double y, double velx, double vely, double largura, double altura,
             double alturaTela, double larguraTela, int vida, int vidaMaxima, Image IMGKlaus
     ) {
 
-        super(x, y, velx, vely, largura, altura, alturaTela, larguraTela, vida, vidaMaxima);
+        super(
+                x, y, velx, vely,
+                largura, altura,
+                alturaTela, larguraTela,
+                vida, vidaMaxima,
+                QUADROS, duracaoCiclo
+        );
         this.IMGKlaus = IMGKlaus;
     }
 
@@ -243,7 +249,8 @@ public class Klaus extends Entidades {
                 dx, dy, tam, tam);
     }
 
-    public Ataque atear() {
+    @Override
+    public Ataque disparar() {
         if (modoAtaque != ModoAtaque.FOGO) return null; // ele só lança fogo se estiver no modo certo
 
         long agora = System.currentTimeMillis();
