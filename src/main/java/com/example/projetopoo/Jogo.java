@@ -22,16 +22,26 @@ public class Jogo {
     private Cena cenario;
     private Adam adam;
     private Gamaquilu gamaquilu;
+    private William william;
+    //objetos de dialogo
     private Dialogo dialogoAdam;
+    private Dialogo dialogoGamaquilu;
+    private Dialogo dialogoWilliam;
+    //
     private Image IMGKlaus;
     private Image IMGAdam;
+    private Image IMGWlliam;
     private Image klausDialogo;
     private Image ilzaDialogo;
     private Image adamDialogo;
+    private Image gamaquiluDialogo;
+    private Image williamDialogo;
+
 
     private boolean conversando = false;
     private boolean ePressionado = false;
     private boolean conversouAdam = false;
+    private boolean conversouGamaquilu = false;
 
     private boolean qPressionado = false;
 
@@ -45,6 +55,9 @@ public class Jogo {
     private int numeroMundo = 1;
     private boolean portalLiberado = true;
     private static final double ADAM_MAPA_X = 1500, ADAM_MAPA_Y = 871;
+    private static final double WILLIAM_MAPA_X = 1726, WILLIAM_MAPA_Y = 697;;
+
+    private Dialogo dialogoAtual;
 
 
     private boolean espacoPressionado = false;
@@ -60,8 +73,11 @@ public class Jogo {
             klausDialogo = new Image(getClass().getResourceAsStream("/imagens/KlausDialogo.png"));
             adamDialogo = new Image(getClass().getResourceAsStream("/imagens/AdamDialogo.png"));
             ilzaDialogo = new Image(getClass().getResourceAsStream("/imagens/IlzaDialogo.png"));
-
+            gamaquiluDialogo = new Image(getClass().getResourceAsStream("/imagens/GamaquiluDialogo.png"));
+            williamDialogo = new Image(getClass().getResourceAsStream("/imagens/WilliamDialogo.png"));
             IMGAdam = new Image(getClass().getResourceAsStream("/imagens/Adam_animations/standard/idle.png"));
+            IMGWlliam = new Image(getClass().getResourceAsStream("/imagens/Adam_animations/standard/idle.png"));
+
 
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -87,18 +103,32 @@ public class Jogo {
 
         cenario = new Cena(0, 0, 1.4, 1.4, mundo.getLargura(), mundo.getAltura(),
                 altura, largura, mundo.getMapa());
-        klaus = new Klaus(890,560,0.9,0.9,128,128,altura,largura,30,100,IMGKlaus);
+        klaus = new Klaus(890,560,6,3,128,128,altura,largura,30,100,IMGKlaus);
         posicionarKlaus(890, 560);
+        personagens.add(klaus);
 
         adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,128,128,altura,largura,IMGAdam);
-        personagens.add(klaus);
+
+            william = new William(1726, 697, 1.4, 1.4, 128, 128, altura, largura, IMGWlliam);
+
 
         gamaquilu = new Gamaquilu(1415,431,1.4,1.4,200,200,altura,largura);
 
         golem = new GolemDeFogo(800, 750, altura, largura);
 
         dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
-                .comCaixas(adamDialogo, klausDialogo, ilzaDialogo);
+                .comCaixa("ADAM", adamDialogo)
+                .comCaixa("KLAUS", klausDialogo)
+                .comCaixa("ILZA", ilzaDialogo);
+
+        dialogoGamaquilu = Dialogo.carregar("/imagens/FalasTaverna.json")
+                .comCaixa("KLAUS", klausDialogo)
+                .comCaixa("ILZA", ilzaDialogo)
+                .comCaixa("GAMAQUILU", gamaquiluDialogo);
+        dialogoWilliam = Dialogo.carregar("/imagens/FalasWilliam.json").comCaixa("KLAUS", klausDialogo)
+                .comCaixa("ILZA", ilzaDialogo)
+                .comCaixa("WILLIAM", williamDialogo);
+
         try {
             klaus.setIMGKlausEspada(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
 
@@ -136,6 +166,9 @@ public class Jogo {
 
     // Guarda a posição inicial de Adam
         double ax = adam.getX(), ay = adam.getY();
+
+        //guarda a posição inicial do william antonio dias
+        double wx = william.getX(), wy = william.getY();
 
         if (direita) {
             klaus.mover(Direcao.DIREITA);
@@ -198,8 +231,11 @@ public class Jogo {
         if (numeroMundo == 4){
             gamaquilu.acompanharCena(cenario);
         }
+        if(numeroMundo == 3){
+            william.acompanharCena(wx, wy, cx, cy, cenario);
+        }
 
-        if (conversouAdam) {
+        if (portaisAbertos())  {
             Portal ativado = null;
             for (Portal p : mundo.getPortais()) {
                 if (tocandoPortal(p)) {
@@ -242,11 +278,7 @@ public class Jogo {
         for (ObjetoJogo o : objetos){
             o.desenhar(g);
         }
-        if (conversando) {
-            dialogoAdam.desenhar(g, largura, altura);
-        } else if (estaPerto(adam,klaus,150)) {
-            adam.desenharAviso(g);
-        }
+
         for (Ataque a : ataques) {
             a.desenhar(g);
 
@@ -258,8 +290,17 @@ public class Jogo {
             }
 
         }
-        if(numeroMundo == 4 && estaPerto(gamaquilu,klaus,450)){
+        if (conversando) {
+            dialogoAtual.desenhar(g, largura, altura);
+        } else if (numeroMundo == 1 && estaPerto(adam, klaus, 150)) {
+            adam.desenharAviso(g);
+        } else if (numeroMundo == 4 && estaPerto(gamaquilu, klaus, 450)) {
             gamaquilu.desenharAviso(g);
+        }else if (numeroMundo == 3 && estaPerto(william, klaus, 150)) {
+            william.desenharAviso(g);
+        }
+        if(numeroMundo==3 && conversouGamaquilu){
+            william.desenhar(g);
         }
 
     }
@@ -287,13 +328,15 @@ public class Jogo {
         if (conversando) {
             if (e.getCode() == KeyCode.E && !ePressionado) {
                 ePressionado = true;
-                dialogoAdam.avancar();
-                if (dialogoAdam.terminou()) {
-                    conversando = false;   // acabou as falas, volta pro jogo
+                dialogoAtual.avancar();
+                if (dialogoAtual.terminou()) {
+                    conversando = false;
+                    dialogoAtual = null;
                 }
             }
             return;
         }
+
 
         if (e.getCode() == KeyCode.W) cima = true;
         if (e.getCode() == KeyCode.S) baixo = true;
@@ -303,34 +346,46 @@ public class Jogo {
         if (e.getCode() == KeyCode.DIGIT1) usarPocao(0);
         if (e.getCode() == KeyCode.I) mostrarStatus();
 
-        if (e.getCode() == KeyCode.E && estaPerto(adam, klaus, 150)) {
+        if (e.getCode() == KeyCode.E && numeroMundo == 1 && estaPerto(adam, klaus, 150)) {
             ePressionado = true;
-            iniciarConversa();
+            iniciarConversa(dialogoAdam);
             conversouAdam = true;
             return;
         }
+        if (e.getCode() == KeyCode.E && numeroMundo == 4 && estaPerto(gamaquilu, klaus, 450)) {
+            ePressionado = true;
+            iniciarConversa(dialogoGamaquilu);
+            conversouGamaquilu = true;
+            return;
+        }
+        if (e.getCode() == KeyCode.E  && estaPerto(william, klaus, 150)) {
+            ePressionado = true;
+            iniciarConversa(dialogoWilliam);
+            return;
+        }
 
-        if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
-            espacoPressionado = true;
+            if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
+                espacoPressionado = true;
 
-            switch (klaus.getModoAtaque()) {
-                case ESPADA:
-                    klaus.iniciarAtaqueEspada();
-                    break;
-                case FOGO:
-                    atirar();
-                    break;
-                case NORMAL:
-                    break;
+                switch (klaus.getModoAtaque()) {
+                    case ESPADA:
+                        klaus.iniciarAtaqueEspada();
+                        break;
+                    case FOGO:
+                        atirar();
+                        break;
+                    case NORMAL:
+                        break;
+                }
             }
+
+            if (e.getCode() == KeyCode.Q && !qPressionado) {
+                qPressionado = true;
+                klaus.trocarAtaque();
+            }
+
         }
 
-        if (e.getCode() == KeyCode.Q && !qPressionado) {
-            qPressionado = true;
-            klaus.trocarAtaque();
-        }
-
-    }
 
     public void teclaLiberada(KeyEvent e) {
         if (e.getCode() == KeyCode.W) cima = false;
@@ -374,7 +429,7 @@ public class Jogo {
                 return true;
             }
         }
-        if (!conversouAdam) {
+        if (!portaisAbertos()) {
             for (Portal p : mundo.getPortais()) {
                 if (p.colide(mundoX, mundoY, pesLargura, pesAltura)) {
                     return true;
@@ -390,9 +445,10 @@ public class Jogo {
         double by = b.getY() + b.getAltura() / 2;
         return Math.hypot(ax - bx, ay - by) <= distancia;
     }
-    private void iniciarConversa() {
+    private void iniciarConversa(Dialogo d) {
         cima = baixo = esquerda = direita = false;
-        dialogoAdam.reiniciar();
+        d.reiniciar();            // volta para a primeira fala
+        dialogoAtual = d;
         conversando = true;
     }
 
@@ -441,6 +497,13 @@ public class Jogo {
         if (numero == 2) {
             golem.acompanharCena(cenario);
         }
+        //guarda as posições do willliam ao entrar no mundo
+        if (numero == 3) {
+            william.setX(WILLIAM_MAPA_X + cenario.getX());
+            william.setY(WILLIAM_MAPA_Y + cenario.getY());
+
+        }
+
 
         ataques.clear();
     }
@@ -459,6 +522,14 @@ public class Jogo {
         Ataque tiro = klaus.atear();
         if (tiro != null) {          // null = recarregando ou com a espada
             ataques.add(tiro);
+        }
+    }
+    private boolean portaisAbertos() {
+        switch (numeroMundo) {
+            case 1:  return conversouAdam;
+            case 4:  return conversouGamaquilu;
+
+            default: return true;
         }
     }
 

@@ -13,11 +13,13 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Dialogo {
     private static final double LARGURA_CAIXA = 0.65;
-    private Image caixaAdam, caixaKlaus, caixaIlza;
+    private final Map<String, Image> caixas = new HashMap<>();
 
     private static final double TEXTO_X = 0.32;
     private static final double TEXTO_Y = 0.50;
@@ -92,15 +94,9 @@ public class Dialogo {
 
         Fala fala = falas.get(indice);
 
-        Image caixaDialogo;
+        Image caixaDialogo = caixas.get(fala.nome);
+        if (caixaDialogo == null) return;
 
-        if (fala.nome.equals("ADAM")) {
-            caixaDialogo = caixaAdam;
-        } else if (fala.nome.equals("KLAUS")) {
-            caixaDialogo = caixaKlaus;
-        } else {
-            caixaDialogo = caixaIlza;
-        }
 
         double caixaDialogoLargura = largura * LARGURA_CAIXA;
         double proporcao = caixaDialogo.getHeight() / caixaDialogo.getWidth();
@@ -164,11 +160,8 @@ public class Dialogo {
         return linhas;
     }
 
-    public Dialogo comCaixas(Image adam, Image klaus, Image ilza) {
-        caixaAdam = adam;
-        caixaKlaus = klaus;
-        caixaIlza = ilza;
-
-        return this;
+    public Dialogo comCaixa(String nome, Image caixa) {
+        caixas.put(nome, caixa);
+        return this;   // devolve o próprio Dialogo, para encadear várias chamadas
     }
 }

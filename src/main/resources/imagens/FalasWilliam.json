@@ -1,0 +1,36 @@
+{
+  "falas": [
+    {
+      "nome": "WILLIAM",
+      "texto": "Que barulho foi esse na batalha? Odeio barulho durante as aulas..."
+    },
+    {
+      "nome": "WILLIAM",
+      "texto": "Com licença... Sou William Dias, a taverna está aberta?"
+    },
+    {
+      "nome": "KLAUS",
+      "texto": "Parece que sim! Só não se assuste com o tamanho das coisas lá dentro. Esse lugar foi feito para pessoas... digamos, um pouco maiores."
+    },
+    {
+      "nome": "ILZA",
+      "texto": "Já que estamos aqui, vamos aproveitar para falar daquela poção. William, você sabe alguma coisa sobre ela?"
+    },
+    {
+      "nome": "KLAUS",
+      "texto": "Pois é, precisamos saber onde encontrar ou como conseguir isso."
+    },
+    {
+      "nome": "WILLIAM",
+      "texto": "Na verdade, eu sei sim. Para conseguir a poção, vocês vão precisar matar um Golem."
+    },
+    {
+      "nome": "ILZA",
+      "texto": "Um Golem? De que tipo?"
+    },
+    {
+      "nome": "WILLIAM",
+      "texto": "É um Golem de [insira aqui a espécie/tipo do Golem]. Mas já aviso: para chegar até ele, vocês terão uma longa jornada gelada pela frente."
+    }
+  ]
+}
