@@ -1,0 +1,57 @@
+{
+  "exportTimestamp": "2026-12-11T16-46-32",
+  "bodyType": "female",
+  "standardAnimations": {
+    "exported": [
+      "spellcast",
+      "thrust",
+      "walk",
+      "slash",
+      "shoot",
+      "hurt",
+      "climb",
+      "idle",
+      "jump",
+      "sit",
+      "emote",
+      "run",
+      "watering",
+      "combat",
+      "1h_slash",
+      "1h_backslash",
+      "1h_halfslash"
+    ],
+    "failed": []
+  },
+  "customAnimations": {
+    "exported": [
+      "walk_128"
+    ],
+    "failed": []
+  },
+  "frameSize": 64,
+  "frameCounts": {},
+  "performance": {
+    "exportKind": "splitAnimations",
+    "totalMs": 236,
+    "phasesMs": {
+      "render_composite_extractAnimationFromCanvas": 2,
+      "pngEncode": 217,
+      "zipFile": 1,
+      "drawAndSlice": 14,
+      "staticFiles": 1
+    },
+    "counters": {
+      "pngEncodeCount": 18,
+      "totalPngBytes": 340245,
+      "drawAndSliceCount": 1,
+      "zipFileEntryCount": 18,
+      "renderExtractAnimationFromCanvasCalls": 17,
+      "renderSingleItemCalls": 0,
+      "renderSingleItemAnimationCalls": 0,
+      "extractFramesFromAnimationBatchCount": 0,
+      "renderSliceCanvasForCustomAnimCalls": 0
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
+  }
+}

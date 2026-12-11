@@ -310,15 +310,15 @@ public class Klaus extends Personagem {
         quadroAtaque = 0;
     }
 
-    public void iniciarAtaqueEspada() {
+    public boolean iniciarAtaqueEspada() {
         if (modoAtaque != ModoAtaque.ESPADA || atacandoEspada) {
-            return;
+            return false;
         }
-
         atacandoEspada = true;
         atacandoFogo = false;
         quadroAtaque = 0;
         ultimaTrocaAtaque = System.nanoTime();
+        return true;
     }
 
     public void iniciarAtaqueFogo() {

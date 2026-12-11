@@ -27,7 +27,7 @@ public class GolemDeFogo extends Golem {
         FRENTE("Sprite Sheet de Golem de Lava em Movimento.png", 4, 2, 384, 512, 0.791, 190.4, 473.4),
         COSTAS("Sprite de Golem de Lava em Caminhada.png",      4, 2, 384, 512, 0.862, 191.4, 437.0),
         LADO  ("Folha de sprites do golem de lava.png",         4, 2, 543, 362, 1.026, 288.0, 345.0),
-        CAIR  ("Sprite de Golem de Lava Desabando.png",         4, 4, 384, 256, 0.791, 192.0, 250.0);
+        CAIR  ("Golem de Lava em Colapso.png",                  4, 4, 313.5, 313.5, 1.173, 158.5, 307);
 
         final String arquivo;
         final int colunas, linhas;
@@ -48,15 +48,20 @@ public class GolemDeFogo extends Golem {
         int quadros() { return colunas * linhas; }
     }
 
+    // base (pes) de cada quadro da queda, medida no sprite
+    static final double[] PES_CAIR = {
+            307, 308, 308, 308,
+            307, 307, 309, 309,
+            305, 300, 303, 301,
+            289, 289, 289, 288
+    };
+
     private final Image[] imagens = new Image[Folha.values().length];
     private final AnimacaoSprite animAndar = new AnimacaoSprite(Folha.FRENTE.quadros(), CICLO_ANDAR_SEG);
 
     private boolean andando = false;
     private long inicioQueda = 0;
 
-    private static final double[][] RACHADURAS = {
-            {0.40, 0.28, 0.20, 0.22},   // peito
-    };
 
     public GolemDeFogo(double mundoX, double mundoY, double alturaTela, double larguraTela) {
         super(mundoX, mundoY, VELOCIDADE, VELOCIDADE, LARGURA, ALTURA, alturaTela, larguraTela, 100, 100);
@@ -143,25 +148,27 @@ public class GolemDeFogo extends Golem {
     }
 
     private void desenharQuadro(GraphicsContext g, Folha f, int quadro, boolean espelhar) {
+        Image img = imagens[f.ordinal()];
         double sx = coluna(quadro, f.colunas) * f.cw;
         double sy = linha(quadro, f.colunas) * f.ch;
         double w = f.cw * f.escala;
         double h = f.ch * f.escala;
 
-        // ancora: o meio dos pes do golem na tela
+        // ancora: meio dos pes do golem na tela
         double ancoraX = getX() + getLargura() / 2;
         double ancoraY = getY() + getAltura();
+
+        double pe = (f == Folha.CAIR) ? PES_CAIR[quadro] : f.pe;
         double dx = ancoraX - f.centroX * f.escala;
-        double dy = ancoraY - f.pe * f.escala;
+        double dy = ancoraY - pe * f.escala;
 
         g.save();
         if (espelhar) {
-            // espelha em volta do meio dos pes
             g.translate(ancoraX, 0);
             g.scale(-1, 1);
             g.translate(-ancoraX, 0);
         }
-        g.drawImage(imagens[f.ordinal()], sx, sy, f.cw, f.ch, dx, dy, w, h);
+        g.drawImage(img, sx, sy, f.cw, f.ch, dx, dy, w, h);
         g.restore();
     }
 

@@ -281,6 +281,7 @@ public class Jogo {
             double alvoY = klaus.getY() + klaus.getAltura() / 2 - cenario.getY();
 
             boolean andou2 = golem.perseguir(alvoX, alvoY);
+
             golem.acompanharCena(cenario);
             golem.atualizarAnimacao(andou2);
         }
@@ -448,7 +449,9 @@ public class Jogo {
 
                 switch (klaus.getModoAtaque()) {
                     case ESPADA:
-                        klaus.iniciarAtaqueEspada();
+                        if (klaus.iniciarAtaqueEspada()) {
+                            golpearComEspada();
+                        }
                         break;
                     case FOGO:
                         atirar(klaus);
@@ -492,6 +495,34 @@ public class Jogo {
         }
 
         }
+
+    private void golpearComEspada() {
+        if (numeroMundo != 2 || golem == null || golem.isDerrotado()) return;
+
+        // area da espada na frente do Klaus em coordenadas de TELA e nao de MUNDO
+        double cx = klaus.getX() + klaus.getLargura() / 2;
+        double cy = klaus.getY() + klaus.getAltura() / 2;
+        double alcance = 110;
+        double meia = 60;
+
+        double x, y, w, h;
+        switch (klaus.getDirecao()) {
+            case DIREITA:
+                x = cx;           y = cy - meia;    w = alcance;     h = meia * 2; break;
+            case ESQUERDA:
+                x = cx - alcance; y = cy - meia;    w = alcance;     h = meia * 2; break;
+            case CIMA:
+                x = cx - meia;    y = cy - alcance; w = meia * 2;    h = alcance;  break;
+            default:
+                x = cx - meia;    y = cy;           w = meia * 2;    h = alcance;  break;
+        }
+
+        // o golem usa coordenadas do MUNDO ent n precisa do deslocamento da camera
+        if (golem.foiAtingido(x - cenario.getX(), y - cenario.getY(), w, h)) {
+            golem.receberAtaque(TipoAtaque.ESPADA_COMUM);
+            if (golem.getVida() == 0) golem.derrotar();
+        }
+    }
 
 
     public void teclaLiberada(KeyEvent e) {
