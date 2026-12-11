@@ -22,8 +22,13 @@ public abstract class Golem extends Entidades {
         this.mundoY = y;
     }
 
-    // cada golem reage do seu jeito.
-    public abstract void receberAtaque(TipoAtaque ataque);
+
+    //cada golem decide como receber
+    public abstract void receberDano(int dano);
+
+    public void receberDanoDeFogo(int dano) {
+        receberDano(dano);          // por padrão, fogo é dano comum
+    }
 
 
     // Por enquanto o golem inteiro é atingível

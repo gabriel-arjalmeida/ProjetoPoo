@@ -5,18 +5,34 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 public class Ataque extends HitBox {
-    private final TipoAtaque ataque;
+    //private final TipoAtaque ataque;
     private Image imagem;
 
+    private final int dano;
+    private final boolean fogo;
+
     public Ataque(double x, double y, double velx, double vely, double largura, double altura,
-                  double alturaTela, double larguraTela, TipoAtaque tipoAtaque) {
+                  double alturaTela, double larguraTela, int dano, boolean fogo) {
         super(x, y, velx, vely, largura, altura, alturaTela, larguraTela);
-        this.ataque = tipoAtaque;
+        this.dano = dano;
+        this.fogo = fogo;
     }
 
-    // Vai servir para saber o dano / efeito (ex.: o Golem absorve FOGO)
-    public TipoAtaque getTipo() {
-        return ataque;
+    public int getDano() {
+        return dano;
+    }
+
+    public boolean isFogo() {
+        return fogo;
+    }
+
+    // entrega o dano ao golem; cada golem decide como reage (ex.: o de Fogo absorve o fogo)
+    public void aplicarEm(Golem golem) {
+        if (fogo) {
+            golem.receberDanoDeFogo(dano);
+        } else {
+            golem.receberDano(dano);
+        }
     }
 
     // Anda um passo na direção da velocidade. Chamar uma vez por quadro.

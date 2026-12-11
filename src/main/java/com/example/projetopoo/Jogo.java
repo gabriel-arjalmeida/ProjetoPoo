@@ -17,6 +17,7 @@ public class Jogo {
     private boolean cima, baixo, esquerda, direita;
 
     private Golem golem;
+    private Golem golemGelo; // golem da area do Boss (mundo 5)
     private Klaus klaus;
     private Ilza ilza;
     private boolean cimaIlza, baixoIlza, esquerdaIlza, direitaIlza;
@@ -124,12 +125,13 @@ public class Jogo {
 
         adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,128,128,altura,largura,IMGAdam);
 
-            william = new William(1726, 697, 1.4, 1.4, 128, 128, altura, largura, IMGWlliam);
+        william = new William(1726, 697, 1.4, 1.4, 128, 128, altura, largura, IMGWlliam);
 
 
         gamaquilu = new Gamaquilu(1415,431,1.4,1.4,200,200,altura,largura);
 
         golem = new GolemDeFogo(800, 750, altura, largura);
+        golemGelo = new GolemDeGelo(1340, 600, altura, largura); // area do Boss (coordenadas do MUNDO)
 
         dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
                 .comCaixa("ADAM", adamDialogo)
@@ -187,7 +189,7 @@ public class Jogo {
         double cx = cenario.getX(), cy = cenario.getY();
 
 
-    // Guarda a posição inicial de Adam
+        // Guarda a posição inicial de Adam
         double ax = adam.getX(), ay = adam.getY();
 
         //guarda a posição inicial do william antonio dias
@@ -244,13 +246,13 @@ public class Jogo {
         boolean andouKlaus = klaus.getX() != kx || klaus.getY() != ky;
         boolean andouIlza = ilza.getX() != ix || ilza.getY() != iy;
 
-    // Atualiza a câmera para manter Klaus centralizado
+        // Atualiza a câmera para manter Klaus centralizado
         double mundoX = klaus.getX() - cenario.getX();
         double mundoY = klaus.getY() - cenario.getY();
 
         camera.seguir(mundoX, mundoY, klaus.getLargura(), klaus.getAltura());
 
-    // Aplica o deslocamento da câmera
+        // Aplica o deslocamento da câmera
         cenario.setX(camera.getX());
         cenario.setY(camera.getY());
 
@@ -260,7 +262,7 @@ public class Jogo {
         // Ilza acompanha o deslocamento da câmera
         ilza.setX(ilza.getX() + camera.getX() - cx);
         ilza.setY(ilza.getY() + camera.getY() - cy);
-    // Só anima se Klaus ou a cena realmente se moveram
+        // Só anima se Klaus ou a cena realmente se moveram
         boolean andou = klaus.getX() != kx || klaus.getY() != ky
                 || cenario.getX() != cx || cenario.getY() != cy;
 
@@ -271,19 +273,20 @@ public class Jogo {
 
 
 
-    // Adam acompanha o deslocamento final da cena
+        // Adam acompanha o deslocamento final da cena
         if (numeroMundo == 1) {
             adam.acompanharCena(ax, ay, cx, cy, cenario);
         }
-        if (numeroMundo == 2) {
+        Golem golemDoMundo = golemAtual();
+        if (golemDoMundo != null) {
             // centro do Klaus em coordenadas do MUNDO
             double alvoX = klaus.getX() + klaus.getLargura() / 2 - cenario.getX();
             double alvoY = klaus.getY() + klaus.getAltura() / 2 - cenario.getY();
 
-            boolean andou2 = golem.perseguir(alvoX, alvoY);
+            boolean andou2 = golemDoMundo.perseguir(alvoX, alvoY);
 
-            golem.acompanharCena(cenario);
-            golem.atualizarAnimacao(andou2);
+            golemDoMundo.acompanharCena(cenario);
+            golemDoMundo.atualizarAnimacao(andou2);
         }
         if (numeroMundo == 4){
             gamaquilu.acompanharCena(cenario);
@@ -311,14 +314,14 @@ public class Jogo {
         for (Ataque a : ataques) {
             a.atualizar();
         }
-        if (numeroMundo == 2) {
+        if (golemDoMundo != null) {
             for (int i = ataques.size() - 1; i >= 0; i--) {
                 Ataque a = ataques.get(i);
-                if (golem.getVida() > 0
-                        && a.colide(golem.getX(), golem.getY(), golem.getLargura(), golem.getAltura())) {
+                if (golemDoMundo.getVida() > 0
+                        && a.colide(golemDoMundo.getX(), golemDoMundo.getY(), golemDoMundo.getLargura(), golemDoMundo.getAltura())) {
 
-                    golem.receberAtaque(a.getTipo());
-                    if (golem.getVida() == 0) golem.derrotar();
+                    a.aplicarEm(golemDoMundo);
+                    if (golemDoMundo.getVida() == 0) golemDoMundo.derrotar();
                     ataques.remove(i);        // o tiro some ao acertar
                 }
             }
@@ -339,7 +342,7 @@ public class Jogo {
         for (Ataque a : ataques) {
             a.desenhar(g);
 
-            if(a.getTipo() == TipoAtaque.FOGO &&
+            if(a.isFogo() &&
                     golem instanceof GolemDeFogo
                     && numeroMundo == 2){
                 ((GolemDeFogo) golem).desenharAviso(g);
@@ -444,27 +447,27 @@ public class Jogo {
             return;
         }
 
-            if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
-                espacoPressionado = true;
+        if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
+            espacoPressionado = true;
 
-                switch (klaus.getModoAtaque()) {
-                    case ESPADA:
-                        if (klaus.iniciarAtaqueEspada()) {
-                            golpearComEspada();
-                        }
-                        break;
-                    case FOGO:
-                        atirar(klaus);
-                        break;
-                    case NORMAL:
-                        break;
-                }
+            switch (klaus.getModoAtaque()) {
+                case ESPADA:
+                    if (klaus.iniciarAtaqueEspada()) {
+                        golpearComEspada();
+                    }
+                    break;
+                case FOGO:
+                    atirar(klaus);
+                    break;
+                case NORMAL:
+                    break;
             }
+        }
 
-            if (e.getCode() == KeyCode.Q && !qPressionado) {
-                qPressionado = true;
-                klaus.trocarAtaque();
-            }
+        if (e.getCode() == KeyCode.Q && !qPressionado) {
+            qPressionado = true;
+            klaus.trocarAtaque();
+        }
 
         // Ataque da Ilza
         if (e.getCode() == KeyCode.SHIFT && !shiftPressionado) {
@@ -489,15 +492,16 @@ public class Jogo {
 
 // Trocar poder da Ilza
         if (e.getCode() == KeyCode.
-        M && !MPressionado) {
+                M && !MPressionado) {
             MPressionado = true;
             ilza.trocarAtaque();
         }
 
-        }
+    }
 
     private void golpearComEspada() {
-        if (numeroMundo != 2 || golem == null || golem.isDerrotado()) return;
+        Golem alvo = golemAtual();
+        if (alvo == null || alvo.isDerrotado()) return;
 
         // area da espada na frente do Klaus em coordenadas de TELA e nao de MUNDO
         double cx = klaus.getX() + klaus.getLargura() / 2;
@@ -518,9 +522,9 @@ public class Jogo {
         }
 
         // o golem usa coordenadas do MUNDO ent n precisa do deslocamento da camera
-        if (golem.foiAtingido(x - cenario.getX(), y - cenario.getY(), w, h)) {
-            golem.receberAtaque(TipoAtaque.ESPADA_COMUM);
-            if (golem.getVida() == 0) golem.derrotar();
+        if (alvo.foiAtingido(x - cenario.getX(), y - cenario.getY(), w, h)) {
+            alvo.receberDano(klaus.getDanoEspada());
+            if (alvo.getVida() == 0) alvo.derrotar();
         }
     }
 
@@ -591,6 +595,10 @@ public class Jogo {
         double spawnY = mundoBoss.getAltura() - klaus.getAltura() - 70;
 
         posicionarPersonagens(spawnX, spawnY);
+
+        // golem de gelo da arena: entra na lista logo depois do cenario (desenha atras do Klaus)
+        objetos.add(1, golemGelo);
+        golemGelo.acompanharCena(cenario);
 
         klaus.setDirecao(Direcao.BAIXO);
     }
@@ -750,6 +758,12 @@ public class Jogo {
         if (tiro != null) {
             ataques.add(tiro);
         }
+    }
+    // golem que esta ativo no mundo atual: fogo no mundo 2, gelo na area do Boss
+    private Golem golemAtual() {
+        if (numeroMundo == 2) return golem;
+        if (numeroMundo == 5) return golemGelo;
+        return null;
     }
     private boolean portaisAbertos() {
         switch (numeroMundo) {

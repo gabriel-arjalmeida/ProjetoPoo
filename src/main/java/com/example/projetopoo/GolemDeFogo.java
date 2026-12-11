@@ -93,6 +93,17 @@ public class GolemDeFogo extends Golem {
     }
 
     @Override
+    public void receberDano(int dano) {
+        setVida(Math.max(getVida()- dano, 0));
+    }
+
+    @Override
+    public void receberDanoDeFogo(int dano) {
+        if (isDerrotado()) return;
+        System.out.println("O golem engoliu o fogo! ");   // sem tirar vida
+    }
+
+    @Override
     protected void derrotar() {
         super.derrotar();
         inicioQueda = System.nanoTime();
@@ -102,7 +113,7 @@ public class GolemDeFogo extends Golem {
     public void mover(Direcao direcao) {
     }
 
-    @Override
+    /* @Override
     public void receberAtaque(TipoAtaque ataque) {
 
         if (isDerrotado()) return;
@@ -122,6 +133,7 @@ public class GolemDeFogo extends Golem {
             System.out.println("O morreu pae! ");
         }
     }
+     */
 
     @Override
     public void desenhar(GraphicsContext g) {

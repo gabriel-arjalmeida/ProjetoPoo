@@ -16,6 +16,9 @@ public class Ilza extends Personagem {
     private boolean atacandoArco = false;
     private boolean atacandoGelo = false;
 
+    private static final int DANO_FLECHA = 10;
+    private static final int DANO_GELO = 5; //vai deixar o bixu lento ??
+
     private long ultimoTiro = 0;
     private static final long INTERVALO_TIRO = 1000;
 
@@ -203,7 +206,7 @@ public class Ilza extends Personagem {
         return new Ataque(
                 x, y, velx, vely, tam, tam,
                 getAlturaTela(), getLarguraTela(),
-                TipoAtaque.GELO
+                DANO_GELO, false
         );
     }
 

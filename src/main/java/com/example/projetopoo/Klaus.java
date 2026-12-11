@@ -15,6 +15,9 @@ public class Klaus extends Personagem {
     private boolean atacandoEspada = false;
     private boolean atacandoFogo = false;
 
+    private static final int DANO_ESPADA = 15;
+    private static final int DANO_FOGO = 15;
+
     private long ultimoTiro = 0;
     private static final long INTERVALO_TIRO = 1000;   // milissegundos
 
@@ -128,6 +131,11 @@ public class Klaus extends Personagem {
     public void setDirecao(Direcao direcao) {
         this.direcao = direcao;
     }
+
+    public int getDanoEspada() { return DANO_ESPADA; }
+
+    public int getDanoFogo()   { return DANO_FOGO; }
+
 
     //Chame uma vez por frame, dizendo se o Klaus realmente se moveu.
 
@@ -285,7 +293,7 @@ public class Klaus extends Personagem {
 
         iniciarAtaqueFogo();
 
-        return new Ataque(x, y, velx, vely, tam, tam, getAlturaTela(), getLarguraTela(), TipoAtaque.FOGO);
+        return new Ataque(x, y, velx, vely, tam, tam, getAlturaTela(), getLarguraTela(), DANO_FOGO, true);
     }
 
 
