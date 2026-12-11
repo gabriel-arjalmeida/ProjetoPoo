@@ -2,11 +2,11 @@ package com.example.projetopoo;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-
-import java.util.Objects;
+import javafx.scene.paint.Color;
 
 public class GolemDeGelo extends Golem {
 
+    // tamanho na tela e velocidade
     private static final double LARGURA = 320;
     private static final double ALTURA = 340;
     private static final double VELOCIDADE = 0.7;
@@ -15,12 +15,15 @@ public class GolemDeGelo extends Golem {
     private static final double CICLO_ANDAR_SEG = 0.6;
     private static final long DURACAO_QUEDA_NS = 1_200_000_000L;
 
-    //Não me pergunte esses recortes
+    // cada folha: arquivo, grade, tamanho da celula, escala e ponto dos pes dentro da celula
+    // (as folhas foram recortadas com cada quadro centralizado na celula e com os pes na mesma
+    // altura, por isso centroX = metade da celula e o pe e o mesmo em todos os quadros)
     enum Folha {
         FRENTE("golem_gelo_frente.png", 4, 2, 776, 820, 0.440, 388, 796),
         COSTAS("golem_gelo_costas.png", 4, 2, 764, 852, 0.440, 382, 828),
         LADO  ("golem_gelo_lado.png",   4, 2, 684, 812, 0.440, 342, 788),
-        CAIR  ("golem_gelo_cair.png",   4, 4, 752, 608, 0.515, 376, 584);
+        CAIR  ("golem_gelo_cair.png",   4, 4, 752, 608, 0.515, 376, 584),
+        ATAQUE("golem_gelo_ataque.png", 4, 4, 1016, 1008, 0.352, 508, 984);
 
         final String arquivo;
         final int colunas, linhas;
@@ -56,15 +59,18 @@ public class GolemDeGelo extends Golem {
     }
 
     private static Image carregar(String arquivo) {
-        return new Image(Objects.requireNonNull(
-                GolemDeGelo.class.getResourceAsStream(PASTA + arquivo)));
+        java.io.InputStream in = GolemDeGelo.class.getResourceAsStream(PASTA + arquivo);
+        if (in == null) {
+            throw new IllegalStateException("Imagem nao encontrada: " + PASTA + arquivo);
+        }
+        return new Image(in);
     }
 
-    // coluna e linha de um quadro dentro da folha
+    // coluna e linha de um quadro dentro da folha (funcoes puras, faceis de testar)
     static int coluna(int quadro, int colunas) { return quadro % colunas; }
     static int linha(int quadro, int colunas)  { return quadro / colunas; }
 
-    //avanca no tempo e para no ultimo quadro
+    // quadro da queda: avanca no tempo e para no ultimo quadro
     static int quadroDaQueda(long decorridoNs, long duracaoNs, int quadros) {
         if (decorridoNs <= 0) return 0;
         long q = decorridoNs * quadros / duracaoNs;
@@ -75,7 +81,7 @@ public class GolemDeGelo extends Golem {
     @Override
     public void atualizarAnimacao(boolean andou) {
         this.andando = andou;
-        animAndar.atualizar(andou);
+        animAndar.atualizar(andou); // andando: roda; parado: volta ao quadro 0
     }
 
     @Override
@@ -93,16 +99,36 @@ public class GolemDeGelo extends Golem {
     public void mover(Direcao direcao) {
     }
 
+    // ---------- ataque: Estilhaco Congelante (mais lento e mais forte que o de fogo) ----------
+    @Override public int getDanoAtaque()          { return 10; }
+    @Override public double getRaioAtaque()       { return 300; }
+    @Override protected Color getCorAtaque()      { return Color.DEEPSKYBLUE; }
+    @Override protected long getTempoPreparoMs()  { return 1100; }
+    @Override protected long getIntervaloAtaqueMs() { return 2800; }
+
     @Override
     public void desenhar(GraphicsContext g) {
-        //toca a queda e fica no ultimo quadro morto
+        desenharAtaque(g);        // anel no chao, por baixo do golem
+        desenharAnimacao(g);      // sprite
+        desenharBarraDeVida(g);   // vida em cima da cabeca
+    }
+
+    private void desenharAnimacao(GraphicsContext g) {
+        // caido: toca a queda e fica no ultimo quadro (escombro)
         if (isDerrotado()) {
             int q = quadroDaQueda(System.nanoTime() - inicioQueda, DURACAO_QUEDA_NS, Folha.CAIR.quadros());
             desenharQuadro(g, Folha.CAIR, q, false);
             return;
         }
 
-        // pose de frente
+        // atacando: preparo, golpe e recuperacao (folha de ataque)
+        int qa = getQuadroAtaque();
+        if (qa >= 0) {
+            desenharQuadro(g, Folha.ATAQUE, qa, false);
+            return;
+        }
+
+        // parado: pose de frente
         if (!andando) {
             desenharQuadro(g, Folha.FRENTE, 0, false);
             return;
@@ -124,7 +150,7 @@ public class GolemDeGelo extends Golem {
         double w = f.cw * f.escala;
         double h = f.ch * f.escala;
 
-        // meio dos pes do golem na tela
+        // ancora: meio dos pes do golem na tela
         double ancoraX = getX() + getLargura() / 2;
         double ancoraY = getY() + getAltura();
 

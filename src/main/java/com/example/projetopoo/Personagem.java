@@ -1,4 +1,3 @@
-
 package com.example.projetopoo;
 
 import ClassesJogo.Entidades;
@@ -19,10 +18,10 @@ public abstract class Personagem extends Entidades {
             int quadros, double duracaoCiclo
     ) {
         super(
-            x, y, velx, vely,
-            largura, altura,
-            alturaTela, larguraTela,
-            vida, vidaMaxima
+                x, y, velx, vely,
+                largura, altura,
+                alturaTela, larguraTela,
+                vida, vidaMaxima
         );
 
         andar = new AnimacaoSprite(quadros, duracaoCiclo);
@@ -82,9 +81,9 @@ public abstract class Personagem extends Entidades {
         double sy = linha * frameH;
 
         g.drawImage(
-            imagem,
-            sx, sy, frameW, frameH,
-            x, y, largura, altura
+                imagem,
+                sx, sy, frameW, frameH,
+                x, y, largura, altura
         );
     }
 
@@ -95,6 +94,25 @@ public abstract class Personagem extends Entidades {
     @Override
     public abstract void desenhar(GraphicsContext g);
 
+
+    // ---------- dano recebido ----------
+    // depois de apanhar, o personagem fica um tempo sem poder apanhar de novo
+    private static final long INVULNERAVEL_MS = 800;
+    private long invulneravelAte = 0;
+
+    // tira vida. Devolve true se o dano valeu (false = ja estava no tempo de protecao ou derrotado)
+    public boolean receberDano(int dano) {
+        long agora = System.currentTimeMillis();
+        if (isDerrotado() || agora < invulneravelAte) return false;
+
+        setVida(Math.max(getVida() - dano, 0)); // vida nao fica negativa
+        invulneravelAte = agora + INVULNERAVEL_MS;
+        return true;
+    }
+
+    public boolean isDerrotado() {
+        return getVida() <= 0;
+    }
 
     public void aumentarVidaMaxima(double quantidade) {
         setVidaMaxima(getVidaMaxima() + quantidade);

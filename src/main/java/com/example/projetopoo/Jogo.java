@@ -34,7 +34,6 @@ public class Jogo {
     private Dialogo dialogoWilliam;
     //
     private Image IMGKlaus;
-    private Image IMGIlza;
     private Image IMGAdam;
     private Image IMGWlliam;
     private Image klausDialogo;
@@ -92,7 +91,7 @@ public class Jogo {
 
         try {
             IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk_fogo_128.png"));
-            IMGIlza = new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/custom/walk_128.png"));
+
         }catch(Exception k){
             System.out.println(k.getMessage());
         }
@@ -118,9 +117,8 @@ public class Jogo {
                 128, 128,
                 altura, largura,
                 30, 100,
-                IMGIlza
+                IMGKlaus
         );
-
         posicionarPersonagens(890, 560);
         personagens.add(klaus);
 
@@ -153,20 +151,13 @@ public class Jogo {
 
             klaus.setIMGKlausAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
 
-            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk_fogo_128.png")));
-            //
-            ilza.setIMGIlzaArco(new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/walk_128_arco.png")));
+            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Ilza_animations/custom/walk_128.png")));
 
+            ilza.setIMGIlzaArco(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
 
+            ilza.setIMGIlzaAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
 
-            ilza.setIMGIlzaAtacando(new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/shoot.png")));
-
-
-
-            ilza.setIMGIlzaGelo((new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/spellcast.png"))));
-
-
-
+            ilza.setIMGIlzaGelo((new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/spellcast.png"))));
         } catch (Exception k) {
             System.out.println(k.getMessage());
         }
