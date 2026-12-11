@@ -7,7 +7,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
 import ClassesJogo.Pocao;
-import ClassesJogo.PocaoVida;
+
 import java.util.ArrayList;
 
 public class Jogo {
@@ -149,7 +149,7 @@ public class Jogo {
 
             klaus.setIMGKlausAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
 
-            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/spellcast.png")));
+            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Ilza_animations/custom/walk_128.png")));
 
             ilza.setIMGIlzaArco(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
 
@@ -175,7 +175,7 @@ public class Jogo {
         Adiciona itens ao inventario
          */
 
-        inventario.add(new PocaoVida());
+
 
     }
 
@@ -377,7 +377,7 @@ public class Jogo {
         Pocao p = inventario.get(posicao);
 
         System.out.println(p.getNome());
-        p.usar(klaus);
+
         mostrarStatus();
     }
 

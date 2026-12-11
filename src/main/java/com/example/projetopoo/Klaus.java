@@ -373,4 +373,9 @@ public class Klaus extends Personagem {
     public boolean isAtacandoFogo() {
         return atacandoFogo;
     }
+
+    @Override
+    public void aumentarVidaMaxima(double quantidade) {
+        super.aumentarVidaMaxima(quantidade);
+    }
 }

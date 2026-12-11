@@ -10,18 +10,22 @@ import java.util.ArrayList;
 public class Menu {
     private final Image imagemMenu;
     private final Image imagemCreditos;
+    private final Image imagemComoJogar;
     private final ArrayList<BotaoMenu> botoes = new ArrayList<>();
     private int selecionado = 0;
     private boolean mostrandoCreditos = false;
+    private boolean mostrandoComoJogar = false;
 
     // As imagens sao carregadas dentro do menu, e a ção é passada dentro dos botoes
     public Menu(Runnable aoJogar) {
         this.imagemMenu = carregarImagem("/imagens/MenuFoto.png");
         this.imagemCreditos = carregarImagem("/imagens/creditos.png");
+        this.imagemComoJogar = carregarImagem("/imagens/ComoJogar.png");
 
-        botoes.add(new BotaoMenu(778, 686, 365, 80, aoJogar));                          // Jogar
-        botoes.add(new BotaoMenu(778, 788, 365, 80, () -> mostrandoCreditos = true));   // Créditos
-        botoes.add(new BotaoMenu(778, 888, 365, 80, () -> Platform.exit()));            // Sair
+        botoes.add(new BotaoMenu(778, 591, 383, 77, aoJogar));                          // Jogar
+        botoes.add(new BotaoMenu(778, 785, 383, 77, () -> mostrandoCreditos = true));   //creditos
+        botoes.add(new BotaoMenu(778, 689, 383, 77, () -> mostrandoComoJogar = true));   // como jogar
+        botoes.add(new BotaoMenu(778, 877, 383, 77, () -> Platform.exit()));            // Sair
         //Plataform é uma classe que interage com o JavaFx, o metodo exit serve para parar a aplicação
         botoes.get(0).setSelecionado(true);   // o primeiro já começa destacado
     }
@@ -44,6 +48,10 @@ public class Menu {
         //se o botao creditos estiver ativo, mostra a imagem com creditos
         if (mostrandoCreditos) {
             g.drawImage(imagemCreditos, 0, 0, largura, altura);
+            return;
+        }
+        else if (mostrandoComoJogar) {
+            g.drawImage(imagemComoJogar, 0, 0, largura, altura);
             return;
         }
         g.drawImage(imagemMenu, 0, 0, largura, altura);
@@ -75,6 +83,10 @@ public class Menu {
     public void mouseClicado(double x, double y, double largura, double altura) {
         if (mostrandoCreditos) {
             mostrandoCreditos = false;   // clicar em qualquer lugar volta
+            return;
+        }
+        if (mostrandoComoJogar) {
+            mostrandoComoJogar = false;   // clicar em qualquer lugar volta
             return;
         }
         double cliquex = x * imagemMenu.getWidth() / largura;

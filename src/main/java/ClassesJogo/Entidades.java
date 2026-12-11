@@ -7,11 +7,11 @@ import javafx.scene.canvas.GraphicsContext;
 
 public abstract class Entidades extends Movivel {
 
-    private int vida = 30;
-    private int vidaMaxima = 100;
+    private double vida = 30;
+    private double vidaMaxima = 100;
 
 
-    public Entidades(double x, double y, double velx, double vely, double largura, double altura, double alturaTela, double larguraTela, int vida, int vidaMaxima) {
+    public Entidades(double x, double y, double velx, double vely, double largura, double altura, double alturaTela, double larguraTela, double vida, double vidaMaxima) {
         super(x, y, velx, vely, largura, altura, alturaTela, larguraTela);
         this.vida = vida;
         this.vidaMaxima = vidaMaxima;
@@ -26,19 +26,19 @@ public abstract class Entidades extends Movivel {
 
     }
 
-    public int getVida() {
+    public double getVida() {
         return vida;
     }
 
-    public void setVida(int vida) {
+    public void setVida(double vida) {
         this.vida = vida;
     }
 
-    public int getVidaMaxima() {
+    public double getVidaMaxima() {
         return vidaMaxima;
     }
 
-    public void setVidaMaxima(int vidaMaxima) {
+    public void setVidaMaxima(double vidaMaxima) {
         this.vidaMaxima = vidaMaxima;
     }
 
@@ -51,4 +51,5 @@ public abstract class Entidades extends Movivel {
     public void verificarBorda() {
         super.verificarBorda();
     }
+
 }

@@ -94,4 +94,10 @@ public abstract class Personagem extends Entidades {
     // Cada personagem desenha seus próprios sprites
     @Override
     public abstract void desenhar(GraphicsContext g);
+
+
+    public void aumentarVidaMaxima(double quantidade) {
+        setVidaMaxima(getVidaMaxima() + quantidade);
+        setVida(getVida() + quantidade);
+    }
 }
