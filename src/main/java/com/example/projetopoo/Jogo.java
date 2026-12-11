@@ -224,12 +224,13 @@ public class Jogo {
             adam.acompanharCena(ax, ay, cx, cy, cenario);
         }
         if (numeroMundo == 2) {
-
+            // centro do Klaus em coordenadas do MUNDO
             double alvoX = klaus.getX() + klaus.getLargura() / 2 - cenario.getX();
-            double alvoY = klaus.getX() + klaus.getAltura() / 2 - cenario.getY();
+            double alvoY = klaus.getY() + klaus.getAltura() / 2 - cenario.getY();
 
-            golem.perseguir(alvoX, alvoY);
+            boolean andou2 = golem.perseguir(alvoX, alvoY);
             golem.acompanharCena(cenario);
+            golem.atualizarAnimacao(andou2);
         }
         if (numeroMundo == 4){
             gamaquilu.acompanharCena(cenario);

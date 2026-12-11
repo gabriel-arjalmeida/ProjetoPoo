@@ -2,28 +2,96 @@ package com.example.projetopoo;
 
 import javafx.geometry.VPos;
 import javafx.scene.canvas.GraphicsContext;
-
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
 
-public class GolemDeFogo extends Golem{
+import java.util.Objects;
 
-    private static final double TAMANHO = 320;
+public class GolemDeFogo extends Golem {
+
+    // tamanho na tela e velocidade
+    private static final double LARGURA = 320;
+    private static final double ALTURA = 352;
     private static final double VELOCIDADE = 0.7;
-    //private static final Color COR = Color.black;
 
-    public GolemDeFogo(double mundoX, double mundoY, double alturaTela, double larguraTela) {
-        super(mundoX, mundoY, VELOCIDADE, VELOCIDADE, TAMANHO, TAMANHO, alturaTela, larguraTela, 100, 100);
+    private static final String PASTA = "/imagens/GOLEM_FOGO_ANIMACOES/";
+    private static final double CICLO_ANDAR_SEG = 0.6;
+    private static final long DURACAO_QUEDA_NS = 1_200_000_000L;
+
+    // cada folha: arquivo, grade, tamanho da celula, escala e ponto dos pes dentro da celula
+    // (a escala e o ponto dos pes foram medidos nos proprios sprites)
+    enum Folha {
+        FRENTE("Sprite Sheet de Golem de Lava em Movimento.png", 4, 2, 384, 512, 0.791, 190.4, 473.4),
+        COSTAS("Sprite de Golem de Lava em Caminhada.png",      4, 2, 384, 512, 0.862, 191.4, 437.0),
+        LADO  ("Folha de sprites do golem de lava.png",         4, 2, 543, 362, 1.026, 288.0, 345.0),
+        CAIR  ("Sprite de Golem de Lava Desabando.png",         4, 4, 384, 256, 0.791, 192.0, 250.0);
+
+        final String arquivo;
+        final int colunas, linhas;
+        final double cw, ch, escala, centroX, pe;
+
+        Folha(String arquivo, int colunas, int linhas, double cw, double ch,
+              double escala, double centroX, double pe) {
+            this.arquivo = arquivo;
+            this.colunas = colunas;
+            this.linhas = linhas;
+            this.cw = cw;
+            this.ch = ch;
+            this.escala = escala;
+            this.centroX = centroX;
+            this.pe = pe;
+        }
+
+        int quadros() { return colunas * linhas; }
     }
 
+    private final Image[] imagens = new Image[Folha.values().length];
+    private final AnimacaoSprite animAndar = new AnimacaoSprite(Folha.FRENTE.quadros(), CICLO_ANDAR_SEG);
+
+    private boolean andando = false;
+    private long inicioQueda = 0;
 
     private static final double[][] RACHADURAS = {
-            {0.40, 0.28, 0.20, 0.22},   // peito e n me pergunte pq desses numeros
+            {0.40, 0.28, 0.20, 0.22},   // peito
     };
 
+    public GolemDeFogo(double mundoX, double mundoY, double alturaTela, double larguraTela) {
+        super(mundoX, mundoY, VELOCIDADE, VELOCIDADE, LARGURA, ALTURA, alturaTela, larguraTela, 100, 100);
+        for (Folha f : Folha.values()) {
+            imagens[f.ordinal()] = carregar(f.arquivo);
+        }
+    }
 
+    private static Image carregar(String arquivo) {
+        return new Image(Objects.requireNonNull(
+                GolemDeFogo.class.getResourceAsStream(PASTA + arquivo)));
+    }
+
+    // coluna e linha de um quadro dentro da folha (funcoes puras, faceis de testar)
+    static int coluna(int quadro, int colunas) { return quadro % colunas; }
+    static int linha(int quadro, int colunas)  { return quadro / colunas; }
+
+    // quadro da queda: avanca no tempo e para no ultimo quadro
+    static int quadroDaQueda(long decorridoNs, long duracaoNs, int quadros) {
+        if (decorridoNs <= 0) return 0;
+        long q = decorridoNs * quadros / duracaoNs;
+        return (int) Math.min(quadros - 1, q);
+    }
+
+    // chamado pelo Jogo depois do perseguir()
+    public void atualizarAnimacao(boolean andou) {
+        this.andando = andou;
+        animAndar.atualizar(andou); // andando: roda; parado: volta ao quadro 0
+    }
+
+    @Override
+    protected void derrotar() {
+        super.derrotar();
+        inicioQueda = System.nanoTime();
+    }
 
     @Override
     public void mover(Direcao direcao) {
@@ -34,41 +102,76 @@ public class GolemDeFogo extends Golem{
 
         if (isDerrotado()) return;
 
-        if (ataque == TipoAtaque.FOGO){
+        if (ataque == TipoAtaque.FOGO) {
             System.out.println("O golem engoliu o fogo! ");
         }
 
-        setVida(Math.max(getVida() - ataque.getDano(), 0));// pra vida n ficar negativa
+        setVida(Math.max(getVida() - ataque.getDano(), 0)); // pra vida nao ficar negativa
         System.out.println("Golem vida: " + getVida() + "/" + getVidaMaxima());
 
-        if (getVida() == 0){
+        if (getVida() == 0) {
             derrotar();
             System.out.println("O morreu pae! ");
         }
     }
 
-
+    @Override
     public void desenhar(GraphicsContext g) {
-        if (isDerrotado()) return;   // quando cai, simplesmente some
+        // caido: toca a queda e fica no ultimo quadro (escombro)
+        if (isDerrotado()) {
+            int q = quadroDaQueda(System.nanoTime() - inicioQueda, DURACAO_QUEDA_NS, Folha.CAIR.quadros());
+            desenharQuadro(g, Folha.CAIR, q, false);
+            return;
+        }
 
-        g.setFill(Color.CYAN);
-        g.fillRect(getX(), getY(), getLargura(), getAltura());
+        // parado: pose de frente
+        if (!andando) {
+            desenharQuadro(g, Folha.FRENTE, 0, false);
+            return;
+        }
+
+        int q = animAndar.getQuadro();
+        switch (getDirecao()) {
+            case CIMA:     desenharQuadro(g, Folha.COSTAS, q, false); break;
+            case ESQUERDA: desenharQuadro(g, Folha.LADO, q, true);    break;
+            case DIREITA:  desenharQuadro(g, Folha.LADO, q, false);   break;
+            default:       desenharQuadro(g, Folha.FRENTE, q, false); break;
+        }
     }
-    public void desenharAviso(GraphicsContext g) {
-        g.save();   // guarda fonte, alinhamento e baseline
 
-        // Texto
+    private void desenharQuadro(GraphicsContext g, Folha f, int quadro, boolean espelhar) {
+        double sx = coluna(quadro, f.colunas) * f.cw;
+        double sy = linha(quadro, f.colunas) * f.ch;
+        double w = f.cw * f.escala;
+        double h = f.ch * f.escala;
+
+        // ancora: o meio dos pes do golem na tela
+        double ancoraX = getX() + getLargura() / 2;
+        double ancoraY = getY() + getAltura();
+        double dx = ancoraX - f.centroX * f.escala;
+        double dy = ancoraY - f.pe * f.escala;
+
+        g.save();
+        if (espelhar) {
+            // espelha em volta do meio dos pes
+            g.translate(ancoraX, 0);
+            g.scale(-1, 1);
+            g.translate(-ancoraX, 0);
+        }
+        g.drawImage(imagens[f.ordinal()], sx, sy, f.cw, f.ch, dx, dy, w, h);
+        g.restore();
+    }
+
+    public void desenharAviso(GraphicsContext g) {
+        g.save();
+
         g.setFill(Color.WHITE);
         g.setFont(Font.font("Arial", FontWeight.BOLD, 20));
-        //poisiciona o texto ao centro da tela
         g.setTextAlign(TextAlignment.CENTER);
         g.setTextBaseline(VPos.CENTER);
 
-        g.fillText("Ataques do tipo Fogo não funcionam contra o Golem de Fogo!",
-                800, 90);
+        g.fillText("Ataques do tipo Fogo não funcionam contra o Golem de Fogo!", 800, 90);
 
-        g.restore();  // devolve o estado como estava
-
+        g.restore();
     }
-
 }

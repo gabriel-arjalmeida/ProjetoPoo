@@ -109,4 +109,7 @@ public abstract class Golem extends Entidades {
     public double getMundoY() {return mundoY;}
 
     public Direcao getDirecao() {return direcao;}
+
+    public void atualizarAnimacao(boolean andou) {
+    }
 }
