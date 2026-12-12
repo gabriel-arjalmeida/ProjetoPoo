@@ -265,14 +265,15 @@ public class MainAplication extends Application {
 
             } else if (estado == Estado.PAUSA) {
 
-                botaoPausa.mouseMovido(
-                        e.getX(),
-                        e.getY(),
-                        canvas.getWidth(),
-                        canvas.getHeight()
-                );
+            if (botaoPausa.mouseMovido(
+                    e.getX(),
+                    e.getY(),
+                    canvas.getWidth(),
+                    canvas.getHeight())) {
+
                 tocarSomHover();
             }
+        }
         });
 
         scene.setOnMouseClicked(e -> {

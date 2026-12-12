@@ -16,6 +16,9 @@ public class BotaoPausa {
 
     private final ArrayList<BotaoMenu> botoes = new ArrayList<>();
 
+    // Último botão sobre o qual o mouse passou
+    private int indiceMouse = -1;
+
     public enum Acao {
         CONTINUAR,
         COMO_JOGAR,
@@ -93,24 +96,41 @@ public class BotaoPausa {
         }
     }
 
-    // Destaca a opção em que o mouse está
-    public void mouseMovido(
+    // Destaca a opção em que o mouse está.
+    // Retorna true somente quando o mouse entra em outro botão.
+    public boolean mouseMovido(
             double x, double y, double largura, double altura) {
 
         double cliqueX = x * LARGURA_IMAGEM / largura;
         double cliqueY = y * ALTURA_IMAGEM / altura;
 
+        int novoIndice = -1;
+
         for (int i = 0; i < botoes.size(); i++) {
             if (botoes.get(i).estaDentro(cliqueX, cliqueY)) {
-                selecionar(i);
-                return;
+                novoIndice = i;
+                break;
             }
         }
 
-        // Nenhum botão selecionado quando o mouse está fora
-        for (BotaoMenu b : botoes) {
-            b.setSelecionado(false);
+        // O mouse continua sobre o mesmo botão ou fora dos botões
+        if (novoIndice == indiceMouse) {
+            return false;
         }
+
+        indiceMouse = novoIndice;
+
+        if (novoIndice == -1) {
+            for (BotaoMenu b : botoes) {
+                b.setSelecionado(false);
+            }
+
+            return false;
+        }
+
+        selecionar(novoIndice);
+
+        return true;
     }
 
     private void selecionar(int novo) {
