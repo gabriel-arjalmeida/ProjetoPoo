@@ -1,10 +1,12 @@
 package com.example.projetopoo.mundo;
 
+import com.example.projetopoo.base.Direcao;
+import com.example.projetopoo.base.Movivel;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
 
-public class Cena extends Movivel{
+public class Cena extends Movivel {
     private Image mapa;
 
     public Cena(double x, double y, double velx, double vely, double largura, double altura, double alturaTela, double larguraTela, Image mapa) {

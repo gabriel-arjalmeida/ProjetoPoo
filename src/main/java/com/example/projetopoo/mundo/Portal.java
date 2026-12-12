@@ -1,5 +1,7 @@
 package com.example.projetopoo.mundo;
 
+import com.example.projetopoo.base.Direcao;
+
 public class Portal extends HitBox {
     private final int destino;
     private final double spawnX, spawnY;   // onde o Klaus aparece no mundo de destino

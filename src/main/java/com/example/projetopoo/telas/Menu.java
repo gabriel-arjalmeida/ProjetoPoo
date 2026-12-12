@@ -1,5 +1,6 @@
 package com.example.projetopoo.telas;
 
+import com.example.projetopoo.persistencia.Salvamento;
 import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;

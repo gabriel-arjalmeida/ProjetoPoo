@@ -4,6 +4,7 @@ package com.example.projetopoo.entidades.npcs;
 import com.example.projetopoo.base.AnimacaoSprite;
 import com.example.projetopoo.base.Direcao;
 import com.example.projetopoo.base.Movivel;
+import com.example.projetopoo.mundo.Cena;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;

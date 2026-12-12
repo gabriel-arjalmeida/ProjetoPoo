@@ -1,5 +1,7 @@
 package com.example.projetopoo.mundo;
 
+import com.example.projetopoo.base.Direcao;
+import com.example.projetopoo.base.Movivel;
 import javafx.scene.canvas.GraphicsContext;
 
 public class HitBox extends Movivel {

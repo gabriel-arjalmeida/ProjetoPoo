@@ -1,5 +1,7 @@
 package com.example.projetopoo.entidades.golems;
 
+import com.example.projetopoo.base.AnimacaoSprite;
+import com.example.projetopoo.base.Direcao;
 import javafx.geometry.VPos;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -104,7 +106,7 @@ public class GolemDeFogo extends Golem {
     }
 
     @Override
-    protected void derrotar() {
+    public void derrotar() {
         super.derrotar();
         inicioQueda = System.nanoTime();
     }

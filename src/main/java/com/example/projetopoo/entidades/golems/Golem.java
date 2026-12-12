@@ -1,6 +1,8 @@
 package com.example.projetopoo.entidades.golems;
 
 import ClassesJogo.Entidades;
+import com.example.projetopoo.base.Direcao;
+import com.example.projetopoo.mundo.Cena;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
@@ -105,7 +107,7 @@ public abstract class Golem extends Entidades {
     }
 
 
-    protected void derrotar(){
+    public void derrotar(){
         derrotado = true;
         instanteDerrota = System.nanoTime();
     }

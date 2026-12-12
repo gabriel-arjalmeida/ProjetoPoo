@@ -15,6 +15,7 @@ import com.example.projetopoo.entidades.npcs.Adam;
 import com.example.projetopoo.entidades.npcs.Gamaquilu;
 import com.example.projetopoo.entidades.npcs.William;
 import com.example.projetopoo.mundo.*;
+import com.example.projetopoo.persistencia.Salvamento;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;

@@ -1,6 +1,8 @@
 package com.example.projetopoo.entidades;
 
 import ClassesJogo.Entidades;
+import com.example.projetopoo.base.Direcao;
+import com.example.projetopoo.entidades.itens.Ataque;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 

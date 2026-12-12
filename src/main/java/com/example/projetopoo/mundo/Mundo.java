@@ -1,6 +1,7 @@
 
 package com.example.projetopoo.mundo;
 
+import com.example.projetopoo.base.Direcao;
 import com.google.gson.Gson;
 import javafx.scene.image.Image;
 import java.io.IOException;

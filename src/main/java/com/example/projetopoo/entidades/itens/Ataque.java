@@ -3,6 +3,7 @@ package com.example.projetopoo.entidades.itens;
 import com.example.projetopoo.base.Direcao;
 import com.example.projetopoo.entidades.Personagem;
 import com.example.projetopoo.entidades.golems.Golem;
+import com.example.projetopoo.mundo.HitBox;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;

@@ -1,12 +1,15 @@
 package com.example.projetopoo.entidades.npcs;
 
+import com.example.projetopoo.base.Direcao;
+import com.example.projetopoo.base.Movivel;
+import com.example.projetopoo.mundo.Cena;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 
-public class Gamaquilu extends Movivel{
+public class Gamaquilu extends Movivel {
     private final double mundoX;
     private final double mundoY;
 
