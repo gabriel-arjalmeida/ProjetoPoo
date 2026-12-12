@@ -1,5 +1,6 @@
 package com.example.projetopoo;
 
+import com.example.projetopoo.audio.GerenciadorAudio;
 import com.example.projetopoo.jogo.CenaUm;
 import com.example.projetopoo.jogo.Cutscene;
 import com.example.projetopoo.jogo.Jogo;
@@ -46,11 +47,16 @@ public class MainAplication extends Application {
     private boolean enterPressionado = false;
     private boolean enterDaCena = false;
     private Image imagemComoJogar;
+    private GerenciadorAudio audio = new GerenciadorAudio();
+    private Estado ultimoEstadoAudio = null;
 
     @Override
     public void start(Stage stage) throws IOException {
         Canvas canvas = new Canvas(LARGURA, ALTURA);
         GraphicsContext g = canvas.getGraphicsContext2D();
+
+        audio.prepararEfeito("/audio/efeitos/botaoEffect.mp3");
+        audio.prepararHover("/audio/efeitos/hoverEffect.wav");
 
         cenaUm = new CenaUm();
 
@@ -59,6 +65,7 @@ public class MainAplication extends Application {
 
         // "Jogar" continua o jogo salvo (se existir); a tecla N começa um jogo novo
         menu = new Menu(this::aoJogar, this::aoNovoJogo);
+        audio.tocarMusica("/audio/musicas/menuMusic.mp3");
 
         botaoPausa = new BotaoPausa();
 
@@ -94,6 +101,7 @@ public class MainAplication extends Application {
                 double w = canvas.getWidth();
                 double h = canvas.getHeight();
                 g.clearRect(0, 0, w, h);
+                atualizarMusica();
 
                 if (estado == Estado.MENU) {
                     menu.desenhar(g, w, h);
@@ -149,7 +157,13 @@ public class MainAplication extends Application {
 
         scene.setOnMouseMoved(e -> {
             if (estado == Estado.MENU) {
-                menu.mouseMovido(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+                if (menu.mouseMovido(
+                        e.getX(),
+                        e.getY(),
+                        canvas.getWidth(),
+                        canvas.getHeight())) {
+                    tocarSomHover();
+                }
             } else if (estado == Estado.GAME_OVER) {
                 gameOver.mouseMovido(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
             } else if (estado == Estado.VITORIA) {
@@ -167,11 +181,13 @@ public class MainAplication extends Application {
         scene.setOnMouseClicked(e -> {
 
             if (estado == Estado.MENU) {
-                menu.mouseClicado(
-                        e.getX(), e.getY(),
-                        canvas.getWidth(), canvas.getHeight()
-                );
-
+                if (menu.mouseClicado(
+                        e.getX(),
+                        e.getY(),
+                        canvas.getWidth(),
+                        canvas.getHeight())) {
+                    tocarSomBotao();
+                }
             } else if (estado == Estado.GAME_OVER) {
                 gameOver.mouseClicado(
                         e.getX(), e.getY(),
@@ -349,5 +365,25 @@ public class MainAplication extends Application {
         jogo.soltarTeclas();
         jogo.persistir();
         estado = Estado.MENU;
+    }
+
+    private void atualizarMusica() {
+        if (estado != ultimoEstadoAudio) {
+            if (estado == Estado.MENU) {
+                audio.tocarMusica("/audio/musicas/menuMusic.mp3");
+            } else {
+                audio.pararMusica();
+            }
+
+            ultimoEstadoAudio = estado;
+        }
+    }
+
+    private void tocarSomBotao() {
+        audio.tocarEfeito();
+    }
+
+    private void tocarSomHover() {
+        audio.tocarHover();
     }
 }

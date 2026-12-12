@@ -1,6 +1,7 @@
 package com.example.projetopoo.telas;
 
 import com.example.projetopoo.persistencia.Salvamento;
+import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
@@ -10,6 +11,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 
@@ -37,7 +39,7 @@ public class Menu {
         botoes.add(new BotaoMenu(778, 689, 383, 77, () -> mostrandoComoJogar = true));   // como jogar
         botoes.add(new BotaoMenu(778, 877, 383, 77, () -> Platform.exit()));            // Sair
         //Plataform é uma classe que interage com o JavaFx, o metodo exit serve para parar a aplicação
-        botoes.get(0).setSelecionado(true);   // o primeiro já começa destacado
+        botoes.get(0).setSelecionado(true);
     }
 
     private Image carregarImagem(String caminho) {
@@ -96,37 +98,52 @@ public class Menu {
 
     // interações com o mouse
 
-    public void mouseMovido(double x, double y, double largura, double altura){
-        if(mostrandoCreditos) return;
-
-
+    public boolean mouseMovido(double x, double y, double largura, double altura) {
+        if (mostrandoCreditos || mostrandoComoJogar) return false;
 
         double cliqueX = x * imagemMenu.getWidth() / largura;
         double cliqueY = y * imagemMenu.getHeight() / altura;
+
         for (int i = 0; i < botoes.size(); i++) {
             if (botoes.get(i).estaDentro(cliqueX, cliqueY)) {
-                selecionar(i);
-                return;
+                if (selecionado != i) {
+                    selecionar(i);
+                    return true;
+                }
+                return false;
             }
         }
+
+        return false;
     }
-    public void mouseClicado(double x, double y, double largura, double altura) {
+
+    public boolean mouseClicado(double x, double y, double largura, double altura) {
         if (mostrandoCreditos) {
-            mostrandoCreditos = false;   // clicar em qualquer lugar volta
-            return;
+            mostrandoCreditos = false;
+            return false;
         }
+
         if (mostrandoComoJogar) {
-            mostrandoComoJogar = false;   // clicar em qualquer lugar volta
-            return;
+            mostrandoComoJogar = false;
+            return false;
         }
+
         double cliquex = x * imagemMenu.getWidth() / largura;
         double cliquey = y * imagemMenu.getHeight() / altura;
+
         for (BotaoMenu b : botoes) {
             if (b.estaDentro(cliquex, cliquey)) {
-                b.executar();
-                return;
+                Platform.runLater(() -> {
+                    PauseTransition delay = new PauseTransition(Duration.seconds(0.5));
+                    delay.setOnFinished(event -> b.executar());
+                    delay.play();
+                });
+
+                return true;
             }
         }
+
+        return false;
     }
 
     private void selecionar(int novo) {
@@ -136,4 +153,6 @@ public class Menu {
         selecionado = novo;
         botoes.get(selecionado).setSelecionado(true);
     }
+
+
 }
