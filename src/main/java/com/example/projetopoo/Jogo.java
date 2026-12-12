@@ -5,6 +5,10 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
 
 import ClassesJogo.Pocao;
 
@@ -34,6 +38,7 @@ public class Jogo {
     private Dialogo dialogoWilliam;
     //
     private Image IMGKlaus;
+    private Image IMGIlza;
     private Image IMGAdam;
     private Image IMGWlliam;
     private Image klausDialogo;
@@ -57,6 +62,7 @@ public class Jogo {
     private Mundo mundo;
     private Camera camera;
     private int numeroMundo = 1;
+    private static final double VIDA_INICIAL = 150;
     private boolean portalLiberado = true;
     private static final double ADAM_MAPA_X = 1500, ADAM_MAPA_Y = 871;
     private static final double WILLIAM_MAPA_X = 1726, WILLIAM_MAPA_Y = 697;;
@@ -91,7 +97,7 @@ public class Jogo {
 
         try {
             IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk_fogo_128.png"));
-
+            IMGIlza = new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/custom/walk_128.png"));
         }catch(Exception k){
             System.out.println(k.getMessage());
         }
@@ -109,18 +115,20 @@ public class Jogo {
 
         cenario = new Cena(0, 0, 1.4, 1.4, mundo.getLargura(), mundo.getAltura(),
                 altura, largura, mundo.getMapa());
-        klaus = new Klaus(890,560,6,3,128,128,altura,largura,30,100,IMGKlaus);
+        klaus = new Klaus(890,560,6,3,128,128,altura,largura,150,150,IMGKlaus);
         //ilza sera instanciada com as animações do klaus
         ilza = new Ilza(
                 1050, 560,
                 6, 3,
                 128, 128,
                 altura, largura,
-                30, 100,
-                IMGKlaus
+                150, 150,
+                IMGIlza
         );
+
         posicionarPersonagens(890, 560);
         personagens.add(klaus);
+        salvarCheckpoint(1, 890, 560, Direcao.BAIXO);
 
 
         adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,128,128,altura,largura,IMGAdam);
@@ -151,13 +159,20 @@ public class Jogo {
 
             klaus.setIMGKlausAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
 
-            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Ilza_animations/custom/walk_128.png")));
+            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk_fogo_128.png")));
+            //
+            ilza.setIMGIlzaArco(new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/walk_128_arco.png")));
 
-            ilza.setIMGIlzaArco(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
 
-            ilza.setIMGIlzaAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
 
-            ilza.setIMGIlzaGelo((new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/spellcast.png"))));
+            ilza.setIMGIlzaAtacando(new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/shoot.png")));
+
+
+
+            ilza.setIMGIlzaGelo((new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/spellcast.png"))));
+
+
+
         } catch (Exception k) {
             System.out.println(k.getMessage());
         }
@@ -285,8 +300,26 @@ public class Jogo {
 
             boolean andou2 = golemDoMundo.perseguir(alvoX, alvoY);
 
+            double ilzaX = ilza.getX() + ilza.getLargura() / 2 - cenario.getX();
+            double ilzaY = ilza.getY() + ilza.getAltura() / 2 - cenario.getY();
+
+            boolean klausNoAlcance = golemDoMundo.noAlcance(alvoX, alvoY);
+            boolean ilzaNoAlcance = golemDoMundo.noAlcance(ilzaX, ilzaY);
+
+            if (golemDoMundo.podeIniciarAtaque() && (klausNoAlcance || ilzaNoAlcance)) {
+                golemDoMundo.iniciarAtaque();
+            }
+            if (golemDoMundo.impactou()) {
+                if (klausNoAlcance) {
+                    golemDoMundo.atacar(klaus);
+                }
+                if (ilzaNoAlcance) {
+                    golemDoMundo.atacar(ilza);
+                }
+            }
+
             golemDoMundo.acompanharCena(cenario);
-            golemDoMundo.atualizarAnimacao(andou2);
+            golemDoMundo.atualizarAnimacao(andou2 || golemDoMundo.isAtacando());
         }
         if (numeroMundo == 4){
             gamaquilu.acompanharCena(cenario);
@@ -327,6 +360,15 @@ public class Jogo {
             }
 
         }
+        for (int i = ataques.size() - 1; i >= 0; i--) {
+            Ataque a = ataques.get(i);
+            if (a.getDono() == null) continue;
+            Personagem vitima = (a.getDono() == klaus) ? ilza : klaus;
+            if (a.colide(vitima.getX(), vitima.getY(), vitima.getLargura(), vitima.getAltura())) {
+                vitima.setVida(Math.max(vitima.getVida() - a.getDano(), 0));
+                ataques.remove(i);
+            }
+        }
         //remove os ataques se eles sairem da tela
         ataques.removeIf(Ataque::saiuDaTela);
     }
@@ -337,6 +379,13 @@ public class Jogo {
          */
         for (ObjetoJogo o : objetos){
             o.desenhar(g);
+        }
+
+        desenharBarraDeVida(g, klaus, 30);
+        desenharBarraDeVida(g, ilza, 30);
+        Golem golemDaTela = golemAtual();
+        if (golemDaTela != null && !golemDaTela.isDerrotado()) {
+            desenharBarraDeVida(g, golemDaTela, 30);
         }
 
         for (Ataque a : ataques) {
@@ -372,6 +421,94 @@ public class Jogo {
 
     }
 
+
+    public boolean fimDeJogo() {
+        return klaus.getVida() <= 0 && ilza.getVida() <= 0;
+    }
+
+    public boolean venceu() {
+        return numeroMundo == 5 && golemGelo.derrotadoHa(2_000_000_000L);
+    }
+
+    public boolean estaNoBoss() {
+        return numeroMundo == 5;
+    }
+
+    private void salvarCheckpoint(int mundoSalvo, double spawnX, double spawnY, Direcao direcaoSpawn) {
+        Salvamento.Dados d = new Salvamento.Dados();
+        d.mundo = mundoSalvo;
+        d.spawnX = spawnX;
+        d.spawnY = spawnY;
+        d.direcao = (direcaoSpawn != null ? direcaoSpawn : Direcao.BAIXO).name();
+        d.vidaKlaus = klaus.getVida();
+        d.vidaIlza = ilza.getVida();
+        Salvamento.salvar(d);
+    }
+
+    public void registrarMorte() {
+        Salvamento.Dados d = Salvamento.carregar();
+        if (d == null) return;
+        d.vidaKlaus = klaus.getVida();
+        d.vidaIlza = ilza.getVida();
+        Salvamento.salvar(d);
+    }
+
+    public void reiniciarNoCheckpoint() {
+        Salvamento.Dados d = Salvamento.carregar();
+        if (d == null) return;
+
+        cima = false;
+        baixo = false;
+        esquerda = false;
+        direita = false;
+        cimaIlza = false;
+        baixoIlza = false;
+        esquerdaIlza = false;
+        direitaIlza = false;
+        ePressionado = false;
+        espacoPressionado = false;
+        qPressionado = false;
+        shiftPressionado = false;
+        MPressionado = false;
+        portalLiberado = false;
+        ataques.clear();
+
+        if (d.mundo == 5) {
+            objetos.remove(golemGelo);
+            golemGelo = new GolemDeGelo(1340, 600, altura, largura);
+            iniciarBoss();
+        } else {
+            if (d.mundo == 2) {
+                objetos.remove(golem);
+                golem = new GolemDeFogo(800, 750, altura, largura);
+            }
+            entrarNoMundo(d.mundo, d.spawnX, d.spawnY, Direcao.valueOf(d.direcao));
+        }
+
+        klaus.setVida(d.vidaKlaus <= 0 ? VIDA_INICIAL : d.vidaKlaus);
+        ilza.setVida(d.vidaIlza <= 0 ? VIDA_INICIAL : d.vidaIlza);
+    }
+
+    private void desenharBarraDeVida(GraphicsContext g, Entidades e, double margemTopo) {
+        double larguraBarra = Math.min(e.getLargura(), 120);
+        double alturaBarra = 10;
+        double x = e.getX() + (e.getLargura() - larguraBarra) / 2;
+        double y = e.getY() - margemTopo;
+        double proporcao = Math.max(0, Math.min(1, e.getVida() / e.getVidaMaxima()));
+
+        g.save();
+        g.setFill(Color.DARKRED);
+        g.fillRect(x, y, larguraBarra, alturaBarra);
+        g.setFill(Color.LIMEGREEN);
+        g.fillRect(x, y, larguraBarra * proporcao, alturaBarra);
+        g.setStroke(Color.BLACK);
+        g.strokeRect(x, y, larguraBarra, alturaBarra);
+        g.setFill(Color.WHITE);
+        g.setFont(Font.font("Arial", FontWeight.BOLD, 12));
+        g.setTextAlign(TextAlignment.CENTER);
+        g.fillText((int) e.getVida() + "/" + (int) e.getVidaMaxima(), x + larguraBarra / 2, y - 4);
+        g.restore();
+    }
 
     private void usarPocao(int posicao){
 
@@ -476,7 +613,7 @@ public class Jogo {
 
             switch (ilza.getModoAtaque()) {
                 case ARCO:
-                    ilza.iniciarAtaqueArco();
+                    atirar(ilza);
                     break;
 
                 case GELO:
@@ -501,7 +638,6 @@ public class Jogo {
 
     private void golpearComEspada() {
         Golem alvo = golemAtual();
-        if (alvo == null || alvo.isDerrotado()) return;
 
         // area da espada na frente do Klaus em coordenadas de TELA e nao de MUNDO
         double cx = klaus.getX() + klaus.getLargura() / 2;
@@ -522,9 +658,15 @@ public class Jogo {
         }
 
         // o golem usa coordenadas do MUNDO ent n precisa do deslocamento da camera
-        if (alvo.foiAtingido(x - cenario.getX(), y - cenario.getY(), w, h)) {
+        if (alvo != null && !alvo.isDerrotado()
+                && alvo.foiAtingido(x - cenario.getX(), y - cenario.getY(), w, h)) {
             alvo.receberDano(klaus.getDanoEspada());
             if (alvo.getVida() == 0) alvo.derrotar();
+        }
+
+        if (ilza.getX() < x + w && ilza.getX() + ilza.getLargura() > x
+                && ilza.getY() < y + h && ilza.getY() + ilza.getAltura() > y) {
+            ilza.setVida(Math.max(ilza.getVida() - klaus.getDanoEspada(), 0));
         }
     }
 
@@ -601,6 +743,7 @@ public class Jogo {
         golemGelo.acompanharCena(cenario);
 
         klaus.setDirecao(Direcao.BAIXO);
+        salvarCheckpoint(5, spawnX, spawnY, Direcao.BAIXO);
     }
 
     public void atualizarBoss() {
@@ -735,6 +878,7 @@ public class Jogo {
         }
 
 
+        salvarCheckpoint(numero, spawnX, spawnY, direcaodoSpawn);
         ataques.clear();
     }
 
@@ -756,6 +900,7 @@ public class Jogo {
         Ataque tiro = personagem.disparar();
 
         if (tiro != null) {
+            tiro.setDono(personagem);
             ataques.add(tiro);
         }
     }
@@ -768,13 +913,10 @@ public class Jogo {
     private boolean portaisAbertos() {
         switch (numeroMundo) {
             case 1:  return conversouAdam;
+            case 2:  return golem.isDerrotado();
             case 4:  return conversouGamaquilu;
 
             default: return true;
         }
     }
-
-
-
-
 }

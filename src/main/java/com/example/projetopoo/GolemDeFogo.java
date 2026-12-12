@@ -15,7 +15,7 @@ public class GolemDeFogo extends Golem {
     // tamanho na tela e velocidade
     private static final double LARGURA = 320;
     private static final double ALTURA = 352;
-    private static final double VELOCIDADE = 0.7;
+    private static final double VELOCIDADE = 2.0;
 
     private static final String PASTA = "/imagens/GOLEM_FOGO_ANIMACOES/";
     private static final double CICLO_ANDAR_SEG = 0.6;
@@ -27,8 +27,7 @@ public class GolemDeFogo extends Golem {
         FRENTE("Sprite Sheet de Golem de Lava em Movimento.png", 4, 2, 384, 512, 0.791, 190.4, 473.4),
         COSTAS("Sprite de Golem de Lava em Caminhada.png",      4, 2, 384, 512, 0.862, 191.4, 437.0),
         LADO  ("Folha de sprites do golem de lava.png",         4, 2, 543, 362, 1.026, 288.0, 345.0),
-        CAIR  ("Golem de Lava em Colapso.png",                  4, 4, 313.5, 313.5, 1.173, 158.5, 307),
-        ATAQUE("golem_fogo_ataque.png",                         4, 4, 1016, 1024, 0.342, 508, 1000);
+        CAIR  ("Golem de Lava em Colapso.png",                  4, 4, 313.5, 313.5, 1.173, 158.5, 307);
 
         final String arquivo;
         final int colunas, linhas;
@@ -136,32 +135,13 @@ public class GolemDeFogo extends Golem {
     }
      */
 
-    // ---------- ataque: Pisao de Lava ----------
-    @Override public int getDanoAtaque()          { return 8; }
-    @Override public double getRaioAtaque()       { return 280; }
-    @Override protected Color getCorAtaque()      { return Color.ORANGERED; }
-    @Override protected long getTempoPreparoMs()  { return 900; }
-    @Override protected long getIntervaloAtaqueMs() { return 2200; }
-
     @Override
     public void desenhar(GraphicsContext g) {
-        desenharAtaque(g);        // anel no chao, por baixo do golem
-        desenharAnimacao(g);      // sprite
-        desenharBarraDeVida(g);   // vida em cima da cabeca
-    }
-
-    private void desenharAnimacao(GraphicsContext g) {
+        desenharAreaAtaque(g);
         // caido: toca a queda e fica no ultimo quadro (escombro)
         if (isDerrotado()) {
             int q = quadroDaQueda(System.nanoTime() - inicioQueda, DURACAO_QUEDA_NS, Folha.CAIR.quadros());
             desenharQuadro(g, Folha.CAIR, q, false);
-            return;
-        }
-
-        // atacando: preparo, golpe e recuperacao (folha de ataque)
-        int qa = getQuadroAtaque();
-        if (qa >= 0) {
-            desenharQuadro(g, Folha.ATAQUE, qa, false);
             return;
         }
 

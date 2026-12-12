@@ -15,8 +15,8 @@ public class Klaus extends Personagem {
     private boolean atacandoEspada = false;
     private boolean atacandoFogo = false;
 
-    private static final int DANO_ESPADA = 15;
-    private static final int DANO_FOGO = 15;
+    private static final int DANO_ESPADA = 10;
+    private static final int DANO_FOGO = 10;
 
     private long ultimoTiro = 0;
     private static final long INTERVALO_TIRO = 1000;   // milissegundos

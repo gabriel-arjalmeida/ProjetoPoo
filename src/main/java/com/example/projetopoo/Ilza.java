@@ -1,4 +1,3 @@
-
 package com.example.projetopoo;
 
 import ClassesJogo.Entidades;
@@ -17,7 +16,7 @@ public class Ilza extends Personagem {
     private boolean atacandoGelo = false;
 
     private static final int DANO_FLECHA = 10;
-    private static final int DANO_GELO = 5; //vai deixar o bixu lento ??
+    private static final int DANO_GELO = 10; //vai deixar o bixu lento ??
 
     private long ultimoTiro = 0;
     private static final long INTERVALO_TIRO = 1000;
@@ -165,7 +164,7 @@ public class Ilza extends Personagem {
 
     @Override
     public Ataque disparar() {
-        if (modoAtaque != ModoAtaque.GELO) return null;
+        if (modoAtaque != ModoAtaque.GELO && modoAtaque != ModoAtaque.ARCO) return null;
 
         long agora = System.currentTimeMillis();
 
@@ -201,12 +200,16 @@ public class Ilza extends Personagem {
                 break;
         }
 
-        iniciarAtaqueGelo();
+        if (modoAtaque == ModoAtaque.ARCO) {
+            iniciarAtaqueArco();
+        } else {
+            iniciarAtaqueGelo();
+        }
 
         return new Ataque(
                 x, y, velx, vely, tam, tam,
                 getAlturaTela(), getLarguraTela(),
-                DANO_GELO, false
+                modoAtaque == ModoAtaque.ARCO ? DANO_FLECHA : DANO_GELO, false
         );
     }
 

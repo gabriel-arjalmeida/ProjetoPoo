@@ -17,7 +17,7 @@ public class MainAplication extends Application {
 
     // Em qual "tela" o programa está agora
     private enum Estado {
-        MENU, CENA, JOGO, CUTSCENE, BOSS //amorecos, agora adicionei esses dois finais para serem as últimas telas
+        MENU, CENA, JOGO, CUTSCENE, BOSS, GAME_OVER, VITORIA //amorecos, agora adicionei esses dois finais para serem as últimas telas
     }
     private Estado estado = Estado.MENU;
 
@@ -25,6 +25,8 @@ public class MainAplication extends Application {
     // só coloquei a cena inicial
     private CenaUm cenaUm;
     private Menu menu;
+    private GameOver gameOver;
+    private Vitoria vitoria;
     private Cutscene cutscene;
     private boolean enterdaCutscene = false;
     private boolean enterPressionado = false;
@@ -42,6 +44,19 @@ public class MainAplication extends Application {
         Jogo jogo = new Jogo();
         jogo.inicializar(LARGURA, ALTURA);
 
+
+
+        gameOver = new GameOver(() -> {
+
+            jogo.reiniciarNoCheckpoint();
+
+            estado = jogo.estaNoBoss() ? Estado.BOSS : Estado.JOGO;
+
+        });
+
+        vitoria = new Vitoria();
+
+
         new AnimationTimer() {
             @Override
             public void handle(long now) {
@@ -51,6 +66,10 @@ public class MainAplication extends Application {
 
                 if (estado == Estado.MENU) {
                     menu.desenhar(g, w, h);
+                } else if (estado == Estado.GAME_OVER) {
+                    gameOver.desenhar(g, w, h);
+                } else if (estado == Estado.VITORIA) {
+                    vitoria.desenhar(g, w, h);
                 } else if (estado == Estado.CENA) {
                     cenaUm.desenhar(g, w, h, now);
                 } else if (estado == Estado.CUTSCENE) {
@@ -63,9 +82,21 @@ public class MainAplication extends Application {
                 } else if (estado == Estado.BOSS) {
                     jogo.atualizarBoss();
                     jogo.desenharBoss(g);
+
+                    if (jogo.fimDeJogo()) {
+                        jogo.registrarMorte();
+                        estado = Estado.GAME_OVER;
+                    } else if (jogo.venceu()) {
+                        estado = Estado.VITORIA;
+                    }
                 } else {
                     jogo.atualizar();
                     jogo.desenhar(g);
+
+                    if (jogo.fimDeJogo()) {
+                        jogo.registrarMorte();
+                        estado = Estado.GAME_OVER;
+                    }
 
                     if (jogo.usarInicioCutscene()) {
                         System.out.println("INICIANDO CUTSCENE!");
@@ -83,12 +114,20 @@ public class MainAplication extends Application {
         scene.setOnMouseMoved(e -> {
             if (estado == Estado.MENU) {
                 menu.mouseMovido(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+            } else if (estado == Estado.GAME_OVER) {
+                gameOver.mouseMovido(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+            } else if (estado == Estado.VITORIA) {
+                vitoria.mouseMovido(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
             }
         });
 
         scene.setOnMouseClicked(e -> {
             if (estado == Estado.MENU) {
                 menu.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+            } else if (estado == Estado.GAME_OVER) {
+                gameOver.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+            } else if (estado == Estado.VITORIA) {
+                vitoria.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
             }
         });
 
@@ -109,7 +148,7 @@ public class MainAplication extends Application {
                     enterdaCutscene = true;
                     cutscene.avancar();
                 }
-            } else {
+            } else if (estado != Estado.GAME_OVER && estado != Estado.VITORIA) {
                 jogo.teclaPressionada(e);
             }
         });
