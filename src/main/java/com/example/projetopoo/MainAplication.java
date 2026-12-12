@@ -1,5 +1,13 @@
 package com.example.projetopoo;
 
+import com.example.projetopoo.jogo.CenaUm;
+import com.example.projetopoo.jogo.Cutscene;
+import com.example.projetopoo.jogo.Jogo;
+import com.example.projetopoo.persistencia.Salvamento;
+import com.example.projetopoo.telas.BotaoPausa;
+import com.example.projetopoo.telas.GameOver;
+import com.example.projetopoo.telas.Menu;
+import com.example.projetopoo.telas.Vitoria;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Group;

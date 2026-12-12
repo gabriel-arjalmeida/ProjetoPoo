@@ -4,9 +4,9 @@ package ClassesJogo;
 Molde para todas as poções. Cada poção filha tem que escrever o propio efeito
  */
 
-import com.example.projetopoo.Direcao;
-import com.example.projetopoo.ObjetoJogo;
-import com.example.projetopoo.Personagem;
+import com.example.projetopoo.base.Direcao;
+import com.example.projetopoo.base.ObjetoJogo;
+import com.example.projetopoo.entidades.Personagem;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 

@@ -1,9 +1,7 @@
 package ClassesJogo;
 
-import com.example.projetopoo.Direcao;
-import com.example.projetopoo.Movivel;
-import com.example.projetopoo.ObjetoJogo;
-import javafx.scene.canvas.GraphicsContext;
+import com.example.projetopoo.base.Direcao;
+import com.example.projetopoo.base.Movivel;
 
 public abstract class Entidades extends Movivel {
 
