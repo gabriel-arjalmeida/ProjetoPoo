@@ -1,29 +1,144 @@
+
 package com.example.projetopoo.telas;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
+import java.util.ArrayList;
 
 public class BotaoPausa {
-    private static final double TAMANHO = 80;
-    private static final double MARGEM = 20;
+
+    private static final double LARGURA_IMAGEM = 1648;
+    private static final double ALTURA_IMAGEM = 928;
 
     private final Image icone;
+    private final Image imagemPausa;
 
-    public BotaoPausa() {
-        java.io.InputStream entrada = getClass().getResourceAsStream("/imagens/pausar.png");
-        if (entrada == null) {
-            throw new IllegalArgumentException("Imagem não encontrada: /imagens/pausar.png");
-        }
-        this.icone = new Image(entrada);
+    private final ArrayList<BotaoMenu> botoes = new ArrayList<>();
+
+    public enum Acao {
+        CONTINUAR,
+        COMO_JOGAR,
+        MENU,
+        NENHUMA
     }
 
+    public BotaoPausa() {
+        icone = carregarImagem("/imagens/pausar.png");
+        imagemPausa = carregarImagem("/imagens/JogoPausa.png");
+
+        // Coordenadas dos botões na imagem original
+        botoes.add(new BotaoMenu(516, 411, 616, 94, null));
+        botoes.add(new BotaoMenu(516, 526, 616, 94, null));
+        botoes.add(new BotaoMenu(516, 641, 616, 94, null));
+
+        botoes.get(0).setSelecionado(true);
+    }
+
+    private Image carregarImagem(String caminho) {
+        java.io.InputStream entrada = getClass().getResourceAsStream(caminho);
+
+        if (entrada == null) {
+            throw new IllegalArgumentException(
+                    "Imagem não encontrada: " + caminho
+            );
+        }
+
+        Image imagem = new Image(entrada);
+
+        if (imagem.isError()) {
+            throw new IllegalArgumentException(
+                    "Erro ao carregar imagem: " + caminho,
+                    imagem.getException()
+            );
+        }
+
+        return imagem;
+    }
+
+    // Ícone de pausa durante o jogo
     public void desenhar(GraphicsContext g, double largura) {
-        g.drawImage(icone, largura - TAMANHO - MARGEM, MARGEM, TAMANHO, TAMANHO);
+        double tamanho = 80;
+        double margem = 20;
+
+        g.drawImage(
+                icone,
+                largura - tamanho - margem,
+                margem,
+                tamanho,
+                tamanho
+        );
     }
 
     public boolean foiClicado(double x, double y, double largura) {
-        double bx = largura - TAMANHO - MARGEM;
-        return x >= bx && x <= bx + TAMANHO && y >= MARGEM && y <= MARGEM + TAMANHO;
+        double tamanho = 80;
+        double margem = 20;
+        double bx = largura - tamanho - margem;
+
+        return x >= bx && x <= bx + tamanho
+                && y >= margem && y <= margem + tamanho;
+    }
+
+    // Desenha o menu de pausa
+    public void desenharMenuPausa(
+            GraphicsContext g, double largura, double altura) {
+
+        g.drawImage(imagemPausa, 0, 0, largura, altura);
+
+        double escalaX = largura / LARGURA_IMAGEM;
+        double escalaY = altura / ALTURA_IMAGEM;
+
+        for (BotaoMenu b : botoes) {
+            b.desenharDestaque(g, escalaX, escalaY);
+        }
+    }
+
+    // Destaca a opção em que o mouse está
+    public void mouseMovido(
+            double x, double y, double largura, double altura) {
+
+        double cliqueX = x * LARGURA_IMAGEM / largura;
+        double cliqueY = y * ALTURA_IMAGEM / altura;
+
+        for (int i = 0; i < botoes.size(); i++) {
+            if (botoes.get(i).estaDentro(cliqueX, cliqueY)) {
+                selecionar(i);
+                return;
+            }
+        }
+
+        // Nenhum botão selecionado quando o mouse está fora
+        for (BotaoMenu b : botoes) {
+            b.setSelecionado(false);
+        }
+    }
+
+    private void selecionar(int novo) {
+        for (BotaoMenu b : botoes) {
+            b.setSelecionado(false);
+        }
+
+        botoes.get(novo).setSelecionado(true);
+    }
+
+    // Identifica a opção clicada
+    public Acao acaoClicada(
+            double x, double y, double largura, double altura) {
+
+        double cliqueX = x * LARGURA_IMAGEM / largura;
+        double cliqueY = y * ALTURA_IMAGEM / altura;
+
+        for (int i = 0; i < botoes.size(); i++) {
+            if (botoes.get(i).estaDentro(cliqueX, cliqueY)) {
+                return switch (i) {
+                    case 0 -> Acao.CONTINUAR;
+                    case 1 -> Acao.COMO_JOGAR;
+                    case 2 -> Acao.MENU;
+                    default -> Acao.NENHUMA;
+                };
+            }
+        }
+
+        return Acao.NENHUMA;
     }
 }

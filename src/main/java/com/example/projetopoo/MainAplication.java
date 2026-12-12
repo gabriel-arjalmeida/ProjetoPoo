@@ -16,6 +16,8 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
+import javafx.scene.image.Image;
+
 
 import java.io.IOException;
 
@@ -25,7 +27,8 @@ public class MainAplication extends Application {
 
     // Em qual "tela" o programa está agora
     private enum Estado {
-        MENU, CENA, JOGO, CUTSCENE, BOSS, GAME_OVER, VITORIA, PAUSA //amorecos, agora adicionei esses dois finais para serem as últimas telas
+        MENU, CENA, JOGO, CUTSCENE, BOSS,
+        GAME_OVER, VITORIA, PAUSA, COMO_JOGAR
     }
     private Estado estado = Estado.MENU;
 
@@ -42,6 +45,7 @@ public class MainAplication extends Application {
     private boolean enterdaCutscene = false;
     private boolean enterPressionado = false;
     private boolean enterDaCena = false;
+    private Image imagemComoJogar;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -57,6 +61,18 @@ public class MainAplication extends Application {
         menu = new Menu(this::aoJogar, this::aoNovoJogo);
 
         botaoPausa = new BotaoPausa();
+
+        java.io.InputStream entradaImagem = getClass().getResourceAsStream(
+                "/imagens/ComoJogar.png"
+        );
+
+        if (entradaImagem == null) {
+            throw new IllegalArgumentException(
+                    "Imagem não encontrada: /imagens/como-jogar.png"
+            );
+        }
+
+        imagemComoJogar = new Image(entradaImagem);
 
 
 
@@ -86,9 +102,10 @@ public class MainAplication extends Application {
                 } else if (estado == Estado.VITORIA) {
                     vitoria.desenhar(g, w, h);
                 } else if (estado == Estado.PAUSA) {
-                    // jogo congelado: só desenha, não atualiza
                     jogo.desenhar(g);
-                    botaoPausa.desenhar(g, w);
+                    botaoPausa.desenharMenuPausa(g, w, h);
+                } else if (estado == Estado.COMO_JOGAR) {
+                    desenharComoJogar(g, w, h);
                 } else if (estado == Estado.CENA) {
                     cenaUm.desenhar(g, w, h, now);
                 } else if (estado == Estado.CUTSCENE) {
@@ -137,33 +154,98 @@ public class MainAplication extends Application {
                 gameOver.mouseMovido(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
             } else if (estado == Estado.VITORIA) {
                 vitoria.mouseMovido(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
-            }
+            } else if (estado == Estado.PAUSA) {
+            botaoPausa.mouseMovido(
+                    e.getX(),
+                    e.getY(),
+                    canvas.getWidth(),
+                    canvas.getHeight()
+            );
+        }
         });
 
         scene.setOnMouseClicked(e -> {
+
             if (estado == Estado.MENU) {
-                menu.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+                menu.mouseClicado(
+                        e.getX(), e.getY(),
+                        canvas.getWidth(), canvas.getHeight()
+                );
+
             } else if (estado == Estado.GAME_OVER) {
-                gameOver.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+                gameOver.mouseClicado(
+                        e.getX(), e.getY(),
+                        canvas.getWidth(), canvas.getHeight()
+                );
+
             } else if (estado == Estado.VITORIA) {
-                vitoria.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
-            } else if (estado == Estado.JOGO || estado == Estado.BOSS || estado == Estado.PAUSA) {
-                if (botaoPausa.foiClicado(e.getX(), e.getY(), canvas.getWidth())) {
-                    if (estado == Estado.PAUSA) {
-                        retomar();
-                    } else {
-                        pausar();
-                    }
+                vitoria.mouseClicado(
+                        e.getX(), e.getY(),
+                        canvas.getWidth(), canvas.getHeight()
+                );
+
+            } else if (estado == Estado.JOGO || estado == Estado.BOSS) {
+
+                if (botaoPausa.foiClicado(
+                        e.getX(), e.getY(), canvas.getWidth())) {
+                    pausar();
                 }
+
+            } else if (estado == Estado.PAUSA) {
+
+                BotaoPausa.Acao acao = botaoPausa.acaoClicada(
+                        e.getX(), e.getY(),
+                        canvas.getWidth(), canvas.getHeight()
+                );
+
+                switch (acao) {
+                    case CONTINUAR:
+                        retomar();
+                        break;
+
+                    case COMO_JOGAR:
+                        estado = Estado.COMO_JOGAR;
+                        break;
+
+                    case MENU:
+                        voltarAoMenu();
+                        break;
+
+                    case NENHUMA:
+                        break;
+                }
+            } else if (estado == Estado.COMO_JOGAR) {
+                estado = Estado.PAUSA;
             }
         });
 
         scene.setOnKeyPressed(e -> {
+
+            // ESC controla a pausa e as instruções
+            if (e.getCode() == KeyCode.ESCAPE) {
+
+                if (estado == Estado.JOGO || estado == Estado.BOSS) {
+                    pausar();
+
+                } else if (estado == Estado.PAUSA) {
+                    retomar();
+
+                } else if (estado == Estado.COMO_JOGAR) {
+                    estado = Estado.PAUSA;
+                }
+
+                return;
+            }
+
             if (estado == Estado.MENU) {
                 menu.teclaPressionada(e);
-            } else if (estado == Estado.PAUSA) {
-                // jogo pausado: ignora o teclado
+
+            } else if (estado == Estado.PAUSA
+                    || estado == Estado.COMO_JOGAR) {
+                // Não encaminha teclas ao jogo enquanto estiver pausado.
+
             } else if (estado == Estado.CENA) {
+
                 if (e.getCode() == KeyCode.ENTER && !enterPressionado) {
                     enterPressionado = true;
                     enterDaCena = true;
@@ -173,13 +255,18 @@ public class MainAplication extends Application {
                         estado = Estado.JOGO;
                     }
                 }
+
             } else if (estado == Estado.CUTSCENE) {
+
                 if (e.getCode() == KeyCode.ENTER && !enterPressionado) {
                     enterPressionado = true;
                     enterdaCutscene = true;
                     cutscene.avancar();
                 }
-            } else if (estado != Estado.GAME_OVER && estado != Estado.VITORIA) {
+
+            } else if (estado != Estado.GAME_OVER
+                    && estado != Estado.VITORIA) {
+
                 jogo.teclaPressionada(e);
             }
         });
@@ -250,5 +337,17 @@ public class MainAplication extends Application {
 
     public static void main(String[] args) {
         launch();
+    }
+
+    private void desenharComoJogar(
+            GraphicsContext g, double largura, double altura) {
+
+        g.drawImage(imagemComoJogar, 0, 0, largura, altura);
+    }
+
+    private void voltarAoMenu() {
+        jogo.soltarTeclas();
+        jogo.persistir();
+        estado = Estado.MENU;
     }
 }
