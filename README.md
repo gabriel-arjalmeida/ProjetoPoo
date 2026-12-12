@@ -1,97 +1,156 @@
-Crônicas de Noir Jogo de aventura 2D em Java + JavaFX, com visão de cima, em que dois heróis jogados ao mesmo tempo, Klaus (mago de fogo e espadachim) e Ilza (arqueira com poder de gelo), percorrem vários mundos em busca da poção capaz de curar o pai de Klaus, doente da Doença da Rosa Azul. No caminho conversam com personagens, atravessam portais, enfrentam o Golem de Fogo e, por fim, o Golem de Gelo na arena do chefe.
+# Crônicas de Noir
 
+Crônicas de Noir é um jogo de aventura 2D desenvolvido em Java e JavaFX. Com visão de cima, o jogo acompanha Klaus, um mago de fogo e espadachim, e Ilza, uma arqueira com poderes de gelo. Juntos, eles exploram diferentes mundos em busca de uma poção capaz de curar o pai de Klaus, que sofre da Doença da Rosa Azul.
 
-Capturas de tela
-<img width="1915" height="1078" alt="Captura de tela 2026-12-11 233302" src="https://github.com/user-attachments/assets/06bcd9c1-fde4-42b4-a00f-5d9a9c2b077a" />
-<img width="1917" height="1078" alt="Captura de tela 2026-12-11 233410" src="https://github.com/user-attachments/assets/8d71afb2-6307-4b38-be83-36ef9e7675b9" />
-<img width="1917" height="1078" alt="Captura de tela 2026-12-11 233325" src="https://github.com/user-attachments/assets/98540f9c-7659-402c-85c5-ceba7ee4636d" />
-<img width="1917" height="1078" alt="Captura de tela 2026-12-11 233313" src="https://github.com/user-attachments/assets/93db1b72-1392-4b57-afde-988c5f8c6bdc" />
+## Capturas de tela
 
-Integrantes
-Gabriel de Araújo Alemida
-Aquílles Freires da Silva
-Luana de Almeida Barboza
-Maria Alice de Medeiros Costa
+<img width="1915" height="1078" alt="Menu e jogo" src="https://github.com/user-attachments/assets/06bcd9c1-fde4-42b4-a00f-5d9a9c2b077a" />
 
+<img width="1917" height="1078" alt="Exploração" src="https://github.com/user-attachments/assets/8d71afb2-6307-4b38-be83-36ef9e7675b9" />
 
+<img width="1917" height="1078" alt="Gameplay" src="https://github.com/user-attachments/assets/98540f9c-7659-402c-85c5-ceba7ee4636d" />
 
-Enredo
+<img width="1917" height="1078" alt="Gameplay" src="https://github.com/user-attachments/assets/93db1b72-1392-4b57-afde-988c5f8c6bdc" />
 
-Klaus e Ilza partem para encontrar a poção que pode salvar o pai de Klaus. Na floresta encontram Adam, que indica o caminho até o Monte do Corvo Negro e avisa que o Golem de Fogo que guarda a região absorve fogo. Depois chegam à taverna dos Gamaquilu, quatro irmãos que vivem em um único corpo, que lhes entregam uma Poção de Fortalecimento. Em seguida encontram William Dias, que revela o que precisam fazer. Após uma cutscene, a jornada termina na arena do chefe, contra o Golem de Gelo.
+## Enredo
 
-Funcionalidades
-Menu inicial com Jogar (continua o jogo salvo, se existir), Como jogar, Créditos e Sair, com destaque ao passar o mouse. Havendo save, a tecla N começa um novo jogo.
-Cena de introdução narrada e cutscene antes do chefe, ambas lidas de arquivos JSON.
-Dois heróis controlados ao mesmo tempo, cada um com seu conjunto de teclas.
-Quatro mundos e uma arena de chefe, ligados por portais e com mapas de 3000×2000 px.
-Câmera que segue o Klaus e para nas bordas do mapa.
-Colisões com o cenário (hitboxes em JSON) e com os limites do mapa.
-Diálogos com caixas de fala personalizadas para Adam, Gamaquilu e William.
-Portais bloqueados até a conversa: no mundo 1, só abrem depois de falar com Adam; no mundo 4, depois de falar com os Gamaquilu.
-Combate com modos de ataque alternáveis:
-Klaus: normal → espada → fogo.
-Ilza: normal → arco → gelo.
-Tiros têm 1 segundo de recarga; todos causam 10 de dano base.
-Fogo amigo: ataques de um herói também ferem o outro.
-Dois chefes com comportamentos diferentes:
-Golem de Fogo (100 de vida): persegue os heróis, ataca de perto (10 de dano) e absorve o dano de fogo, então é preciso usar espada, flecha ou gelo.
-Golem de Gelo (200 de vida): guarda a arena final; derrotá-lo leva à vitória.
-Barras de vida de Klaus, Ilza e do golem em combate (150 de vida para cada herói).
-Poção de Fortalecimento: entregue pelos Gamaquilu, usada com T, aumenta em +20% a vida máxima e o dano dos dois heróis.
-Pausa pelo botão no canto superior direito da tela (o jogo congela e o progresso é salvo).
-Tela de fim de jogo (quando Klaus ou Ilza morre): Tentar novamente volta ao início da fase atual com a vida cheia; ou Sair.
-Tela de vitória com acesso aos créditos.
-Salvamento automático do progresso em JSON, com backup e proteção contra arquivo corrompido (veja Persistência de dados).
-Animação por sprites para os personagens e para os golems.
+Klaus e Ilza partem em busca da poção que pode salvar o pai de Klaus. Durante a jornada, encontram Adam, que indica o caminho até o Monte do Corvo Negro e alerta sobre o Golem de Fogo que protege a região e absorve ataques de fogo.
 
-<img width="965" height="802" alt="image" src="https://github.com/user-attachments/assets/e08ffb24-46a9-47d4-89f6-d556f2b8fe9c" />
+Mais adiante, chegam à taverna dos Gamaquilu, quatro irmãos que vivem em um único corpo e que lhes entregam uma Poção de Fortalecimento. Depois, encontram William Dias, que revela o que precisam fazer para continuar a jornada.
 
-Como configurar e executar
-Requisitos
-JDK 21 ou superior.
-Maven: o projeto inclui o Maven Wrapper (mvnw / mvnw.cmd), então não é preciso instalar o Maven.
-IntelliJ IDEA (opcional, só para rodar pelo código-fonte).
+Após uma cutscene, os heróis chegam à arena final, onde enfrentam o Golem de Gelo.
 
-<img width="998" height="763" alt="image" src="https://github.com/user-attachments/assets/9e9c0930-74b1-4efb-8451-194d93215063" />
-<img width="941" height="202" alt="image" src="https://github.com/user-attachments/assets/edd4b759-e343-4fe8-bd05-1835f39407d5" />
+## Funcionalidades
 
-Fluxo do programa
-RunAplication chama Application.launch(MainAplication.class).
-MainAplication cria o canvas e as telas, e um AnimationTimer atualiza e desenha o que o estado atual pede: MENU → CENA → JOGO → CUTSCENE → BOSS, com os estados PAUSA, GAME_OVER e VITORIA.
-No jogo, Jogo trata teclado, movimento, colisões, câmera, portais, diálogos, ataques, poção e vida.
-Cada mundo é descrito por um JSON (imagem, tamanho, hitboxes e portais) lido por Mundo com Gson.
-Ao entrar em um mundo, o jogo registra um checkpoint e salva o progresso.
+### Controles e movimentação
+- Dois personagens controlados simultaneamente.
+- Movimentação independente para Klaus e Ilza.
+- Câmera que acompanha os personagens e respeita os limites dos mapas.
+- Sistema de colisões com o cenário e com os limites dos mapas.
 
-<img width="692" height="728" alt="image" src="https://github.com/user-attachments/assets/1bd3f8b8-2f19-46fc-8bb0-47b934743fae" />
+### Exploração
+- Quatro mundos e uma arena de chefe.
+- Portais que conectam os diferentes cenários.
+- Diálogos com personagens durante a jornada.
+- Cutscenes e narrativa carregadas a partir de arquivos JSON.
+- Portais que dependem de conversas para serem desbloqueados.
 
-Decisões de orientação a objetos
-Abstração: ObjetoJogo, Entidades, Personagem e Golem definem o que é comum e deixam o restante para as subclasses.
-Herança: ObjetoJogo → Movivel → Entidades → Personagem → Klaus/Ilza, Entidades → Golem → GolemDeFogo/GolemDeGelo e HitBox → Ataque.
-Polimorfismo: Jogo trabalha com Golem sem saber qual chefe é. receberDano() é implementado por cada golem, e receberDanoDeFogo() é sobrescrito no GolemDeFogo para absorver o fogo. O método atirar(Personagem) funciona para Klaus e Ilza.
-Encapsulamento: atributos privados com getters/setters; curar() impede a vida de passar do máximo, e Salvamento valida os dados antes de gravar ou usar.
-Composição: Jogo delega a Mundo, Camera, Dialogo, Ataque, Pocao e Salvamento; MainAplication delega às telas (Menu, GameOver, Vitoria).
-Enum: Direcao evita valores soltos para direção.
-Dados fora do código: mapas, hitboxes, portais e falas ficam em JSON, lidos com Gson.
+### Combate
+- Ataques de espada e fogo para Klaus.
+- Ataques de arco e gelo para Ilza.
+- Alternância entre os modos de ataque.
+- Dois chefes com comportamentos e resistências diferentes.
+- Barras de vida para os personagens e inimigos.
+- Poção de Fortalecimento que aumenta a vida máxima e o dano dos dois heróis.
 
+### Outros recursos
+- Menu inicial com opções de jogo, instruções, créditos e saída.
+- Sistema de pausa.
+- Telas de vitória e derrota.
+- Salvamento automático do progresso.
+- Sistema de checkpoints e backup dos arquivos de salvamento.
+- Animações por sprites para personagens e inimigos.
 
-<img width="935" height="427" alt="image" src="https://github.com/user-attachments/assets/ad895e7f-e64f-4a7c-b95c-011800b64ee8" />
+<img width="965" height="802" alt="Tela do jogo" src="https://github.com/user-attachments/assets/e08ffb24-46a9-47d4-89f6-d556f2b8fe9c" />
 
-Quando salva: ao entrar em um novo mundo, ao pausar, ao receber e usar a poção e ao fechar o jogo.
+## Como jogar
 
-Como grava: escreve primeiro em um arquivo temporário e só então troca pelo definitivo, mantendo uma cópia .bak do último save válido. Ao carregar, se o arquivo principal estiver corrompido, usa o backup. Se o JSON for inválido (mundo fora de 1–5, números inválidos ou direção desconhecida), ele é ignorado.
-Onde fica: ~/.cronicas-de-noir/salvamento.json (pasta do usuário), então funciona independentemente de onde o JAR é executado.
-Tecnologias
-Java 21
-JavaFX 21.0.6 (javafx-controls, javafx-fxml)
-Gson 2.10.1
-Maven (com Maven Wrapper)
-Scene Builder
+O menu inicial possui a opção **Como jogar**, onde podem ser consultadas as instruções e os controles utilizados durante a partida.
 
+## Como configurar e executar
 
+### Requisitos
+- JDK 21 ou superior.
+- Maven Wrapper, já incluído no projeto.
 
+Não é necessário instalar o Maven separadamente.
 
+### Executando pelo terminal
 
+No Windows, execute:
 
+```bash
+.\mvnw.cmd clean javafx:run
+```
 
+No Linux ou macOS, execute:
 
+```bash
+./mvnw clean javafx:run
+```
 
+<img width="998" height="763" alt="Configuração do projeto" src="https://github.com/user-attachments/assets/9e9c0930-74b1-4efb-8451-194d93215063" />
+
+<img width="941" height="202" alt="Execução do projeto" src="https://github.com/user-attachments/assets/edd4b759-e343-4fe8-bd05-1835f39407d5" />
+
+## Organização e fluxo do programa
+
+A execução começa em `RunAplication`, que chama `Application.launch(MainAplication.class)`.
+
+A classe `MainAplication` inicializa o canvas, as telas e o `AnimationTimer`, responsável por atualizar e desenhar os elementos de acordo com o estado atual do jogo. Entre os estados estão MENU, CENA, JOGO, CUTSCENE, BOSS, PAUSA, GAME_OVER e VITORIA.
+
+A classe `Jogo` concentra a lógica principal da partida, incluindo movimentação, colisões, câmera, portais, diálogos, ataques, poção e vida dos personagens.
+
+Cada mundo possui um arquivo JSON com informações como imagem, dimensões, hitboxes e portais. Esses dados são carregados pela classe `Mundo` utilizando Gson.
+
+Ao entrar em um novo mundo, o jogo registra um checkpoint e salva o progresso.
+
+<img width="692" height="728" alt="Estrutura do programa" src="https://github.com/user-attachments/assets/1bd3f8b8-2f19-46fc-8bb0-47b934743fae" />
+
+## Conceitos de orientação a objetos
+
+O projeto utiliza diferentes conceitos de programação orientada a objetos:
+
+- **Abstração:** classes como `ObjetoJogo`, `Entidades`, `Personagem` e `Golem` definem características e comportamentos comuns, deixando particularidades para suas subclasses.
+- **Herança:** utilizada nas relações entre `ObjetoJogo`, `Movivel`, `Entidades`, `Personagem`, `Klaus` e `Ilza`, além das classes dos golems e dos ataques.
+- **Polimorfismo:** a classe `Jogo` trabalha com `Golem` sem precisar conhecer diretamente o tipo específico do chefe. O método `receberDano()` possui implementações próprias em cada golem, e `receberDanoDeFogo()` é sobrescrito no Golem de Fogo para absorver esse tipo de ataque. O método `atirar(Personagem)` também atende aos dois heróis.
+- **Encapsulamento:** atributos privados e métodos de acesso controlam os dados das classes. O método `curar()` impede que a vida ultrapasse o valor máximo, enquanto `Salvamento` valida os dados antes de utilizá-los.
+- **Composição:** `Jogo` utiliza outras classes para responsabilidades específicas, como `Mundo`, `Camera`, `Dialogo`, `Ataque`, `Pocao` e `Salvamento`. `MainAplication` também delega funções às telas `Menu`, `GameOver` e `Vitoria`.
+- **Enumerações:** `Direcao` representa as direções de movimentação, evitando o uso de valores soltos no código.
+- **Separação de dados:** mapas, hitboxes, portais e falas são armazenados em arquivos JSON e carregados com Gson.
+
+<img width="935" height="427" alt="Elementos do projeto" src="https://github.com/user-attachments/assets/ad895e7f-e64f-4a7c-b95c-011800b64ee8" />
+
+## Persistência de dados
+
+O jogo possui salvamento automático para manter o progresso da partida.
+
+### Quando salva
+O progresso é salvo:
+- Ao entrar em um novo mundo.
+- Ao pausar o jogo.
+- Ao receber e utilizar a poção.
+- Ao fechar o jogo.
+
+### Como funciona
+
+O salvamento é feito em um arquivo temporário, que substitui o arquivo principal após a gravação. O sistema também mantém uma cópia `.bak` do último salvamento válido.
+
+Ao carregar o progresso, caso o arquivo principal esteja corrompido, o jogo tenta utilizar o backup. Dados inválidos, como números fora dos limites esperados, mundo desconhecido ou direção inválida, são rejeitados.
+
+### Onde fica
+
+O arquivo de salvamento fica no diretório do usuário:
+
+```text
+~/.cronicas-de-noir/salvamento.json
+```
+
+Dessa forma, o progresso não depende da pasta em que o JAR do jogo está localizado.
+
+## Tecnologias utilizadas
+
+- **Java 21**
+- **JavaFX 21.0.6**
+  - javafx-controls
+  - javafx-fxml
+- **Gson 2.10.1**
+- **Maven**
+- **Maven Wrapper**
+
+## Integrantes
+
+- Gabriel de Araújo Alemida
+- Aquílles Freires da Silva
+- Luana de Almeida Barboza
+- Maria Alice de Medeiros Costa
