@@ -563,12 +563,14 @@ public class MainAplication extends Application {
                     break;
 
                 case 2:
-                case 3:
                     musicaDesejada = "/audio/musicas/cena3Music.mp3";
+                    break;
+                case 3:
+                    musicaDesejada = "/audio/musicas/cena4Music.mp3";
                     break;
 
                 case 4:
-                    musicaDesejada = "/audio/musicas/cena4Music.mp3";
+                    musicaDesejada = "/audio/musicas/cena5Music.mp3";
                     break;
 
                 case 5:

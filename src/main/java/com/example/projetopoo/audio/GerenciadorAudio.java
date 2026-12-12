@@ -3,7 +3,6 @@ package com.example.projetopoo.audio;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import javafx.util.Duration;
 
 import java.net.URL;
 import java.util.HashMap;
@@ -14,8 +13,9 @@ import java.util.Set;
 public class GerenciadorAudio {
 
     private MediaPlayer musica;
+    private String caminhoMusicaAtual;
 
-    // Players reutilizáveis, destinados aos efeitos contínuos.
+    // Players reutilizáveis dos efeitos contínuos.
     private final Map<String, MediaPlayer> efeitosContinuos = new HashMap<>();
 
     // Arquivos e volumes cadastrados.
@@ -25,7 +25,26 @@ public class GerenciadorAudio {
     // Players dos efeitos comuns que ainda estão tocando.
     private final Set<MediaPlayer> efeitosAtivos = new HashSet<>();
 
+    // =========================
+    // MÚSICAS
+    // =========================
+
     public void tocarMusica(String caminho) {
+
+        if (caminho == null) {
+            pararMusica();
+            return;
+        }
+
+        // Evita reiniciar a mesma música desnecessariamente.
+        if (caminho.equals(caminhoMusicaAtual)
+                && musica != null
+                && musica.getStatus() != MediaPlayer.Status.DISPOSED) {
+
+            return;
+        }
+
+        // Interrompe completamente a música anterior.
         pararMusica();
 
         URL recurso = getClass().getResource(caminho);
@@ -35,23 +54,67 @@ public class GerenciadorAudio {
             return;
         }
 
-        Media media = new Media(recurso.toExternalForm());
+        try {
+            Media media = new Media(recurso.toExternalForm());
 
-        musica = new MediaPlayer(media);
-        musica.setCycleCount(MediaPlayer.INDEFINITE);
-        musica.setVolume(0.35);
-        musica.play();
-    }
+            MediaPlayer novoPlayer = new MediaPlayer(media);
 
-    public void pararMusica() {
-        if (musica != null) {
-            musica.stop();
-            musica.dispose();
+            novoPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+            novoPlayer.setVolume(0.35);
+
+            novoPlayer.setOnError(() -> {
+                System.err.println(
+                        "Erro na música " + caminho + ": "
+                                + novoPlayer.getError()
+                );
+
+                if (musica == novoPlayer) {
+                    musica = null;
+                    caminhoMusicaAtual = null;
+                }
+
+                novoPlayer.stop();
+                novoPlayer.dispose();
+            });
+
+            musica = novoPlayer;
+            caminhoMusicaAtual = caminho;
+
+            novoPlayer.play();
+
+        } catch (Exception e) {
+            System.err.println("Falha ao reproduzir música: " + caminho);
+            e.printStackTrace();
+
             musica = null;
+            caminhoMusicaAtual = null;
         }
     }
 
+    public void pararMusica() {
+
+        if (musica != null) {
+
+            MediaPlayer anterior = musica;
+
+            // Limpa as referências antes de encerrar o player.
+            musica = null;
+            caminhoMusicaAtual = null;
+
+            anterior.stop();
+            anterior.dispose();
+
+        } else {
+            caminhoMusicaAtual = null;
+        }
+    }
+
+    // =========================
+    // EFEITOS SONOROS
+    // =========================
+
     public void prepararEfeito(String nome, String caminho, double volume) {
+
         URL recurso = getClass().getResource(caminho);
 
         if (recurso == null) {
@@ -59,7 +122,6 @@ public class GerenciadorAudio {
             return;
         }
 
-        // Remove um eventual cadastro anterior.
         MediaPlayer anterior = efeitosContinuos.remove(nome);
 
         if (anterior != null) {
@@ -75,7 +137,8 @@ public class GerenciadorAudio {
 
             media.setOnError(() ->
                     System.err.println(
-                            "Erro ao carregar efeito " + nome + ": " + media.getError()
+                            "Erro ao carregar efeito " + nome + ": "
+                                    + media.getError()
                     )
             );
 
@@ -94,6 +157,7 @@ public class GerenciadorAudio {
     }
 
     private void reproduzirEfeito(String nome, Runnable acao) {
+
         Media media = midiasEfeitos.get(nome);
         Double volume = volumesEfeitos.get(nome);
 
@@ -114,9 +178,7 @@ public class GerenciadorAudio {
 
             efeitosAtivos.add(player);
 
-            player.setOnReady(() -> {
-                player.play();
-            });
+            player.setOnReady(player::play);
 
             player.setOnEndOfMedia(() -> {
                 efeitosAtivos.remove(player);
@@ -129,7 +191,8 @@ public class GerenciadorAudio {
 
             player.setOnError(() -> {
                 System.err.println(
-                        "Erro ao reproduzir efeito " + nome + ": " + player.getError()
+                        "Erro ao reproduzir efeito " + nome + ": "
+                                + player.getError()
                 );
 
                 efeitosAtivos.remove(player);
@@ -150,7 +213,13 @@ public class GerenciadorAudio {
         }
     }
 
-    public void prepararEfeitoContinuo(String nome, String caminho, double volume) {
+    // =========================
+    // EFEITOS CONTÍNUOS
+    // =========================
+
+    public void prepararEfeitoContinuo(
+            String nome, String caminho, double volume) {
+
         prepararEfeito(nome, caminho, volume);
 
         Media media = midiasEfeitos.get(nome);
@@ -169,12 +238,14 @@ public class GerenciadorAudio {
 
         player.setOnError(() ->
                 System.err.println(
-                        "Erro no efeito contínuo " + nome + ": " + player.getError()
+                        "Erro no efeito contínuo " + nome + ": "
+                                + player.getError()
                 )
         );
     }
 
     public void tocarEfeitoContinuo(String nome) {
+
         MediaPlayer player = efeitosContinuos.get(nome);
 
         if (player == null) {
@@ -188,18 +259,25 @@ public class GerenciadorAudio {
     }
 
     public void pararEfeitoContinuo(String nome) {
+
         MediaPlayer player = efeitosContinuos.get(nome);
 
-        if (player != null &&
-                player.getStatus() == MediaPlayer.Status.PLAYING) {
+        if (player != null
+                && player.getStatus() == MediaPlayer.Status.PLAYING) {
+
             player.stop();
         }
     }
 
+    // =========================
+    // ENCERRAMENTO GERAL
+    // =========================
+
     public void pararTodos() {
+
         pararMusica();
 
-        for (MediaPlayer player : efeitosAtivos) {
+        for (MediaPlayer player : new HashSet<>(efeitosAtivos)) {
             player.stop();
             player.dispose();
         }
