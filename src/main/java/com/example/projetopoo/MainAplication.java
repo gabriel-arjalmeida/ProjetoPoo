@@ -271,6 +271,7 @@ public class MainAplication extends Application {
                         canvas.getWidth(),
                         canvas.getHeight()
                 );
+                tocarSomHover();
             }
         });
 

@@ -1,5 +1,5 @@
 {
-  "mapa": "/imagens/mundo2.png",
+  "mapa": "/imagens/mapas/mundo2.png",
   "largura": 3000,
   "altura": 2000,
   "hitboxes": [
