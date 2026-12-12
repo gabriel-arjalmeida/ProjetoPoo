@@ -30,9 +30,9 @@ public class Menu {
     public Menu(Runnable aoJogar, Runnable aoNovoJogo) {
         this.aoNovoJogo = aoNovoJogo;
         this.temSave = Salvamento.existe();
-        this.imagemMenu = carregarImagem("/imagens/MenuFoto.png");
-        this.imagemCreditos = carregarImagem("/imagens/creditos.png");
-        this.imagemComoJogar = carregarImagem("/imagens/ComoJogar.png");
+        this.imagemMenu = carregarImagem("/imagens/menu/MenuFoto.png");
+        this.imagemCreditos = carregarImagem("/imagens/menu/creditos.png");
+        this.imagemComoJogar = carregarImagem("/imagens/menu/ComoJogar.png");
 
         botoes.add(new BotaoMenu(778, 591, 383, 77, aoJogar));                          // Jogar
         botoes.add(new BotaoMenu(778, 785, 383, 77, () -> mostrandoCreditos = true));   //creditos

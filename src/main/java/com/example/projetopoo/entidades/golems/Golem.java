@@ -5,6 +5,7 @@ import com.example.projetopoo.base.Direcao;
 import com.example.projetopoo.mundo.Cena;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import com.example.projetopoo.entidades.Personagem;
 
 public abstract class Golem extends Entidades {
 
@@ -166,6 +167,11 @@ public abstract class Golem extends Entidades {
     }
 
     public void atacar(Entidades alvo) {
+        if (alvo instanceof Personagem personagem) {
+            personagem.receberDano(getDanoAtaque());
+            return;
+        }
+
         alvo.setVida(Math.max(alvo.getVida() - getDanoAtaque(), 0));
     }
 

@@ -14,7 +14,7 @@ import java.io.InputStream;
 
 public class Pocao extends ObjetoJogo {
     private static final double TAMANHO = 48; // a imagem é 16x16, então fica ampliada 3x
-    private static final String IMAGEM_PADRAO = "/imagens/Adam_animations/itens/bigPoçãoVermelha.png";
+    private static final String IMAGEM_PADRAO = "/imagens/animations/Adam_animations/itens/bigPoçãoVermelha.png";
 
     private String nome;
     private String descricao;

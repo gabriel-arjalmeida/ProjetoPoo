@@ -130,7 +130,7 @@ public class MainAplication extends Application {
         botaoPausa = new BotaoPausa();
 
         java.io.InputStream entradaImagem = getClass().getResourceAsStream(
-                "/imagens/ComoJogar.png"
+                "/imagens/menu/ComoJogar.png"
         );
 
         if (entradaImagem == null) {

@@ -48,7 +48,7 @@ public class Cutscene {
 
     private void carregarJSON() {
 
-        InputStream entrada = getClass().getResourceAsStream("/imagens/FalasCutscene.json");
+        InputStream entrada = getClass().getResourceAsStream("/imagens/dialogos/FalasCutscene.json");
 
         if (entrada == null) {
             throw new RuntimeException("Não foi possível encontrar FalasCutscene.json");
@@ -92,7 +92,6 @@ public class Cutscene {
                 throw new RuntimeException("Erro ao carregar imagem: " + caminho, imagem.getException());
             }
             imagens.add(imagem);
-            System.out.println("Imagem carregada: " + caminho);
         }
     }
 
@@ -142,7 +141,6 @@ public class Cutscene {
         }
 
         atualizar(agora);
-        System.out.println("Desenhando cutscene - etapa: " + etapa);
 
         double tempo = (agora - inicioTransicao) / 1_000_000_000.0;
 

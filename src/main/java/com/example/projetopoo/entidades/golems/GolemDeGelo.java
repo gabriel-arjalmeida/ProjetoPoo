@@ -13,7 +13,7 @@ public class GolemDeGelo extends Golem {
     private static final double ALTURA = 340;
     private static final double VELOCIDADE = 2.0;
 
-    private static final String PASTA = "/imagens/GOLEM_GELO_ANIMACOES/";
+    private static final String PASTA = "/imagens/animations/GOLEM_GELO_ANIMACOES/";
     private static final double CICLO_ANDAR_SEG = 0.6;
     private static final long DURACAO_QUEDA_NS = 1_200_000_000L;
 

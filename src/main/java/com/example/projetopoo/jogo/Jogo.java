@@ -24,6 +24,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
+import com.example.projetopoo.audio.GerenciadorAudio;
 
 import ClassesJogo.Pocao;
 
@@ -69,6 +70,7 @@ public class Jogo {
     private boolean conversouGamaquilu = false;
     private boolean iniciarCutscene = false;
     private boolean qPressionado = false;
+    private boolean williamAtivo = false;
 
     private ArrayList<ObjetoJogo> objetos = new ArrayList<>();
     private ArrayList<Entidades> personagens = new ArrayList<>();
@@ -94,23 +96,30 @@ public class Jogo {
 
     private Dialogo dialogoAtual;
 
+    private GerenciadorAudio audio;
 
     private ArrayList<Ataque> ataques = new ArrayList<>();
 
+    public int getNumeroMundo() {
+        return numeroMundo;
+    }
 
+    public void setAudio(GerenciadorAudio audio) {
+        this.audio = audio;
+    }
 
     public void inicializar(int largura, int altura){
         //inicializar variaveis e objetos
         this.altura = altura;
         this.largura = largura;
         try{
-            klausDialogo = new Image(getClass().getResourceAsStream("/imagens/KlausDialogo.png"));
-            adamDialogo = new Image(getClass().getResourceAsStream("/imagens/AdamDialogo.png"));
-            ilzaDialogo = new Image(getClass().getResourceAsStream("/imagens/IlzaDialogo.png"));
-            gamaquiluDialogo = new Image(getClass().getResourceAsStream("/imagens/GamaquiluDialogo.png"));
-            williamDialogo = new Image(getClass().getResourceAsStream("/imagens/WilliamDialogo.png"));
-            IMGAdam = new Image(getClass().getResourceAsStream("/imagens/Adam_animations/standard/idle.png"));
-            IMGWlliam = new Image(getClass().getResourceAsStream("/imagens/William_animations/standard/idle.png"));
+            klausDialogo = new Image(getClass().getResourceAsStream("/imagens/dialogos/KlausDialogo.png"));
+            adamDialogo = new Image(getClass().getResourceAsStream("/imagens/dialogos/AdamDialogo.png"));
+            ilzaDialogo = new Image(getClass().getResourceAsStream("/imagens/dialogos/IlzaDialogo.png"));
+            gamaquiluDialogo = new Image(getClass().getResourceAsStream("/imagens/dialogos/GamaquiluDialogo.png"));
+            williamDialogo = new Image(getClass().getResourceAsStream("/imagens/dialogos/WilliamDialogo.png"));
+            IMGAdam = new Image(getClass().getResourceAsStream("/imagens/animations/Adam_animations/standard/idle.png"));
+            IMGWlliam = new Image(getClass().getResourceAsStream("/imagens/animations/William_animations/standard/idle.png"));
 
 
         } catch (Exception e) {
@@ -122,18 +131,18 @@ public class Jogo {
         //ilza = new Ilza(50,50,1.2,1.2,20,20);
 
         try {
-            IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk_fogo_128.png"));
-            IMGIlza = new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/custom/walk_128.png"));
+            IMGKlaus = new Image(getClass().getResourceAsStream("/imagens/animations/Klaus_animations/standard/walk_fogo_128.png"));
+            IMGIlza = new Image(getClass().getResourceAsStream("/imagens/animations/Ilza-animations/custom/walk_128.png"));
         }catch(Exception k){
             System.out.println(k.getMessage());
         }
         //carregando mundos
         try {
-            mundos.add(Mundo.carregar("/imagens/mundo1.json"));
-            mundos.add(Mundo.carregar("/imagens/mundo2.json"));
-            mundos.add(Mundo.carregar("/imagens/mundo3.json"));
-            mundos.add(Mundo.carregar("/imagens/mundo4.json"));
-            mundoBoss = Mundo.carregar("/imagens/Boss.json");
+            mundos.add(Mundo.carregar("/imagens/mapas/mundo1.json"));
+            mundos.add(Mundo.carregar("/imagens/mapas/mundo2.json"));
+            mundos.add(Mundo.carregar("/imagens/mapas/mundo3.json"));
+            mundos.add(Mundo.carregar("/imagens/mapas/mundo4.json"));
+            mundoBoss = Mundo.carregar("/imagens/mapas/Boss.json");
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -170,16 +179,16 @@ public class Jogo {
         golem = new GolemDeFogo(800, 750, altura, largura);
         golemGelo = new GolemDeGelo(1340, 600, altura, largura); // area do Boss (coordenadas do MUNDO)
         try {
-            dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
+            dialogoAdam = Dialogo.carregar("/imagens/dialogos/FalasCena2.json")
                     .comCaixa("ADAM", adamDialogo)
                     .comCaixa("KLAUS", klausDialogo)
                     .comCaixa("ILZA", ilzaDialogo);
 
-            dialogoGamaquilu = Dialogo.carregar("/imagens/FalasTaverna.json")
+            dialogoGamaquilu = Dialogo.carregar("/imagens/dialogos/FalasTaverna.json")
                     .comCaixa("KLAUS", klausDialogo)
                     .comCaixa("ILZA", ilzaDialogo)
                     .comCaixa("GAMAQUILU", gamaquiluDialogo);
-            dialogoWilliam = Dialogo.carregar("/imagens/FalasWilliam.json").comCaixa("KLAUS", klausDialogo)
+            dialogoWilliam = Dialogo.carregar("/imagens/dialogos/FalasWilliam.json").comCaixa("KLAUS", klausDialogo)
                     .comCaixa("ILZA", ilzaDialogo)
                     .comCaixa("WILLIAM", williamDialogo);
         } catch (Exception e) {
@@ -187,21 +196,21 @@ public class Jogo {
         }
 
         try {
-            klaus.setIMGKlausEspada(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
+            klaus.setIMGKlausEspada(new Image(getClass().getResourceAsStream("/imagens/animations/Klaus_animations/custom/walkSword.png")));
 
-            klaus.setIMGKlausAtacando(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/slash_128.png")));
+            klaus.setIMGKlausAtacando(new Image(getClass().getResourceAsStream("/imagens/animations/Klaus_animations/custom/slash_128.png")));
 
-            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/standard/walk_fogo_128.png")));
+            klaus.setIMGKlausFogo(new Image(getClass().getResourceAsStream("/imagens/animations/Klaus_animations/standard/walk_fogo_128.png")));
             //
-            ilza.setIMGIlzaArco(new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/walk_128_arco.png")));
+            ilza.setIMGIlzaArco(new Image(getClass().getResourceAsStream("/imagens/animations/Ilza-animations/standard/walk_128_arco.png")));
 
 
 
-            ilza.setIMGIlzaAtacando(new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/shoot.png")));
+            ilza.setIMGIlzaAtacando(new Image(getClass().getResourceAsStream("/imagens/animations/Ilza-animations/standard/shoot.png")));
 
 
 
-            ilza.setIMGIlzaGelo((new Image(getClass().getResourceAsStream("/imagens/Ilza-animations/standard/spellcast.png"))));
+            ilza.setIMGIlzaGelo((new Image(getClass().getResourceAsStream("/imagens/animations/Ilza-animations/standard/spellcast.png"))));
 
 
 
@@ -294,6 +303,45 @@ public class Jogo {
         boolean andouKlaus = klaus.getX() != kx || klaus.getY() != ky;
         boolean andouIlza = ilza.getX() != ix || ilza.getY() != iy;
 
+        if (audio != null) {
+            if (andouKlaus || andouIlza) {
+                if (numeroMundo == 1 || numeroMundo == 3) {
+                    audio.tocarEfeitoContinuo("passosGrama");
+                    audio.pararEfeitoContinuo("passosPedra");
+                    audio.pararEfeitoContinuo("passosMadeira");
+                    audio.pararEfeitoContinuo("passosNeve");
+
+                } else if (numeroMundo == 2) {
+                    audio.tocarEfeitoContinuo("passosPedra");
+                    audio.pararEfeitoContinuo("passosGrama");
+                    audio.pararEfeitoContinuo("passosMadeira");
+                    audio.pararEfeitoContinuo("passosNeve");
+
+                } else if (numeroMundo == 4) {
+                    audio.tocarEfeitoContinuo("passosMadeira");
+                    audio.pararEfeitoContinuo("passosGrama");
+                    audio.pararEfeitoContinuo("passosPedra");
+                    audio.pararEfeitoContinuo("passosNeve");
+
+                } else if (numeroMundo == 5) {
+                    audio.tocarEfeitoContinuo("passosNeve");
+                    audio.pararEfeitoContinuo("passosGrama");
+                    audio.pararEfeitoContinuo("passosPedra");
+                    audio.pararEfeitoContinuo("passosMadeira");
+                } else {
+                    audio.pararEfeitoContinuo("passosGrama");
+                    audio.pararEfeitoContinuo("passosPedra");
+                    audio.pararEfeitoContinuo("passosMadeira");
+                    audio.pararEfeitoContinuo("passosNeve");
+                }
+            } else {
+                audio.pararEfeitoContinuo("passosGrama");
+                audio.pararEfeitoContinuo("passosPedra");
+                audio.pararEfeitoContinuo("passosMadeira");
+                audio.pararEfeitoContinuo("passosNeve");
+            }
+        }
+
         // Atualiza a câmera para manter Klaus centralizado
         double mundoX = klaus.getX() - cenario.getX();
         double mundoY = klaus.getY() - cenario.getY();
@@ -344,10 +392,23 @@ public class Jogo {
             }
             if (golemDoMundo.impactou()) {
                 if (klausNoAlcance) {
+                    int vidaAntes = (int) klaus.getVida();
+
                     golemDoMundo.atacar(klaus);
+
+                    if (klaus.getVida() < vidaAntes && audio != null) {
+                        audio.tocarEfeito("klausFerido");
+                    }
                 }
+
                 if (ilzaNoAlcance) {
+                    int vidaAntes = (int) ilza.getVida();
+
                     golemDoMundo.atacar(ilza);
+
+                    if (ilza.getVida() < vidaAntes && audio != null) {
+                        audio.tocarEfeito("ilzaFerida");
+                    }
                 }
             }
 
@@ -384,24 +445,30 @@ public class Jogo {
             for (int i = ataques.size() - 1; i >= 0; i--) {
                 Ataque a = ataques.get(i);
                 if (golemDoMundo.getVida() > 0
-                        && a.colide(golemDoMundo.getX(), golemDoMundo.getY(), golemDoMundo.getLargura(), golemDoMundo.getAltura())) {
+                        && a.colide(
+                        golemDoMundo.getX(),
+                        golemDoMundo.getY(),
+                        golemDoMundo.getLargura(),
+                        golemDoMundo.getAltura())) {
+
+                    int vidaAntes = (int) golemDoMundo.getVida();
 
                     a.aplicarEm(golemDoMundo);
-                    if (golemDoMundo.getVida() == 0) golemDoMundo.derrotar();
-                    ataques.remove(i);        // o tiro some ao acertar
+
+                    if (golemDoMundo.getVida() < vidaAntes && audio != null) {
+                        audio.tocarEfeito("golemFerido");
+                    }
+
+                    if (golemDoMundo.getVida() == 0) {
+                        golemDoMundo.derrotar();
+                    }
+
+                    ataques.remove(i);
                 }
             }
 
         }
-        for (int i = ataques.size() - 1; i >= 0; i--) {
-            Ataque a = ataques.get(i);
-            if (a.getDono() == null) continue;
-            Personagem vitima = (a.getDono() == klaus) ? ilza : klaus;
-            if (a.colide(vitima.getX(), vitima.getY(), vitima.getLargura(), vitima.getAltura())) {
-                vitima.setVida(Math.max(vitima.getVida() - a.getDano(), 0));
-                ataques.remove(i);
-            }
-        }
+
         //remove os ataques se eles sairem da tela
         ataques.removeIf(Ataque::saiuDaTela);
     }
@@ -433,7 +500,7 @@ public class Jogo {
 
         }
 
-        if(numeroMundo==3 && conversouGamaquilu){
+        if (numeroMundo == 3 && williamAtivo) {
             william.desenhar(g);
         }
 
@@ -447,7 +514,7 @@ public class Jogo {
                 (estaPerto(gamaquilu, klaus, 450) || estaPerto(gamaquilu, ilza, 450))) {
             gamaquilu.desenharAviso(g);
 
-        } else if (numeroMundo == 3 &&
+        } else if (numeroMundo == 3 && williamAtivo &&
                 (estaPerto(william, klaus, 150) || estaPerto(william, ilza, 150))) {
             william.desenharAviso(g);
         }
@@ -614,6 +681,11 @@ public class Jogo {
 
         Pocao p = inventario.remove(posicao);
         p.usar(klaus, ilza);
+
+        if (audio != null) {
+            audio.tocarEfeito("pocao");
+        }
+
         pocaoUsada = true;
         mostrarMensagem("Poção usada! Vida e dano de Klaus e Ilza aumentaram");
         persistir();
@@ -669,7 +741,6 @@ public class Jogo {
 
 
     public void teclaPressionada(KeyEvent e) {
-        System.out.println("Tecla recebida: " + e.getCode());
 
         // Durante a conversa, só o E funciona
         if (conversando) {
@@ -679,7 +750,6 @@ public class Jogo {
 
                 if (dialogoAtual.terminou()) {
                     if (dialogoAtual == dialogoWilliam) {
-                        System.out.println("CONVERSA COM WILLIAM ACABOU!");
                         iniciarCutscene = true;
                     }
 
@@ -730,7 +800,7 @@ public class Jogo {
         }
 
         // Conversa com William
-        if (e.getCode() == KeyCode.E && numeroMundo == 3 &&
+        if (e.getCode() == KeyCode.E && numeroMundo == 3 && williamAtivo &&
                 (estaPerto(william, klaus, 150) || estaPerto(william, ilza, 150))) {
             ePressionado = true;
             iniciarConversa(dialogoWilliam);
@@ -744,6 +814,10 @@ public class Jogo {
             switch (klaus.getModoAtaque()) {
                 case ESPADA:
                     if (klaus.iniciarAtaqueEspada()) {
+                        if (audio != null) {
+                            audio.tocarEfeito("espada");
+                        }
+
                         golpearComEspada();
                     }
                     break;
@@ -753,7 +827,6 @@ public class Jogo {
                     break;
 
                 case NORMAL:
-                    System.out.println("Klaus está no modo NORMAL. Pressione Q para trocar.");
                     break;
             }
         }
@@ -771,14 +844,16 @@ public class Jogo {
                 case NORMAL:
                     break;
             }
-
-            System.out.println("Modo da Ilza: " + ilza.getModoAtaque());
         }
 
         // Trocar poder da Ilza
         if (e.getCode() == KeyCode.M && !MPressionado) {
             MPressionado = true;
             ilza.trocarAtaque();
+
+            if (audio != null) {
+                audio.tocarEfeito("estado");
+            }
         }
 
         // Trocar poder do Klaus
@@ -786,7 +861,9 @@ public class Jogo {
             qPressionado = true;
             klaus.trocarAtaque();
 
-            System.out.println("Modo do Klaus: " + klaus.getModoAtaque());
+            if (audio != null) {
+                audio.tocarEfeito("estado");
+            }
         }
     }
 
@@ -814,14 +891,23 @@ public class Jogo {
 
         // o golem usa coordenadas do MUNDO ent n precisa do deslocamento da camera
         if (alvo != null && !alvo.isDerrotado()
-                && alvo.foiAtingido(x - cenario.getX(), y - cenario.getY(), w, h)) {
-            alvo.receberDano(klaus.getDanoEspada());
-            if (alvo.getVida() == 0) alvo.derrotar();
-        }
+                && alvo.foiAtingido(
+                x - cenario.getX(),
+                y - cenario.getY(),
+                w,
+                h)) {
 
-        if (ilza.getX() < x + w && ilza.getX() + ilza.getLargura() > x
-                && ilza.getY() < y + h && ilza.getY() + ilza.getAltura() > y) {
-            ilza.setVida(Math.max(ilza.getVida() - klaus.getDanoEspada(), 0));
+            int vidaAntes = (int) alvo.getVida();
+
+            alvo.receberDano(klaus.getDanoEspada());
+
+            if (alvo.getVida() < vidaAntes && audio != null) {
+                audio.tocarEfeito("golemFerido");
+            }
+
+            if (alvo.getVida() == 0) {
+                alvo.derrotar();
+            }
         }
     }
 
@@ -1028,11 +1114,15 @@ public class Jogo {
         if (numero == 2) {
             golem.acompanharCena(cenario);
         }
-        //guarda as posições do willliam ao entrar no mundo
+
+        // William só aparece na segunda passagem pelo mundo 3
         if (numero == 3) {
             william.setX(WILLIAM_MAPA_X + cenario.getX());
             william.setY(WILLIAM_MAPA_Y + cenario.getY());
 
+            williamAtivo = conversouGamaquilu;
+        } else {
+            williamAtivo = false;
         }
 
 
@@ -1057,9 +1147,21 @@ public class Jogo {
     private void atirar(Personagem personagem) {
         Ataque tiro = personagem.disparar();
 
-        if (tiro != null) {
-            tiro.setDono(personagem);
-            ataques.add(tiro);
+        if (tiro == null) return;
+
+        tiro.setDono(personagem);
+        ataques.add(tiro);
+
+        if (audio == null) return;
+
+        if (personagem == ilza) {
+            if (ilza.getModoAtaque() == Ilza.ModoAtaque.ARCO) {
+                audio.tocarEfeito("flecha");
+            } else if (ilza.getModoAtaque() == Ilza.ModoAtaque.GELO) {
+                audio.tocarEfeito("gelo");
+            }
+        } else if (personagem == klaus) {
+            audio.tocarEfeito("fogo");
         }
     }
     // golem que esta ativo no mundo atual: fogo no mundo 2, gelo na area do Boss

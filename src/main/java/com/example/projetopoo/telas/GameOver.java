@@ -12,7 +12,7 @@ public class GameOver {
     private int selecionado = 0;
 
     public GameOver(Runnable aoTentarNovamente) {
-        this.imagem = carregarImagem("/imagens/GameOver.png");
+        this.imagem = carregarImagem("/imagens/menu/GameOver.png");
 
         botoes.add(new BotaoMenu(1008, 1323, 982, 138, aoTentarNovamente));
         botoes.add(new BotaoMenu(1008, 1507, 982, 138, () -> Platform.exit()));

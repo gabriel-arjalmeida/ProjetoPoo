@@ -24,8 +24,8 @@ public class BotaoPausa {
     }
 
     public BotaoPausa() {
-        icone = carregarImagem("/imagens/pausar.png");
-        imagemPausa = carregarImagem("/imagens/JogoPausa.png");
+        icone = carregarImagem("/imagens/menu/pausar.png");
+        imagemPausa = carregarImagem("/imagens/menu/JogoPausa.png");
 
         // Coordenadas dos botões na imagem original
         botoes.add(new BotaoMenu(516, 411, 616, 94, null));

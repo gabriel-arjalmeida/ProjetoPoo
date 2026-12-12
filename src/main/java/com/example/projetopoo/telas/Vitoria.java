@@ -14,8 +14,8 @@ public class Vitoria {
     private boolean mostrandoCreditos = false;
 
     public Vitoria() {
-        this.imagem = carregarImagem("/imagens/vitoria.png");
-        this.imagemCreditos = carregarImagem("/imagens/creditos.png");
+        this.imagem = carregarImagem("/imagens/cutscenes/vitoria.png");
+        this.imagemCreditos = carregarImagem("/imagens/menu/creditos.png");
 
         botoes.add(new BotaoMenu(1071, 1499, 856, 150, () -> mostrandoCreditos = true));
         botoes.add(new BotaoMenu(1071, 1679, 856, 147, () -> Platform.exit()));

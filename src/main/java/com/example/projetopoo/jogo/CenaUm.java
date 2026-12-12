@@ -42,7 +42,7 @@ public class CenaUm {
     }
 
     private void carregarFalas() {
-        InputStream entrada = getClass().getResourceAsStream("/falas.json");
+        InputStream entrada = getClass().getResourceAsStream("/imagens/dialogos/falas.json");
         if (entrada == null) {
             throw new IllegalArgumentException("Arquivo falas.json não encontrado!");
         }
