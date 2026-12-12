@@ -58,12 +58,21 @@ public class Jogo {
     private ArrayList<Entidades> personagens = new ArrayList<>();
 
     private ArrayList<Pocao> inventario = new ArrayList<>();
+    private boolean pocaoRecebida = false;  // Gamaquilu já entregou a poção
+    private boolean pocaoUsada = false;     // o buff já foi aplicado
+    private String mensagem = null;         // aviso rápido no topo da tela
+    private int mensagemFrames = 0;
     private ArrayList<Mundo> mundos = new ArrayList<>();
     private Mundo mundo;
     private Camera camera;
     private int numeroMundo = 1;
     private static final double VIDA_INICIAL = 150;
     private boolean portalLiberado = true;
+
+    // último checkpoint (entrada do mundo atual), guardado em memória e no arquivo
+    private int cpMundo = 1;
+    private double cpX = 890, cpY = 560;
+    private Direcao cpDirecao = Direcao.BAIXO;
     private static final double ADAM_MAPA_X = 1500, ADAM_MAPA_Y = 871;
     private static final double WILLIAM_MAPA_X = 1726, WILLIAM_MAPA_Y = 697;;
 
@@ -90,7 +99,9 @@ public class Jogo {
 
 
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println(
+                    e.getMessage()
+            );
         }
 
         //ilza = new Ilza(50,50,1.2,1.2,20,20);
@@ -102,12 +113,15 @@ public class Jogo {
             System.out.println(k.getMessage());
         }
         //carregando mundos
-
-        mundos.add(Mundo.carregar("/imagens/mundo1.json"));
-        mundos.add(Mundo.carregar("/imagens/mundo2.json"));
-        mundos.add(Mundo.carregar("/imagens/mundo3.json"));
-        mundos.add(Mundo.carregar("/imagens/mundo4.json"));
-        mundoBoss = Mundo.carregar("/imagens/Boss.json");
+        try {
+            mundos.add(Mundo.carregar("/imagens/mundo1.json"));
+            mundos.add(Mundo.carregar("/imagens/mundo2.json"));
+            mundos.add(Mundo.carregar("/imagens/mundo3.json"));
+            mundos.add(Mundo.carregar("/imagens/mundo4.json"));
+            mundoBoss = Mundo.carregar("/imagens/Boss.json");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
 
         mundo = mundos.get(0);
         camera = new Camera(mundo.getLargura(), mundo.getAltura());
@@ -128,7 +142,7 @@ public class Jogo {
 
         posicionarPersonagens(890, 560);
         personagens.add(klaus);
-        salvarCheckpoint(1, 890, 560, Direcao.BAIXO);
+        definirCheckpoint(1, 890, 560, Direcao.BAIXO); // só em memória: não apaga um save existente
 
 
         adam = new Adam(ADAM_MAPA_X,ADAM_MAPA_Y,1.4,1.4,128,128,altura,largura,IMGAdam);
@@ -140,19 +154,22 @@ public class Jogo {
 
         golem = new GolemDeFogo(800, 750, altura, largura);
         golemGelo = new GolemDeGelo(1340, 600, altura, largura); // area do Boss (coordenadas do MUNDO)
+        try {
+            dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
+                    .comCaixa("ADAM", adamDialogo)
+                    .comCaixa("KLAUS", klausDialogo)
+                    .comCaixa("ILZA", ilzaDialogo);
 
-        dialogoAdam = Dialogo.carregar("/imagens/FalasCena2.json")
-                .comCaixa("ADAM", adamDialogo)
-                .comCaixa("KLAUS", klausDialogo)
-                .comCaixa("ILZA", ilzaDialogo);
-
-        dialogoGamaquilu = Dialogo.carregar("/imagens/FalasTaverna.json")
-                .comCaixa("KLAUS", klausDialogo)
-                .comCaixa("ILZA", ilzaDialogo)
-                .comCaixa("GAMAQUILU", gamaquiluDialogo);
-        dialogoWilliam = Dialogo.carregar("/imagens/FalasWilliam.json").comCaixa("KLAUS", klausDialogo)
-                .comCaixa("ILZA", ilzaDialogo)
-                .comCaixa("WILLIAM", williamDialogo);
+            dialogoGamaquilu = Dialogo.carregar("/imagens/FalasTaverna.json")
+                    .comCaixa("KLAUS", klausDialogo)
+                    .comCaixa("ILZA", ilzaDialogo)
+                    .comCaixa("GAMAQUILU", gamaquiluDialogo);
+            dialogoWilliam = Dialogo.carregar("/imagens/FalasWilliam.json").comCaixa("KLAUS", klausDialogo)
+                    .comCaixa("ILZA", ilzaDialogo)
+                    .comCaixa("WILLIAM", williamDialogo);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
 
         try {
             klaus.setIMGKlausEspada(new Image(getClass().getResourceAsStream("/imagens/Klaus_animations/custom/walkSword.png")));
@@ -198,6 +215,7 @@ public class Jogo {
 
 
     public void atualizar() {
+        if (mensagemFrames > 0) mensagemFrames--;
 
         // Guarda as posições antes de mover
         double kx = klaus.getX(), ky = klaus.getY();
@@ -419,11 +437,13 @@ public class Jogo {
             william.desenharAviso(g);
         }
 
+        desenharAvisosPocao(g);
     }
 
 
+    // basta um dos dois morrer para dar game over
     public boolean fimDeJogo() {
-        return klaus.getVida() <= 0 && ilza.getVida() <= 0;
+        return klaus.getVida() <= 0 || ilza.getVida() <= 0;
     }
 
     public boolean venceu() {
@@ -434,44 +454,64 @@ public class Jogo {
         return numeroMundo == 5;
     }
 
+    private void definirCheckpoint(int mundoSalvo, double spawnX, double spawnY, Direcao direcaoSpawn) {
+        cpMundo = mundoSalvo;
+        cpX = spawnX;
+        cpY = spawnY;
+        cpDirecao = direcaoSpawn != null ? direcaoSpawn : Direcao.BAIXO;
+    }
+
     private void salvarCheckpoint(int mundoSalvo, double spawnX, double spawnY, Direcao direcaoSpawn) {
+        definirCheckpoint(mundoSalvo, spawnX, spawnY, direcaoSpawn);
+        persistir();
+    }
+
+    // monta os dados a partir do estado atual do jogo
+    private Salvamento.Dados dadosAtuais() {
         Salvamento.Dados d = new Salvamento.Dados();
-        d.mundo = mundoSalvo;
-        d.spawnX = spawnX;
-        d.spawnY = spawnY;
-        d.direcao = (direcaoSpawn != null ? direcaoSpawn : Direcao.BAIXO).name();
-        d.vidaKlaus = klaus.getVida();
-        d.vidaIlza = ilza.getVida();
-        Salvamento.salvar(d);
+        d.mundo = cpMundo;
+        d.spawnX = cpX;
+        d.spawnY = cpY;
+        d.direcao = cpDirecao.name();
+        // quem está morto volta com a vida cheia, então nunca gravamos vida 0
+        d.vidaKlaus = klaus.getVida() <= 0 ? klaus.getVidaMaxima() : klaus.getVida();
+        d.vidaIlza = ilza.getVida() <= 0 ? ilza.getVidaMaxima() : ilza.getVida();
+        d.conversouAdam = conversouAdam;
+        d.conversouGamaquilu = conversouGamaquilu;
+        d.pocaoRecebida = pocaoRecebida;
+        d.pocaoUsada = pocaoUsada;
+        return d;
     }
 
-    public void registrarMorte() {
+    //grava o processo do arquivo
+    public void persistir() {
+        Salvamento.salvar(dadosAtuais());
+    }
+
+    //carrega o save do arquivo
+    public boolean continuarDoSalvamento() {
         Salvamento.Dados d = Salvamento.carregar();
-        if (d == null) return;
-        d.vidaKlaus = klaus.getVida();
-        d.vidaIlza = ilza.getVida();
-        Salvamento.salvar(d);
+        if (d == null) return false;
+        restaurar(d, true);
+        return true;
     }
 
+
+    //demais de morrer, volta pro inicio da fase
     public void reiniciarNoCheckpoint() {
-        Salvamento.Dados d = Salvamento.carregar();
-        if (d == null) return;
+        restaurar(dadosAtuais(), false);
+    }
 
-        cima = false;
-        baixo = false;
-        esquerda = false;
-        direita = false;
-        cimaIlza = false;
-        baixoIlza = false;
-        esquerdaIlza = false;
-        direitaIlza = false;
-        ePressionado = false;
-        espacoPressionado = false;
-        qPressionado = false;
-        shiftPressionado = false;
-        MPressionado = false;
+    private void restaurar(Salvamento.Dados d, boolean usarVidaSalva) {
+        soltarTeclas();
         portalLiberado = false;
         ataques.clear();
+        conversando = false;
+        dialogoAtual = null;
+        conversouAdam |= d.conversouAdam;
+        conversouGamaquilu |= d.conversouGamaquilu;
+
+        Direcao dir = Direcao.valueOf(d.direcao);
 
         if (d.mundo == 5) {
             objetos.remove(golemGelo);
@@ -482,11 +522,38 @@ public class Jogo {
                 objetos.remove(golem);
                 golem = new GolemDeFogo(800, 750, altura, largura);
             }
-            entrarNoMundo(d.mundo, d.spawnX, d.spawnY, Direcao.valueOf(d.direcao));
+            entrarNoMundo(d.mundo, d.spawnX, d.spawnY, dir);
         }
 
-        klaus.setVida(d.vidaKlaus <= 0 ? VIDA_INICIAL : d.vidaKlaus);
-        ilza.setVida(d.vidaIlza <= 0 ? VIDA_INICIAL : d.vidaIlza);
+        // poção: ao abrir um save, devolve a poção (ou o buff já usado) antes de acertar as vidas
+        if (d.pocaoRecebida && !pocaoRecebida) {
+            pocaoRecebida = true;
+            if (!d.pocaoUsada) inventario.add(criarPocao());
+        }
+        if (d.pocaoUsada && !pocaoUsada) {
+            pocaoUsada = true;
+            criarPocao().usar(klaus, ilza);
+        }
+
+        klaus.setVida(vidaRestaurada(usarVidaSalva, d.vidaKlaus, klaus));
+        ilza.setVida(vidaRestaurada(usarVidaSalva, d.vidaIlza, ilza));
+        persistir();
+    }
+
+    // sem save (ou depois do game over): vida cheia, já contando o bônus da poção
+    private double vidaRestaurada(boolean usarVidaSalva, double salva, Personagem p) {
+        return (usarVidaSalva && salva > 0) ? Math.min(salva, p.getVidaMaxima()) : p.getVidaMaxima();
+    }
+
+    //solta as teclas apos reinicias
+    public void soltarTeclas() {
+        cima = baixo = esquerda = direita = false;
+        cimaIlza = baixoIlza = esquerdaIlza = direitaIlza = false;
+        ePressionado = false;
+        espacoPressionado = false;
+        qPressionado = false;
+        shiftPressionado = false;
+        MPressionado = false;
     }
 
     private void desenharBarraDeVida(GraphicsContext g, Entidades e, double margemTopo) {
@@ -510,15 +577,71 @@ public class Jogo {
         g.restore();
     }
 
-    private void usarPocao(int posicao){
+    private Pocao criarPocao() {
+        return new Pocao("Poção de Fortalecimento", "Aumenta a vida e o dano de Klaus e Ilza");
+    }
 
+    // o Gamaquilu entrega a poção no fim da primeira conversa
+    private void receberPocao() {
+        if (pocaoRecebida) return;
+        pocaoRecebida = true;
+        inventario.add(criarPocao());
+        mostrarMensagem("Gamaquilu te deu uma poção! Aperte T para usar");
+        persistir();
+    }
+
+    // T: usa a poção, e os dois ganham vida máxima e dano
+    private void usarPocao(int posicao) {
         if (posicao < 0 || posicao >= inventario.size()) return;
 
-        Pocao p = inventario.get(posicao);
+        Pocao p = inventario.remove(posicao);
+        p.usar(klaus, ilza);
+        pocaoUsada = true;
+        mostrarMensagem("Poção usada! Vida e dano de Klaus e Ilza aumentaram");
+        persistir();
+    }
 
-        System.out.println(p.getNome());
+    private void mostrarMensagem(String texto) {
+        mensagem = texto;
+        mensagemFrames = 300; // ~5 segundos a 60 fps; só conta com o jogo rodando (não avança no pause)
+    }
 
-        mostrarStatus();
+    private void desenharAvisosPocao(GraphicsContext g) {
+        g.save();
+        g.setTextAlign(TextAlignment.CENTER);
+
+        if (mensagemFrames > 0 && mensagem != null) {
+            g.setFont(Font.font("Arial", FontWeight.BOLD, 26));
+            double w = mensagem.length() * 14 + 40;
+            double x = largura / 2.0 - w / 2;
+            g.setFill(Color.rgb(0, 0, 0, 0.8));
+            g.fillRoundRect(x, 30, w, 50, 14, 14);
+            g.setStroke(Color.rgb(235, 200, 130));
+            g.setLineWidth(2);
+            g.strokeRoundRect(x, 30, w, 50, 14, 14);
+            g.setFill(Color.WHITE);
+            g.fillText(mensagem, largura / 2.0, 64);
+        }
+
+        if (!inventario.isEmpty()) {
+            Pocao p = inventario.get(0);
+
+            // ícone da poção no canto superior esquerdo (posição na tela)
+            p.setX(20);
+            p.setY(20);
+            p.desenhar(g);
+
+            // a caixa com a dica fica ao lado do ícone
+            double caixaX = 20 + p.getLargura() + 10;
+            g.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+            String dica = "[T] Usar " + p.getNome();
+            g.setFill(Color.rgb(0, 0, 0, 0.8));
+            g.fillRoundRect(caixaX, 24, dica.length() * 11 + 30, 40, 12, 12);
+            g.setFill(Color.WHITE);
+            g.setTextAlign(TextAlignment.LEFT);
+            g.fillText(dica, caixaX + 15, 51);
+        }
+        g.restore();
     }
 
     private void mostrarStatus(){
@@ -538,6 +661,9 @@ public class Jogo {
                     if (dialogoAtual == dialogoWilliam) {
                         System.out.println("CONVERSA COM WILLIAM ACABOU!");
                         iniciarCutscene = true;
+                    }
+                    if (dialogoAtual == dialogoGamaquilu) {
+                        receberPocao();
                     }
 
                     conversando = false;
@@ -559,13 +685,14 @@ public class Jogo {
         if (e.getCode() == KeyCode.LEFT) esquerdaIlza = true;
         if (e.getCode() == KeyCode.RIGHT) direitaIlza = true;
 
-        if (e.getCode() == KeyCode.DIGIT1) usarPocao(0);
+        if (e.getCode() == KeyCode.T) usarPocao(0);
         if (e.getCode() == KeyCode.I) mostrarStatus();
 
         if (e.getCode() == KeyCode.E && numeroMundo == 1 && (estaPerto(adam, klaus, 150) || estaPerto(adam, ilza, 150))) {
             ePressionado = true;
             iniciarConversa(dialogoAdam);
             conversouAdam = true;
+            persistir();
             return;
         }
 
@@ -574,6 +701,7 @@ public class Jogo {
             ePressionado = true;
             iniciarConversa(dialogoGamaquilu);
             conversouGamaquilu = true;
+            persistir();
             return;
         }
 

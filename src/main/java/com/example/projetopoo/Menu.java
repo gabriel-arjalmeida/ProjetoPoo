@@ -4,6 +4,11 @@ import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
 
 import java.util.ArrayList;
 
@@ -15,9 +20,13 @@ public class Menu {
     private int selecionado = 0;
     private boolean mostrandoCreditos = false;
     private boolean mostrandoComoJogar = false;
+    private final Runnable aoNovoJogo;
+    private final boolean temSave;
 
     // As imagens sao carregadas dentro do menu, e a ção é passada dentro dos botoes
-    public Menu(Runnable aoJogar) {
+    public Menu(Runnable aoJogar, Runnable aoNovoJogo) {
+        this.aoNovoJogo = aoNovoJogo;
+        this.temSave = Salvamento.existe();
         this.imagemMenu = carregarImagem("/imagens/MenuFoto.png");
         this.imagemCreditos = carregarImagem("/imagens/creditos.png");
         this.imagemComoJogar = carregarImagem("/imagens/ComoJogar.png");
@@ -61,6 +70,26 @@ public class Menu {
         double escalaY = altura / imagemMenu.getHeight();
         for (BotaoMenu b : botoes) {
             b.desenharDestaque(g, escalaX, escalaY);
+        }
+
+        if (temSave) {
+            g.save();
+            g.setTextAlign(TextAlignment.CENTER);
+            g.setFont(Font.font("Arial", FontWeight.BOLD, 24 * altura / 1080));
+            String aviso = "Jogo salvo encontrado: \"Jogar\" continua de onde parou  |  N = novo jogo";
+            g.setStroke(Color.BLACK);
+            g.setLineWidth(5);
+            g.strokeText(aviso, largura / 2, altura * 0.975);
+            g.setFill(Color.WHITE);
+            g.fillText(aviso, largura / 2, altura * 0.975);
+            g.restore();
+        }
+    }
+
+    public void teclaPressionada(KeyEvent e) {
+        if (mostrandoCreditos || mostrandoComoJogar) return;
+        if (temSave && e.getCode() == KeyCode.N) {
+            aoNovoJogo.run();
         }
     }
 

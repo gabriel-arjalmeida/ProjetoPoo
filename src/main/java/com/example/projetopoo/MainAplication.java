@@ -17,7 +17,7 @@ public class MainAplication extends Application {
 
     // Em qual "tela" o programa está agora
     private enum Estado {
-        MENU, CENA, JOGO, CUTSCENE, BOSS, GAME_OVER, VITORIA //amorecos, agora adicionei esses dois finais para serem as últimas telas
+        MENU, CENA, JOGO, CUTSCENE, BOSS, GAME_OVER, VITORIA, PAUSA //amorecos, agora adicionei esses dois finais para serem as últimas telas
     }
     private Estado estado = Estado.MENU;
 
@@ -28,6 +28,9 @@ public class MainAplication extends Application {
     private GameOver gameOver;
     private Vitoria vitoria;
     private Cutscene cutscene;
+    private Jogo jogo;
+    private BotaoPausa botaoPausa;
+    private Estado estadoAntesDaPausa = Estado.JOGO;
     private boolean enterdaCutscene = false;
     private boolean enterPressionado = false;
     private boolean enterDaCena = false;
@@ -39,15 +42,19 @@ public class MainAplication extends Application {
 
         cenaUm = new CenaUm();
 
-        menu = new Menu(() -> estado = Estado.CENA);
-
-        Jogo jogo = new Jogo();
+        jogo = new Jogo();
         jogo.inicializar(LARGURA, ALTURA);
+
+        // "Jogar" continua o jogo salvo (se existir); a tecla N começa um jogo novo
+        menu = new Menu(this::aoJogar, this::aoNovoJogo);
+
+        botaoPausa = new BotaoPausa();
 
 
 
         gameOver = new GameOver(() -> {
 
+            // volta para o início da mesma fase, com a vida cheia
             jogo.reiniciarNoCheckpoint();
 
             estado = jogo.estaNoBoss() ? Estado.BOSS : Estado.JOGO;
@@ -70,6 +77,10 @@ public class MainAplication extends Application {
                     gameOver.desenhar(g, w, h);
                 } else if (estado == Estado.VITORIA) {
                     vitoria.desenhar(g, w, h);
+                } else if (estado == Estado.PAUSA) {
+                    // jogo congelado: só desenha, não atualiza
+                    jogo.desenhar(g);
+                    botaoPausa.desenhar(g, w);
                 } else if (estado == Estado.CENA) {
                     cenaUm.desenhar(g, w, h, now);
                 } else if (estado == Estado.CUTSCENE) {
@@ -82,9 +93,9 @@ public class MainAplication extends Application {
                 } else if (estado == Estado.BOSS) {
                     jogo.atualizarBoss();
                     jogo.desenharBoss(g);
+                    botaoPausa.desenhar(g, w);
 
                     if (jogo.fimDeJogo()) {
-                        jogo.registrarMorte();
                         estado = Estado.GAME_OVER;
                     } else if (jogo.venceu()) {
                         estado = Estado.VITORIA;
@@ -92,9 +103,9 @@ public class MainAplication extends Application {
                 } else {
                     jogo.atualizar();
                     jogo.desenhar(g);
+                    botaoPausa.desenhar(g, w);
 
                     if (jogo.fimDeJogo()) {
-                        jogo.registrarMorte();
                         estado = Estado.GAME_OVER;
                     }
 
@@ -128,11 +139,23 @@ public class MainAplication extends Application {
                 gameOver.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
             } else if (estado == Estado.VITORIA) {
                 vitoria.mouseClicado(e.getX(), e.getY(), canvas.getWidth(), canvas.getHeight());
+            } else if (estado == Estado.JOGO || estado == Estado.BOSS || estado == Estado.PAUSA) {
+                if (botaoPausa.foiClicado(e.getX(), e.getY(), canvas.getWidth())) {
+                    if (estado == Estado.PAUSA) {
+                        retomar();
+                    } else {
+                        pausar();
+                    }
+                }
             }
         });
 
         scene.setOnKeyPressed(e -> {
-            if (estado == Estado.CENA) {
+            if (estado == Estado.MENU) {
+                menu.teclaPressionada(e);
+            } else if (estado == Estado.PAUSA) {
+                // jogo pausado: ignora o teclado
+            } else if (estado == Estado.CENA) {
                 if (e.getCode() == KeyCode.ENTER && !enterPressionado) {
                     enterPressionado = true;
                     enterDaCena = true;
@@ -182,6 +205,39 @@ public class MainAplication extends Application {
 
         scene.heightProperty().addListener((o, a, b) ->
                 jogo.atualizarDimensoes(canvas.getWidth(), canvas.getHeight()));
+    }
+
+    private void aoJogar() {
+        if (Salvamento.existe() && jogo.continuarDoSalvamento()) {
+            estado = jogo.estaNoBoss() ? Estado.BOSS : Estado.JOGO;
+        } else {
+            estado = Estado.CENA;
+        }
+    }
+
+    private void aoNovoJogo() {
+        Salvamento.apagar();
+        estado = Estado.CENA;
+    }
+
+    private void pausar() {
+        estadoAntesDaPausa = estado;
+        jogo.soltarTeclas();       // ninguém continua andando ao voltar
+        jogo.persistir();          // pausar também salva o progresso
+        estado = Estado.PAUSA;
+    }
+
+    private void retomar() {
+        estado = estadoAntesDaPausa; // volta exatamente para a mesma fase
+    }
+
+    // chamado ao fechar o programa normalmente (X da janela, Sair, Platform.exit)
+    @Override
+    public void stop() {
+        if (jogo != null && (estado == Estado.JOGO || estado == Estado.BOSS || estado == Estado.PAUSA
+                || estado == Estado.GAME_OVER || estado == Estado.CUTSCENE)) {
+            jogo.persistir();
+        }
     }
 
     public static void main(String[] args) {

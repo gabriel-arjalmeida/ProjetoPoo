@@ -62,7 +62,7 @@ public abstract class Personagem extends Entidades {
         this.direcao = direcao;
     }
 
-    // Método auxiliar para desenhar um quadro de uma spritesheet
+    // Metodo auxiliar, desenha um quadro de um spritesheet
     protected void desenharSprite(
             GraphicsContext g,
             Image imagem,
@@ -109,6 +109,22 @@ public abstract class Personagem extends Entidades {
         invulneravelAte = agora + INVULNERAVEL_MS;
         return true;
     }
+
+    private double bonusDano = 0; // 0.20 = +20%
+
+    public void aumentarDano(double fracao) {
+        bonusDano += fracao;
+    }
+
+    public double getBonusDano() {
+        return bonusDano;
+    }
+
+    // aplica o bônus ao dano base de um ataque
+    protected int comBonus(int danoBase) {
+        return (int) Math.round(danoBase * (1 + bonusDano));
+    }
+
 
     public boolean isDerrotado() {
         return getVida() <= 0;

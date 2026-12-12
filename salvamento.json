@@ -1,8 +1,8 @@
 {
-  "mundo": 2,
-  "spawnX": 152.0,
-  "spawnY": 830.0,
-  "direcao": "DIREITA",
-  "vidaKlaus": 0.0,
-  "vidaIlza": 0.0
+  "mundo": 1,
+  "spawnX": 890.0,
+  "spawnY": 560.0,
+  "direcao": "BAIXO",
+  "vidaKlaus": 150.0,
+  "vidaIlza": 150.0
 }
