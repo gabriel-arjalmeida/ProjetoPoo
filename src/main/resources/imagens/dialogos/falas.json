@@ -1,31 +1,31 @@
 {
   "falas": [
     {
-      "imagem": "imagens/mundo.png",
+      "imagem": "imagens/mapas/mundo.png",
       "nome": "NARRADOR",
       "texto": "Em um mundo onde a magia faz parte da vida, diferentes povos e criaturas habitam terras repletas de mistérios. Existem aqueles que nasceram com habilidades extraordinárias, capazes de controlar elementos e forças que muitos sequer compreendem. Mas nem todos os caminhos são seguros. Criaturas mágicas, antigas lendas e perigos desconhecidos ainda habitam regiões distantes.",
       "zoom": false
     },
     {
-      "imagem": "imagens/personagens.png",
+      "imagem": "imagens/cutscenes/personagens.png",
       "nome": "NARRADOR",
       "texto": "Entre aqueles que percorrem esse mundo estão Klaus e Ilza. Klaus é um jovem que possui habilidades relacionadas ao fogo, enquanto Ilza é uma guerreira habilidosa, que utiliza arco e espada em combate. Apesar de suas diferenças, os dois seguem juntos em uma jornada que os levará a enfrentar perigos cada vez maiores.",
       "zoom": false
     },
     {
-      "imagem": "imagens/pai.png",
+      "imagem": "imagens/cutscenes/pai.png",
       "nome": "NARRADOR",
       "texto": "Durante essa viagem, eles descobrirão que o caminho que escolheram pode guardar algo muito mais importante do que imaginam. O objetivo é encontrar uma poção capaz de ajudar a salvar o pai de Klaus, que sofre de uma misteriosa doença conhecida como Doença da Rosa Azul.",
       "zoom": false
     },
     {
-      "imagem": "imagens/personagens.png",
+      "imagem": "imagens/cutscenes/personagens.png",
       "nome": "KLAUS",
       "texto": "Precisamos encontrar essa poção. Não podemos voltar sem ela.",
       "zoom": true
     },
     {
-      "imagem": "imagens/personagens.png",
+      "imagem": "imagens/cutscenes/personagens.png",
       "nome": "ILZA",
       "texto": "Então é melhor não perdermos tempo. Vamos!",
       "zoom": true
