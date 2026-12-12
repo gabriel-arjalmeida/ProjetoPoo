@@ -40,7 +40,8 @@ public class Jogo {
     private Klaus klaus;
     private Ilza ilza;
     private boolean cimaIlza, baixoIlza, esquerdaIlza, direitaIlza;
-    private boolean shiftPressionado = false;
+    private boolean rPressionado = false;
+    private boolean espacoIlzaPressionado = false;
     private boolean MPressionado = false;
     private Cena cenario;
     private Adam adam;
@@ -94,7 +95,6 @@ public class Jogo {
     private Dialogo dialogoAtual;
 
 
-    private boolean espacoPressionado = false;
     private ArrayList<Ataque> ataques = new ArrayList<>();
 
 
@@ -561,15 +561,18 @@ public class Jogo {
     }
 
     //solta as teclas apos reinicias
+
     public void soltarTeclas() {
         cima = baixo = esquerda = direita = false;
         cimaIlza = baixoIlza = esquerdaIlza = direitaIlza = false;
+
         ePressionado = false;
-        espacoPressionado = false;
+        rPressionado = false;
+        espacoIlzaPressionado = false;
         qPressionado = false;
-        shiftPressionado = false;
         MPressionado = false;
     }
+
 
     private void desenharBarraDeVida(GraphicsContext g, Entidades e, double margemTopo) {
         double larguraBarra = Math.min(e.getLargura(), 120);
@@ -664,19 +667,22 @@ public class Jogo {
         System.out.println("Vida: " + klaus.getVida());
     }
 
+
     public void teclaPressionada(KeyEvent e) {
         System.out.println("Tecla recebida: " + e.getCode());
 
-        // durante a conversa, só o E funciona: passa para a próxima fala
+        // Durante a conversa, só o E funciona
         if (conversando) {
             if (e.getCode() == KeyCode.E && !ePressionado) {
                 ePressionado = true;
                 dialogoAtual.avancar();
+
                 if (dialogoAtual.terminou()) {
                     if (dialogoAtual == dialogoWilliam) {
                         System.out.println("CONVERSA COM WILLIAM ACABOU!");
                         iniciarCutscene = true;
                     }
+
                     if (dialogoAtual == dialogoGamaquilu) {
                         receberPocao();
                     }
@@ -688,12 +694,12 @@ public class Jogo {
             return;
         }
 
-        //movimentação klaus
+        // Movimentação do Klaus
         if (e.getCode() == KeyCode.W) cima = true;
         if (e.getCode() == KeyCode.S) baixo = true;
         if (e.getCode() == KeyCode.A) esquerda = true;
         if (e.getCode() == KeyCode.D) direita = true;
-        //movimentação ilza
+
         // Movimentação da Ilza
         if (e.getCode() == KeyCode.UP) cimaIlza = true;
         if (e.getCode() == KeyCode.DOWN) baixoIlza = true;
@@ -703,7 +709,9 @@ public class Jogo {
         if (e.getCode() == KeyCode.T) usarPocao(0);
         if (e.getCode() == KeyCode.I) mostrarStatus();
 
-        if (e.getCode() == KeyCode.E && numeroMundo == 1 && (estaPerto(adam, klaus, 150) || estaPerto(adam, ilza, 150))) {
+        // Conversa com Adam
+        if (e.getCode() == KeyCode.E && numeroMundo == 1 &&
+                (estaPerto(adam, klaus, 150) || estaPerto(adam, ilza, 150))) {
             ePressionado = true;
             iniciarConversa(dialogoAdam);
             conversouAdam = true;
@@ -711,6 +719,7 @@ public class Jogo {
             return;
         }
 
+        // Conversa com Gamaquilu
         if (e.getCode() == KeyCode.E && numeroMundo == 4 &&
                 (estaPerto(gamaquilu, klaus, 450) || estaPerto(gamaquilu, ilza, 450))) {
             ePressionado = true;
@@ -720,6 +729,7 @@ public class Jogo {
             return;
         }
 
+        // Conversa com William
         if (e.getCode() == KeyCode.E && numeroMundo == 3 &&
                 (estaPerto(william, klaus, 150) || estaPerto(william, ilza, 150))) {
             ePressionado = true;
@@ -727,8 +737,9 @@ public class Jogo {
             return;
         }
 
-        if (e.getCode() == KeyCode.SPACE && !espacoPressionado) {
-            espacoPressionado = true;
+        // Ataque do Klaus: R
+        if (e.getCode() == KeyCode.R && !rPressionado) {
+            rPressionado = true;
 
             switch (klaus.getModoAtaque()) {
                 case ESPADA:
@@ -736,48 +747,49 @@ public class Jogo {
                         golpearComEspada();
                     }
                     break;
+
                 case FOGO:
                     atirar(klaus);
                     break;
+
                 case NORMAL:
+                    System.out.println("Klaus está no modo NORMAL. Pressione Q para trocar.");
                     break;
             }
         }
 
-        if (e.getCode() == KeyCode.Q && !qPressionado) {
-            qPressionado = true;
-            klaus.trocarAtaque();
-        }
-
-        // Ataque da Ilza
-        if (e.getCode() == KeyCode.SHIFT && !shiftPressionado) {
-            shiftPressionado = true;
-
+        // Ataque da Ilza: ESPAÇO
+        if (e.getCode() == KeyCode.SPACE && !espacoIlzaPressionado) {
+            espacoIlzaPressionado = true;
 
             switch (ilza.getModoAtaque()) {
                 case ARCO:
-                    atirar(ilza);
-                    break;
-
                 case GELO:
-
                     atirar(ilza);
                     break;
 
                 case NORMAL:
                     break;
             }
+
             System.out.println("Modo da Ilza: " + ilza.getModoAtaque());
         }
 
-// Trocar poder da Ilza
-        if (e.getCode() == KeyCode.
-                M && !MPressionado) {
+        // Trocar poder da Ilza
+        if (e.getCode() == KeyCode.M && !MPressionado) {
             MPressionado = true;
             ilza.trocarAtaque();
         }
 
+        // Trocar poder do Klaus
+        if (e.getCode() == KeyCode.Q && !qPressionado) {
+            qPressionado = true;
+            klaus.trocarAtaque();
+
+            System.out.println("Modo do Klaus: " + klaus.getModoAtaque());
+        }
     }
+
 
     private void golpearComEspada() {
         Golem alvo = golemAtual();
@@ -814,6 +826,7 @@ public class Jogo {
     }
 
 
+
     public void teclaLiberada(KeyEvent e) {
         if (e.getCode() == KeyCode.W) cima = false;
         if (e.getCode() == KeyCode.S) baixo = false;
@@ -822,18 +835,20 @@ public class Jogo {
 
         if (e.getCode() == KeyCode.E) ePressionado = false;
 
-        if (e.getCode() == KeyCode.SPACE) espacoPressionado = false;
-        if (e.getCode() == KeyCode.Q) qPressionado = false;
+        // Liberar ataque dos personagens
+        if (e.getCode() == KeyCode.R) rPressionado = false;
+        if (e.getCode() == KeyCode.SPACE) espacoIlzaPressionado = false;
 
-        //movimentação ilza
+        // Movimentação da Ilza
         if (e.getCode() == KeyCode.UP) cimaIlza = false;
         if (e.getCode() == KeyCode.DOWN) baixoIlza = false;
         if (e.getCode() == KeyCode.LEFT) esquerdaIlza = false;
         if (e.getCode() == KeyCode.RIGHT) direitaIlza = false;
-        //ataque ilza
-        if (e.getCode() == KeyCode.SHIFT) shiftPressionado = false;
+
+        if (e.getCode() == KeyCode.Q) qPressionado = false;
         if (e.getCode() == KeyCode.M) MPressionado = false;
     }
+
 
     public void atualizarDimensoes(double largura, double altura) {
         this.largura = (int) largura;
