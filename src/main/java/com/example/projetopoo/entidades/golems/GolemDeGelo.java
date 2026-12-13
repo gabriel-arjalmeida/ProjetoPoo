@@ -51,7 +51,7 @@ public class GolemDeGelo extends Golem {
 
 
     public GolemDeGelo(double mundoX, double mundoY, double alturaTela, double larguraTela) {
-        super(mundoX, mundoY, VELOCIDADE, VELOCIDADE, LARGURA, ALTURA, alturaTela, larguraTela, 200, 200);
+        super(mundoX, mundoY, VELOCIDADE, VELOCIDADE, LARGURA, ALTURA, alturaTela, larguraTela, 450, 450);
         for (Folha f : Folha.values()) {
             imagens[f.ordinal()] = carregar(f.arquivo);
         }

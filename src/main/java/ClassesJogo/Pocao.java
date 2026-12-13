@@ -55,6 +55,8 @@ public class Pocao extends ObjetoJogo {
     public void usar(Personagem klaus, Personagem ilza) {
         klaus.aumentarVidaMaxima(klaus.getVidaMaxima() * AUMENTO_VIDA);
         ilza.aumentarVidaMaxima(ilza.getVidaMaxima() * AUMENTO_VIDA);
+        klaus.setVida(klaus.getVidaMaxima());
+        ilza.setVida(ilza.getVidaMaxima());
 
         // Aumento de dano dos dois.
         klaus.aumentarDano(AUMENTO_DANO);
